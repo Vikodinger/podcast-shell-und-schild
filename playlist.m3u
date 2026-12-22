@@ -1,0 +1,26 @@
+#EXTM3U
+#PLAYLIST:Shell & Schild – Hacking von Grund auf
+#EXTINF:-1,1 – Der Hacker, der aus dem Gefängnis kam (Kevin Mitnick)
+audio/folge-01.mp3
+#EXTINF:-1,2 – Als das Telefonbuch des Internets ausfiel (Dyn/Mirai)
+audio/folge-02.mp3
+#EXTINF:-1,3 – Der Student, der das Internet lahmlegte (Morris Worm)
+audio/folge-03.mp3
+#EXTINF:-1,4 – Eine Zeile Code und die Welt brennt (Log4Shell)
+audio/folge-04.mp3
+#EXTINF:-1,5 – Der Schlüssel lag im Quellcode (Uber)
+audio/folge-05.mp3
+#EXTINF:-1,6 – Der Patch, der nicht installiert wurde (Equifax)
+audio/folge-06.mp3
+#EXTINF:-1,7 – Ein alter VPN-Zugang und fünf Tage ohne Sprit (Colonial Pipeline)
+audio/folge-07.mp3
+#EXTINF:-1,8 – Das Steuerprogramm-Update, das Firmen löschte (NotPetya)
+audio/folge-08.mp3
+#EXTINF:-1,9 – Der Fehler, der in fast jedem Server steckte (Heartbleed)
+audio/folge-09.mp3
+#EXTINF:-1,10 – Im Chatraum der Erpresser (Conti-Leaks)
+audio/folge-10.mp3
+#EXTINF:-1,11 – Der Angriff, den der Angegriffene selbst entdeckte (SolarWinds)
+audio/folge-11.mp3
+#EXTINF:-1,12 – Der Mann, der WannaCry stoppte – und was danach kam (Marcus Hutchins)
+audio/folge-12.mp3

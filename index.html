@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shell &amp; Schild – Hacking von Grund auf</title>
+  <style>
+:root{
+  --bg:#0b1220; --panel:#111b2e; --panel2:#0e1626; --text:#e6edf7; --muted:#9db0c9;
+  --accent:#38e07b; --accent2:#5cc8ff; --line:#22314a; --warn:#ffd166; --code:#0a101c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#08101c 0,#0b1220 320px,#0b1220 100%);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent2)}
+.hero{padding:48px 20px 28px;max-width:1180px;margin:0 auto}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;margin:.25em 0 .15em;letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:#c9d7ea;max-width:820px;margin:.6em 0 1.2em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{border:1px solid var(--line);background:rgba(17,27,46,.8);border-radius:999px;padding:6px 12px;font-size:.86rem;color:#cfe0f5}
+.chip strong{color:var(--accent)}
+.hint{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:14px 16px;max-width:900px;margin:18px 0;color:#d8e3f1;font-size:.95rem}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;max-width:1180px;margin:0 auto;padding:8px 20px 60px}
+nav.toc{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+nav.toc h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:4px 6px 10px}
+nav.toc a{display:block;padding:8px 9px;border-radius:8px;text-decoration:none;color:#cfe0f5;font-size:.9rem}
+nav.toc a:hover{background:#17253d}
+nav.toc a span{color:var(--accent);font-weight:700;margin-right:7px;font-variant-numeric:tabular-nums}
+main{min-width:0}
+.episode{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 20px;overflow:hidden;scroll-margin-top:16px}
+.ep-head{padding:20px 22px 14px;background:linear-gradient(180deg,rgba(56,224,123,.06),rgba(56,224,123,0))}
+.ep-num{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:#05130b;background:var(--accent);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.ep-head h2{margin:.1em 0 .25em;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.88rem;margin-top:6px}
+.audio-row{padding:0 22px 8px}
+audio{width:100%;height:42px;accent-color:var(--accent)}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;padding:4px 22px 16px;font-size:.86rem}
+.downloads a{border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none;color:#cfe0f5;background:var(--panel2)}
+.downloads a:hover{border-color:var(--accent2)}
+details{border-top:1px solid var(--line)}
+details>summary{cursor:pointer;padding:14px 22px;font-weight:700;color:#dce8f7;list-style:none;display:flex;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--accent);font-size:1.05rem;transition:transform .15s ease}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary:hover{background:#14223a}
+.md{padding:6px 24px 24px;border-top:1px dashed var(--line)}
+.md h2{font-size:1.35rem;margin:1.3em 0 .4em;color:#fff}
+.md h3{font-size:1.08rem;margin:1.2em 0 .35em;color:var(--accent)}
+.md p{margin:.65em 0}
+.md ul,.md ol{padding-left:1.35em}
+.md li{margin:.3em 0}
+.md code{background:var(--code);border:1px solid #1c2b43;border-radius:5px;padding:.08em .36em;font-size:.9em;color:#b8f5cf}
+.md pre{background:var(--code);border:1px solid #1c2b43;border-radius:10px;padding:14px 16px;overflow:auto;line-height:1.5}
+.md pre code{background:none;border:0;padding:0;color:#d8e7f5;font-size:.88em}
+.md blockquote{margin:.8em 0;padding:.2em 1em;border-left:3px solid var(--warn);color:#d6e0ee;background:rgba(255,209,102,.05)}
+.md table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:.9rem;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.md th{background:#16243a;color:#e9f2fc}
+.md a{word-break:break-word}
+.footer{max-width:1180px;margin:0 auto;padding:0 20px 60px;color:var(--muted);font-size:.88rem}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding-top:0}
+  nav.toc{position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px}
+  nav.toc h2{grid-column:1/-1}
+}
+@media print{
+  nav.toc,.audio-row,.downloads{display:none}
+  body{background:#fff;color:#000}
+  .episode,.layout{display:block;border:0;background:#fff}
+  details{display:block}
+  details>summary{display:none}
+  details>.md{display:block!important;border:0;padding:0}
+  .md pre,.md code{background:#f4f4f4;color:#000}
+}
+</style>
+</head>
+<body id="top">
+  <header class="hero">
+    <div class="kicker">Lern-Podcast für den Büroalltag</div>
+    <h1>Shell &amp; Schild</h1>
+    <p class="lead">Hacking von Grund auf – mit echten, öffentlich dokumentierten Fällen, klarer Sprache für Menschen mit Bürojob und einer Praxisaufgabe in jeder Folge.</p>
+    <div class="chips">
+      <span class="chip"><strong>12</strong> Folgen</span>
+      <span class="chip"><strong>12/12</strong> Audiofolgen</span>
+      <span class="chip"><strong>ca. 69</strong> Minuten Audio</span>
+      <span class="chip"><strong>12</strong> How-to-Aufgaben</span>
+    </div>
+    <div class="hint">
+      <strong>Bevor du loslegst:</strong> Alle Übungen laufen in deinem eigenen Labor oder auf Übungsplattformen, die ihre Labs ausdrücklich dafür bereitstellen. Teste niemals fremde Geräte, Firmennetze oder Websites ohne schriftliche Erlaubnis. Die Erzählerfigur ist eine Stilfigur; die Fallgeschichten sind real und in jedem Kapitel verlinkt.
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Folgen">
+      <h2>Folgen</h2>
+      <a href="#folge-01"><span>01</span>Der Hacker, der aus dem Gefängnis kam</a>
+<a href="#folge-02"><span>02</span>Als das Telefonbuch des Internets ausfiel</a>
+<a href="#folge-03"><span>03</span>Der Student, der das Internet lahmlegte</a>
+<a href="#folge-04"><span>04</span>Eine Zeile Code und die Welt brennt</a>
+<a href="#folge-05"><span>05</span>Der Schlüssel lag im Quellcode</a>
+<a href="#folge-06"><span>06</span>Der Patch, der nicht installiert wurde</a>
+<a href="#folge-07"><span>07</span>Ein alter VPN-Zugang und fünf Tage ohne Sprit</a>
+<a href="#folge-08"><span>08</span>Das Steuerprogramm-Update, das Firmen löschte</a>
+<a href="#folge-09"><span>09</span>Der Fehler, der in fast jedem Server steckte</a>
+<a href="#folge-10"><span>10</span>Im Chatraum der Erpresser</a>
+<a href="#folge-11"><span>11</span>Der Angriff, den der Angegriffene selbst entdeckte</a>
+<a href="#folge-12"><span>12</span>Der Mann, der WannaCry stoppte – und was danach kam</a>
+    </nav>
+    <main>
+      
+    <article class="episode" id="folge-01">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 01</span>
+        <h2>Der Hacker, der aus dem Gefängnis kam</h2>
+        <div class="meta"><span>📌 Kevin Mitnick – vom gejagten Hacker zum Sicherheitsberater</span><span>🛠️ Dein erstes isoliertes Hacking-Labor einrichten und den TryHackMe-Pfad „Pre Security“ starten</span><span>⏱️ 5,6 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-01.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-01.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-01.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-01-der-hacker-der-aus-dem-gefaengnis-kam.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details open>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Mindset, Ethik und Recht<br />
+<strong>Echter Fall:</strong> Kevin Mitnick – vom gejagten Hacker zum Sicherheitsberater<br />
+<strong>Praxisaufgabe:</strong> Dein erstes isoliertes Hacking-Labor einrichten und den TryHackMe-Pfad „Pre Security“ starten<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du kommst morgens ins Büro. Der Kaffeeautomat blinkt, der Drucker spuckt brav seine Seiten aus, und im Postfach liegt eine Nachricht von der IT: „Wir wurden angegriffen.“ Kein zerbrochenes Fenster, keine Alarmanlage, keine Masken. Nur ein Telefonat, das ein Kollege gestern mit einer freundlichen Stimme geführt hat. Die Stimme sagte, sie sei von der Technik, und brauche nur kurz den Zugangscode für das neue System.</p>
+<p>Genau so fängt Sicherheit an – nicht mit Code, sondern mit Menschen. Und genau darum geht es in der ersten Folge von Shell und Schild.</p>
+<p>Ich bin dein Erzähler, der Hacker von nebenan. Ich habe Jahre in dieser Welt verbracht: in kleinen dunklen Laboren, auf Konferenzen, in Besprechungsräumen, in denen jemand gerade gemerkt hat, dass sein Passwort seit drei Jahren dasselbe ist. In diesem Podcast erzähle ich dir echte, öffentlich dokumentierte Geschichten. Keine Heldensagen, keine erfundenen Details. Und ich zeige dir, was du als Büromensch daraus mitnehmen kannst.</p>
+<p>Die erste Geschichte handelt von Kevin Mitnick. Wenn du in den Neunzigern oder Nullern etwas über Hacker gelesen hast, ist dir sein Name wahrscheinlich begegnet. Mitnick wurde in den Achtzigern und Neunzigern weltweit bekannt, weil er in Computersysteme und Telefonnetze eindrang. Das Besondere daran: Sein wichtigstes Werkzeug war oft nicht ein ausgeklügelter technischer Trick. Es war das Telefon.</p>
+<p>Er rief bei Unternehmen an, gab sich als Mitarbeiter, Techniker oder Lieferant aus, baute Vertrauen auf und bekam so Informationen, die eigentlich niemand herausgeben sollte. Man nennt das Social Engineering. Im Grunde ist es nichts anderes als die Kunst, Menschen dazu zu bringen, freiwillig die Tür zu öffnen. Du kennst das aus dem Büro: Der freundliche Mann vom Getränkedienst kommt hinten rein, weil er so überzeugend sagt, dass er schon immer hier hinliefert.</p>
+<p>1995 wurde Mitnick vom FBI verhaftet. Er verbrachte danach rund fünf Jahre im Gefängnis. Später arbeitete er als Sicherheitsberater, schrieb Bücher und wurde zu einer der bekanntesten Stimmen für Sicherheitsbewusstsein. Er starb 2023. Sein Leben ist eine einzige große Ermahnung: Neugier ist eine Superkraft, aber ohne Grenzen wird sie zur Gefahr.</p>
+<p>Was ich daran so spannend finde: Die Geschichte zeigt, dass Sicherheit nicht erst am Server beginnt. Sie beginnt am Empfang, am Telefon, am Passwort, das auf dem Monitor klebt. Wenn du im Büro arbeitest, bist du nicht außerhalb der Sicherheit. Du bist Teil davon. Der Angreifer braucht oft nicht den spektakulären Hack. Er braucht nur eine Person, die höflich ist, unter Zeitdruck steht und nicht nachfragt.</p>
+<p>Aber – und das ist mir wichtig – ich erzähle dir das nicht, damit du es nachmachst. Ich erzähle es, weil die Grenze zwischen einem neugierigen Menschen und einem Straftäter hauchdünn ist. In Deutschland stehen zum Beispiel das Ausspähen von Daten, das Abfangen von Daten, das Vorbereiten von Straftaten, die Datenveränderung und die Computersabotage in den §§ 202a bis 202c und 303a, 303b des Strafgesetzbuchs. Dazu kommen je nach Fall weitere Vorschriften wie Computerbetrug, Urheberrecht oder Datenschutz. Ein „ich wollte nur mal schauen“ schützt dich nicht.</p>
+<p>Deshalb gilt für diesen Podcast eine eiserne Regel: Wir testen nur Systeme, für die wir eine schriftliche Erlaubnis haben. Und für alles andere bauen wir uns ein eigenes Labor. Das ist wie eine Werkstatt mit Gummizellen: Dort darfst du experimentieren, Fehler machen und Sachen kaputt machen, ohne dass draußen etwas passiert.</p>
+<p>Und damit sind wir beim Praxisblock. Deine Aufgabe für diese Folge: Baue dein erstes Labor. Du installierst auf deinem eigenen Rechner eine virtuelle Maschine mit Kali Linux oder Ubuntu, richtest sie ein und machst einen Snapshot. Das ist wie ein Foto vom aktuellen Zustand: Wenn du später etwas zerschießt, klickst du auf „Zurück zum Snapshot“ und alles ist wieder heil. Danach legst du dir ein Konto bei TryHackMe an und startest den Pfad „Pre Security“. Dort lernst du in kleinen, geführten Übungen, wie Netzwerke, Webseiten und Angriffe funktionieren. Die Schritt-für-Schritt-Anleitung mit allen Befehlen steht in den Shownotes.</p>
+<p>Merke dir für diese Folge drei Dinge. Erstens: Die meisten Angriffe beginnen beim Menschen, nicht bei der Technik. Zweitens: Legalität ist keine Formsache, sondern die Grenze, die dich vor Gefängnis schützt. Drittens: Ein eigenes Labor ist deine wichtigste Investition – noch wichtiger als jedes Tool.</p>
+<p>In der nächsten Folge geht es um den Tag, an dem das Telefonbuch des Internets ausfiel. Eine Armee aus gekaperten Überwachungskameras, Druckern und Routern hat dafür gesorgt, dass plötzlich Twitter, Netflix und Spotify nicht mehr erreichbar waren. Und nein, die Angreifer haben nicht diese Seiten gehackt. Sie haben etwas viel Einfacheres getan. Hör rein.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Dein erstes Hacking-Labor</h2>
+<p><strong>Ziel:</strong> Du hast eine isolierte Linux-VM, kennst die wichtigsten Grundbegriffe und einen Snapshot, auf den du jederzeit zurückkehren kannst.</p>
+<p><strong>Voraussetzungen:</strong> Rechner mit mindestens 8 GB RAM (4 GB reichen für die VM), Internet, ca. 15 GB freier Speicher.</p>
+<p><strong>Zeit:</strong> 30–60 Minuten.</p>
+<h3>Schritt 1: VirtualBox installieren</h3>
+<ol>
+<li>Öffne <a href="https://www.virtualbox.org/wiki/Downloads">https://www.virtualbox.org/wiki/Downloads</a> und installiere VirtualBox für dein Betriebssystem.</li>
+<li>Starte VirtualBox nach der Installation.</li>
+</ol>
+<h3>Schritt 2: Kali-Linux-VM importieren</h3>
+<ol>
+<li>Gehe auf <a href="https://www.kali.org/get-kali/#kali-virtual-machines">https://www.kali.org/get-kali/#kali-virtual-machines</a> und lade das VirtualBox-Image herunter (ca. 10 GB).</li>
+<li>Entpacke die heruntergeladene Datei und öffne die <code>.vbox</code>-Datei per Doppelklick – die VM wird in VirtualBox automatisch registriert.</li>
+<li>Gehe in den VM-Einstellungen auf <strong>System</strong> und gib mindestens 4096 MB RAM und 2 CPU-Kerne.</li>
+<li>Stelle unter <strong>Netzwerk</strong> den Adapter auf <strong>NAT</strong>.</li>
+<li>Starte die VM. Der Standardzugang steht bei Kali auf der Downloadseite (üblicherweise Benutzer <code>kali</code>, Passwort <code>kali</code>). Ändere das Passwort sofort nach dem ersten Login:</li>
+</ol>
+<pre><code class="language-bash">passwd
+</code></pre>
+<h3>Schritt 3: System aktualisieren</h3>
+<p>Öffne ein Terminal und führe aus:</p>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt full-upgrade -y
+</code></pre>
+<h3>Schritt 4: Snapshot anlegen</h3>
+<ol>
+<li>In VirtualBox die VM auswählen.</li>
+<li>Rechtsklick oder Menü <strong>Sicherungspunkte</strong> → <strong>Sicherungspunkt erzeugen</strong> (Snapshot).</li>
+<li>Name: <code>Frisch installiert – Grundlage</code>.</li>
+</ol>
+<p>Wenn du später etwas zerschießt, markierst du den Snapshot und klickst auf <strong>Wiederherstellen</strong>.</p>
+<h3>Schritt 5: Erste Übungsplattform</h3>
+<ol>
+<li>Lege ein Konto auf <a href="https://tryhackme.com">https://tryhackme.com</a> an.</li>
+<li>Starte den Lernpfad <strong>Pre Security</strong> und schließe den ersten Raum ab.</li>
+<li>Notiere in einer Textdatei: Was war neu? Welche drei Begriffe musst du nochmal nachlesen?</li>
+</ol>
+<p><strong>Erfolgskontrolle:</strong> Die VM startet, <code>sudo apt update</code> läuft durch, der Snapshot existiert, der erste Raum ist abgeschlossen.</p>
+<p><strong>Sicherheitsregel:</strong> Das gilt für alle Folgen: Übe nur in deiner VM oder auf Plattformen, deren Labs ausdrücklich zum Üben gedacht sind. Scanne oder teste niemals fremde Geräte, Firmennetze oder Websites ohne schriftliche Erlaubnis.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>FBI Vault: Unterlagen zum Fall Kevin Mitnick – <a href="https://vault.fbi.gov/kevin-mitnick/kevin-mitnick-part-01-final/view">https://vault.fbi.gov/kevin-mitnick/kevin-mitnick-part-01-final/view</a></li>
+<li>Wikipedia: „Kevin Mitnick“ – <a href="https://en.wikipedia.org/wiki/Kevin_Mitnick">https://en.wikipedia.org/wiki/Kevin_Mitnick</a></li>
+<li>AP/Newscast: „Pioneering hacker Kevin Mitnick, FBI-wanted felon turned security guru, dead at 59“ (2023) – <a href="https://www.wcia.com/technology/ap-technology/ap-pioneering-hacker-kevin-mitnick-fbi-wanted-felon-turned-security-guru-dead-at-59/">https://www.wcia.com/technology/ap-technology/ap-pioneering-hacker-kevin-mitnick-fbi-wanted-felon-turned-security-guru-dead-at-59/</a></li>
+<li>Kevin Mitnick, <em>Ghost in the Wires</em> (2011) – Buch über seine Sicht auf die Ereignisse</li>
+<li>Bundestag: Strafgesetzbuch, insbesondere §§ 202a–202c, 303a, 303b – <a href="https://www.gesetze-im-internet.de/stgb/">https://www.gesetze-im-internet.de/stgb/</a></li>
+<li>TryHackMe: Pfad „Pre Security“ – <a href="https://tryhackme.com/paths">https://tryhackme.com/paths</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-02">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 02</span>
+        <h2>Als das Telefonbuch des Internets ausfiel</h2>
+        <div class="meta"><span>📌 Der DDoS-Angriff auf Dyn am 21. Oktober 2016 (Mirai-Botnetz)</span><span>🛠️ Eigenen Netzwerkverkehr mit Wireshark mitschneiden und erklären</span><span>⏱️ 5,4 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-02.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-02.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-02.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-02-als-das-telefonbuch-des-internets-ausfiel.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Netzwerke von null – DNS, IP-Adressen, Ports und Pakete<br />
+<strong>Echter Fall:</strong> Der DDoS-Angriff auf Dyn am 21. Oktober 2016 (Mirai-Botnetz)<br />
+<strong>Praxisaufgabe:</strong> Eigenen Netzwerkverkehr mit Wireshark mitschneiden und erklären<br />
+<strong>Audio:</strong> ca. 5–6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du willst morgens um acht bei deiner Bank anrufen. Du hast die Nummer, du hast ein Telefon, du hast Geld auf dem Konto. Aber die Auskunft sagt: „Diese Nummer existiert nicht.“ Du rufst die Auskunft nochmal an. Wieder nichts. Nach zehn Minuten stellst du fest: Nicht dein Telefon ist kaputt, nicht die Bank ist weg. Die Auskunft selbst liegt flach.</p>
+<p>Genau das ist am 21. Oktober 2016 im Internet passiert. Und zwar nicht bei einer kleinen Klitsche, sondern beim DNS-Anbieter Dyn. DNS – Domain Name System – ist das Telefonbuch des Internets. Wenn du in deinen Browser „twitter.com“ tippst, fragt dein Rechner beim DNS nach: „Welche IP-Adresse gehört zu diesem Namen?“ Erst dann kann er die Seite erreichen. Menschen merken sich Namen, Computer brauchen Nummern. DNS übersetzt dazwischen.</p>
+<p>An diesem Oktobertag griffen Unbekannte Dyn mit mehreren aufeinanderfolgenden Distributed-Denial-of-Service-Angriffen an. Bei einem DDoS wird nicht ein einzelner Rechner gekapert, sondern eine riesige Menge von Rechnern schickt gleichzeitig sinnlose Anfragen, bis der Dienst unter der Last zusammenbricht. Die Angreifer hatten sich dafür eine Armee aus dem Internet der Dinge gebaut: Überwachungskameras, digitale Videorekorder, Router, Drucker, Babyfone. Viele davon liefen mit Standardpasswörtern wie „admin“ oder „1234“ und waren nie aktualisiert worden.</p>
+<p>Diese Geräte wurden von der Schadsoftware Mirai befallen. Mirai ist berühmt dafür, dass sie nicht besonders clever war, sondern einfach riesig. Die Botnetz-Betreiber haben die Geräte ferngesteuert und auf Dyns DNS-Server gerichtet. Das Ergebnis: Für Stunden waren Dienste wie Twitter, Netflix, Spotify, Reddit, GitHub und viele andere in Teilen der USA und Europas nicht erreichbar. Nicht weil diese Firmen gehackt wurden, sondern weil niemand mehr ihre Adresse finden konnte.</p>
+<p>Und hier kommt der Bürovergleich: Stell dir vor, euer Firmengebäude steht noch, alle Kollegen sind da, die Kaffeemaschine läuft. Aber die interne Telefonanlage ist tot. Niemand erreicht mehr die Buchhaltung, den IT-Support oder den Chef. Die Firma ist nicht zerstört – sie ist nur nicht mehr auffindbar. Genau so fühlte sich das Internet an diesem Tag an.</p>
+<p>Was lernt man daraus? Erstens: Netzwerke sind keine Magie, sondern eine Kette von Übersetzungen. Name, Adresse, Port, Dienst. Wenn du diese Kette verstehst, verstehst du, warum ein Angriff auf eine einzige Stelle riesige Folgen haben kann. Zweitens: Alles, was im Netz hängt, ist ein möglicher Angriffspunkt. Auch die Kamera über der Bürotür, der Drucker im Flur oder der Router im Besprechungsraum. Drittens: Standardpasswörter sind wie ein Schlüssel, der unter der Fußmatte liegt. Man muss nicht einbrechen, man muss nur hinlangen.</p>
+<p>Für dich als Büromensch heißt das nicht, dass du sofort alle Geräte wegwerfen musst. Aber du kannst drei Dinge tun: Geräte kaufen, die Updates bekommen. Standardpasswörter ändern. Und unnötige Geräte aus dem Gäste-WLAN oder aus dem Internet nehmen. Das ist keine Panikmache, das ist Handwerk.</p>
+<p>Jetzt zum Praxisblock. Deine Aufgabe: Schneide deinen eigenen Netzwerkverkehr mit und erkläre, was du siehst. Du öffnest Wireshark in deiner Linux-VM, lässt dir deine IP-Adresse und dein Gateway anzeigen, rufst eine DNS-Abfrage für example.com auf und schaust im Mitschnitt nach, wie aus dem Namen eine IP-Adresse wird. Danach schickst du ein Ping-Paket los und guckst dir die ICMP-Pakete an. Und schließlich öffnest du eine HTTPS-Seite und beobachtest den TLS-Handshake. Du wirst sehen: Der Name der Seite ist noch sichtbar, aber der Inhalt ist verschlüsselt. Genau wie ein Briefumschlag, auf dem die Adresse steht, während der Brief drinnen geschützt ist. Die genaue Anleitung steht in den Shownotes.</p>
+<p>Drei Merksätze für diese Folge: DNS ist das Telefonbuch des Internets. Ports sind die Türen eines Computers – und jede offene Tür ist eine Frage, ob sie wirklich offen sein muss. Und ein Botnetz braucht keine High-Tech-Waffen, sondern nur viele schlecht gesicherte Geräte.</p>
+<p>In der nächsten Folge reisen wir zurück in das Jahr 1988. Ein Student namens Robert Tappan Morris programmiert einen kleinen Wurm, der sich selbst weiterverbreitet. Eigentlich eine harmlose Idee. Tatsächlich legt er damit einen großen Teil des damaligen Internets lahm – und wird zum ersten Menschen, der nach dem Computer Fraud and Abuse Act verurteilt wird. Es ist die Geschichte von einem Programm, das genau das getan hat, was man ihm gesagt hat. Nur leider nicht das, was gemeint war.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Deinen Netzwerkverkehr lesen</h2>
+<p><strong>Ziel:</strong> Du kannst DNS-, ICMP- und TLS-Pakete im Mitschnitt finden und erklären, was auf welcher Netzwerkschicht passiert.</p>
+<p><strong>Voraussetzungen:</strong> Deine Linux-VM aus Folge 1, ca. 1 GB freier Speicher.</p>
+<p><strong>Zeit:</strong> 30–45 Minuten.</p>
+<h3>Schritt 1: Netzkonfiguration notieren</h3>
+<p>Öffne ein Terminal und führe aus:</p>
+<pre><code class="language-bash">ip -br addr
+ip route
+</code></pre>
+<p>Notiere in deinem Lernprotokoll:</p>
+<ul>
+<li>Name des Interfaces (z. B. <code>eth0</code> oder <code>enp0s3</code>)</li>
+<li>Deine IP-Adresse mit Präfix (z. B. <code>10.0.2.15/24</code>)</li>
+<li>Das Standard-Gateway (z. B. <code>10.0.2.2</code>)</li>
+<li>Den DNS-Server (z. B. <code>10.0.2.3</code>; steht oft in <code>/etc/resolv.conf</code>)</li>
+</ul>
+<h3>Schritt 2: Wireshark installieren und starten</h3>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y wireshark dnsutils
+sudo wireshark
+</code></pre>
+<p>Wähle das Interface aus Schritt 1 aus und starte mit dem blauen Hai-Symbol die Aufzeichnung.</p>
+<h3>Schritt 3: DNS-Abfrage beobachten</h3>
+<ol>
+<li>In einem zweiten Terminal:</li>
+</ol>
+<pre><code class="language-bash">dig example.com
+</code></pre>
+<ol start="2">
+<li>In Wireshark oben in die Filterleiste <code>dns</code> eingeben und Enter drücken.</li>
+<li>Klicke eine <code>Standard query A example.com</code> an. Klappe in der Detailansicht „Domain Name System (query)“ auf.</li>
+<li>Suche die passende Antwort (<code>Standard query response A example.com</code>) und notiere die IP-Adresse, die für <code>example.com</code> zurückkommt.</li>
+<li>Stoppe die Aufzeichnung über das rote Quadrat.</li>
+</ol>
+<p><strong>Frage an dich:</strong> Welche IP-Adresse hätte dein Browser ohne DNS nicht gefunden?</p>
+<h3>Schritt 4: ICMP (Ping) sichtbar machen</h3>
+<ol>
+<li>Neue Aufzeichnung starten.</li>
+<li>Im zweiten Terminal:</li>
+</ol>
+<pre><code class="language-bash">ping -c 4 example.com
+</code></pre>
+<ol start="3">
+<li>In Wireshark <code>icmp</code> filtern. Du siehst je vier Echo Requests und Echo Replies.</li>
+<li>Notiere: Was ist der Unterschied zwischen dem DNS-Paket und dem Ping-Paket? (Antwort: DNS fragt einen Server nach einem Namen; Ping testet mit zwei IP-Adressen, ob sie erreichbar sind.)</li>
+</ol>
+<h3>Schritt 5: TLS-Handshake ansehen</h3>
+<ol>
+<li>Neue Aufzeichnung starten.</li>
+<li>Im Terminal:</li>
+</ol>
+<pre><code class="language-bash">curl -I https://example.com
+</code></pre>
+<ol start="3">
+<li>Stoppe die Aufzeichnung und filtere:</li>
+</ol>
+<pre><code>tls.handshake.type == 1
+</code></pre>
+<p>Das sind Client-Hello-Pakete: Der Browser beziehungsweise <code>curl</code> sagt dem Server, welche TLS-Versionen und Verschlüsselungsverfahren er unterstützt. Bei modernen Verbindungen ist der Inhalt der Website danach für dich als Mitschneider nicht mehr lesbar.</p>
+<ol start="4">
+<li>Filtere zusätzlich <code>tcp.port == 443</code> und vergleiche die Paketgrößen mit einem HTTP-Aufruf. Was fällt auf?</li>
+</ol>
+<p><strong>Erfolgskontrolle:</strong> In deinem Protokoll stehen für alle drei Beobachtungen die Pakettypen, die beteiligten Ports und eine Erklärung in einem Satz.</p>
+<p><strong>Sicherheitsregel:</strong> Mitschneiden darfst du nur in deinem eigenen Labor oder in Netzen, in denen du dazu berechtigt bist. Wireshark auf dem eigenen virtuellen Adapter ist ein sicherer Start.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>The Verge: „How an army of vulnerable gadgets took down the web today“ (21. Oktober 2016) – <a href="https://www.theverge.com/2016/10/21/13362354/dyn-dns-ddos-attack-">https://www.theverge.com/2016/10/21/13362354/dyn-dns-ddos-attack-</a></li>
+<li>Wikipedia: „2016 Dyn cyberattack“ – <a href="https://en.wikipedia.org/wiki/2016_Dyn_cyberattack">https://en.wikipedia.org/wiki/2016_Dyn_cyberattack</a></li>
+<li>Krebs on Security: „Who is Anna-Senpai, the Mirai Worm Author?“ (Januar 2017) – <a href="https://krebsonsecurity.com/2017/01/who-is-anna-senpai-the-mirai-worm-author/">https://krebsonsecurity.com/2017/01/who-is-anna-senpai-the-mirai-worm-author/</a></li>
+<li>Cloudflare: „Inside Mirai the infamous IoT botnet: A retrospective analysis“ – <a href="https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis/">https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis/</a></li>
+<li>Krebs on Security: „Hacked Cameras, DVRs Powered Today’s Massive Internet Outage“ (2016) – <a href="https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/">https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-03">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 03</span>
+        <h2>Der Student, der das Internet lahmlegte</h2>
+        <div class="meta"><span>📌 Der Morris Worm vom 2. November 1988</span><span>🛠️ OverTheWire „Bandit“ – Level 0 bis 10 lösen</span><span>⏱️ 5,9 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-03.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-03.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-03.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-03-der-student-der-das-internet-lahmlegte.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Linux, Windows, Benutzer, Rechte und was ein Betriebssystem zusammenhält<br />
+<strong>Echter Fall:</strong> Der Morris Worm vom 2. November 1988<br />
+<strong>Praxisaufgabe:</strong> OverTheWire „Bandit“ – Level 0 bis 10 lösen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du schickst im Büro eine Rundmail an alle Kollegen: „Bitte leitet diese Nachricht an alle weiter, die ihr kennt.“ Klingt harmlos. Jetzt stell dir vor, jeder Empfänger leitet sie nicht nur an seine Kontakte weiter, sondern an alle Kontakte aller Kontakte, und das immer wieder. Nach kurzer Zeit versinkt die Firma in Kopien derselben Nachricht. Das Postfach ist voll, der Drucker druckt nur noch diese eine Mail, und niemand kann mehr arbeiten.</p>
+<p>Genau so ungefähr muss man sich den Morris Worm vorstellen. Wir schreiben das Jahr 1988. Das Internet ist noch klein, überschaubar, vor allem Universitäten, Forschungseinrichtungen und Militär sind vernetzt. Am 2. November gegen halb neun abends bringt ein Programm auf einem Computer am Massachusetts Institute of Technology ein Programm in Umlauf, das sich selbst kopiert und weiterverbreitet. Ein Wurm. Anders als ein Virus braucht er kein Wirtsprogramm, er ist ein eigenständiges Programm, das über Netzwerke von Rechner zu Rechner kriecht.</p>
+<p>Der Autor heißt Robert Tappan Morris. Er ist 23 Jahre alt, Doktorand an der Cornell University und ein ausgesprochen talentierter Informatiker. Er hat den Wurm nicht gebaut, um Daten zu stehlen oder Computer zu zerstören. Es war eher ein Experiment: Wie weit verbreitet sich so ein Programm im damaligen Internet? Um seine Spuren zu verwischen, startet er es von einem Rechner am MIT aus, nicht von seinem eigenen Rechner in Ithaca.</p>
+<p>Der Wurm nutzt mehrere bekannte Schwachstellen in Unix-Systemen. Er probiert schwache Passwörter aus, er nutzt Fehler im Mail-Programm Sendmail und im Finger-Dienst. Und er hat einen eingebauten Fehler: Er fragt vor der Installation, ob der Rechner schon befallen ist. Blöd nur, dass die Antwort manchmal „nein“ lautet, obwohl er schon drauf ist. Dann installiert er sich mehrfach, und jeder Wurm kopiert sich weiter. Das Ergebnis: Innerhalb von 24 Stunden sind nach Schätzungen des FBI rund 6.000 der damals etwa 60.000 vernetzten Computer betroffen. Universitäten wie Harvard, Princeton, Stanford und Berkeley, aber auch NASA und das Lawrence Livermore National Laboratory. Das Netz kriecht, Mails hängen tagelang, manche Institute trennen ihre Rechner für eine Woche komplett vom Netz.</p>
+<p>Morris wird schnell überführt. 1989 wird er angeklagt, 1990 verurteilt – als erster Mensch überhaupt nach dem Computer Fraud and Abuse Act von 1986. Das Gericht spricht keine Gefängnisstrafe aus. Er bekommt eine Geldstrafe von 10.050 Dollar, drei Jahre Bewährung und 400 Stunden gemeinnützige Arbeit. Später wird er Professor am MIT und Mitgründer des Start-up-Beschleunigers Y Combinator. Aber sein Experiment hat die Sicherheitswelt wachgerüttelt. Nur wenige Tage nach dem Vorfall entsteht in Pittsburgh das erste Computer Emergency Response Team, kurz CERT.</p>
+<p>Was bedeutet das für dich im Büro? Eine ganze Menge. Erstens: Ein Programm tut, was du hineinschreibst, nicht, was du gemeint hast. Der Wurm war ein Experiment, das außer Kontrolle geraten ist. Zweitens: Betriebssysteme sind nicht schwarze Kisten. Wer weiß, wie Benutzer, Rechte und Dienste funktionieren, versteht auch, wie Angriffe laufen. Der Wurm hat nicht mit Zauberei funktioniert, sondern mit drei Dingen: schwachen Passwörtern, schlecht konfigurierten Diensten und einem Programmfehler.</p>
+<p>Und hier kommt der Bürovergleich: In einer Firma gibt es einen Unterschied zwischen „ich darf diesen Raum betreten“ und „ich darf diese Akte lesen“. Genau das sind Benutzerrechte. Der Praktikant darf nicht die Gehaltsabrechnung ändern, der Buchhalter nicht die Serverkonfiguration. Wenn jeder alles darf, ist das wie ein Büro ohne Türen.</p>
+<p>Für diese Folge üben wir an genau dieser Basis. Deine Aufgabe: Löse die ersten elf Level von OverTheWire Bandit. Das ist ein kostenloses Lernspiel, bei dem du dich per SSH auf einen Übungsrechner verbindest und dich von Level zu Level durch kleine Linux-Rätsel arbeitest. Am Anfang sind die Aufgaben bewusst einfach: eine Datei lesen, eine Datei mit einem komischen Namen öffnen, versteckte Dateien finden, nach einer Datei mit bestimmten Eigenschaften suchen. Mit jedem Level lernst du ein Stück Kommandozeile: <code>ls</code>, <code>cat</code>, <code>file</code>, <code>find</code>, <code>grep</code>, <code>sort</code>, <code>uniq</code>, <code>strings</code>, <code>base64</code>. Das klingt trocken, ist aber das Handwerk, auf dem alles andere aufbaut. Die genaue Anleitung und die wichtigsten Hinweise stehen in den Shownotes.</p>
+<p>Merksätze für diese Folge: Erstens: Ein Programm tut, was du schreibst – nicht unbedingt, was du willst. Zweitens: Rechte und Benutzer sind die Türen und Schlüssel eines Betriebssystems. Drittens: Wer die Kommandozeile beherrscht, kann Systeme verstehen, statt nur Knöpfe zu drücken.</p>
+<p>In der nächsten Folge geht es um ein einziges Stück Code, das in tausenden Programmen steckte und im Dezember 2021 die Sicherheitswelt in Alarmbereitschaft versetzte. Der Name: Log4Shell. Und die Geschichte zeigt, warum moderne Software wie ein Bürogebäude ist, in dem niemand mehr weiß, wer eigentlich die Kaffeemaschine geliefert hat.</p>
+<hr />
+<h2>Shownotes &amp; How-to: OverTheWire Bandit, Level 0–10</h2>
+<p><strong>Ziel:</strong> Du beweglichst dich sicher auf der Linux-Kommandozeile und kannst Dateien finden, lesen und einfache Textoperationen anwenden.</p>
+<p><strong>Voraussetzungen:</strong> Ein Terminal (Linux-VM, macOS oder PowerShell mit SSH). Ein Zettel oder eine Datei für dein Lernprotokoll.</p>
+<p><strong>Zeit:</strong> 45–90 Minuten.</p>
+<p><strong>Regel:</strong> Die Lösungen sind nur für dich. Veröffentliche keine erbeuteten Passwörter und keine Flag-Werte.</p>
+<h3>Verbindung aufnehmen</h3>
+<pre><code class="language-bash">ssh bandit0@bandit.labs.overthewire.org -p 2220
+</code></pre>
+<p>Das Passwort für den Start ist <code>bandit0</code>. Du landest als Benutzer <code>bandit0</code> auf dem Übungsrechner.</p>
+<h3>Die ersten Level – mit Hinweisen</h3>
+<p>Die genaue Aufgabenbeschreibung steht auf jedem Level in der Datei <code>README</code> oder direkt in der Ausgabe. Lies sie zuerst. Hier sind die Werkzeuge, mit denen du weiterkommst:</p>
+<table>
+<thead>
+<tr>
+<th>Von Level</th>
+<th>Aufgabe in Kurzform</th>
+<th>Werkzeuge / Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 → 1</td>
+<td>Passwort steht in der Datei <code>readme</code></td>
+<td><code>ls</code>, <code>cat readme</code></td>
+</tr>
+<tr>
+<td>1 → 2</td>
+<td>Datei heißt <code>-</code></td>
+<td><code>cat ./-</code></td>
+</tr>
+<tr>
+<td>2 → 3</td>
+<td>Datei mit Leerzeichen im Namen</td>
+<td><code>cat "./spaces in this filename"</code></td>
+</tr>
+<tr>
+<td>3 → 4</td>
+<td>Versteckte Datei</td>
+<td><code>ls -la</code>, dann <code>cat .hidden</code></td>
+</tr>
+<tr>
+<td>4 → 5</td>
+<td>Einzige für Menschen lesbare Datei</td>
+<td><code>file ./*</code>, dann die Textdatei mit <code>cat</code> lesen</td>
+</tr>
+<tr>
+<td>5 → 6</td>
+<td>Datei mit 1033 Bytes, nicht ausführbar</td>
+<td><code>find inhere -type f -size 1033c ! -executable</code></td>
+</tr>
+<tr>
+<td>6 → 7</td>
+<td>Datei gehört <code>bandit7</code>, Gruppe <code>bandit6</code>, 33 Bytes</td>
+<td><code>find / -user bandit7 -group bandit6 -size 33c 2&gt;/dev/null</code></td>
+</tr>
+<tr>
+<td>7 → 8</td>
+<td>Passwort steht in <code>data.txt</code> neben dem Wort „millionth“</td>
+<td><code>grep millionth data.txt</code></td>
+</tr>
+<tr>
+<td>8 → 9</td>
+<td>Einzige Zeile, die nur einmal vorkommt</td>
+<td><code>sort data.txt \| uniq -u</code></td>
+</tr>
+<tr>
+<td>9 → 10</td>
+<td>Zeilen mit mehreren <code>=</code> vor lesbarem Text</td>
+<td><code>strings data.txt \| grep '==='</code></td>
+</tr>
+<tr>
+<td>10 → 11</td>
+<td>Base64-kodierte Datei</td>
+<td><code>base64 -d data.txt</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Lernprotokoll führen</h3>
+<p>Lege eine Datei <code>bandit-notizen.md</code> an. Für jedes Level notiere:</p>
+<ol>
+<li>Was war die Aufgabe?</li>
+<li>Welchen Befehl habe ich benutzt?</li>
+<li>Was bedeutet jede Option des Befehls? (z. B. <code>-la</code>, <code>-type f</code>, <code>2&gt;/dev/null</code>)</li>
+<li>Was war die Lösungsidee in einem Satz?</li>
+</ol>
+<h3>Nächster Schritt</h3>
+<p>Wenn du bei Level 11 angekommen bist, hast du die Grundlagen. Versuche danach, die Level 11 bis 20 ohne Hinweise zu lösen, und lies bei Bedarf die Manpages mit <code>man befehl</code>.</p>
+<p><strong>Erfolgskontrolle:</strong> Du erreichst <code>bandit11</code> und kannst jede Zeile deines Lernprotokolls erklären.</p>
+<p><strong>Sicherheitsregel:</strong> Das ist ein Übungsrechner, der ausdrücklich für Bandit bereitgestellt wird. Verwende die gelernten Befehle nicht auf fremden Systemen.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>FBI: „Morris Worm“ – <a href="https://www.fbi.gov/history/famous-cases/morris-worm">https://www.fbi.gov/history/famous-cases/morris-worm</a></li>
+<li>Wikipedia: „Morris worm“ – <a href="https://en.wikipedia.org/wiki/Morris_worm">https://en.wikipedia.org/wiki/Morris_worm</a></li>
+<li>Cornell Alumni: „The ‘Morris Worm’: A Notorious Chapter of the Internet’s Infancy“ – <a href="https://alumni.cornell.edu/cornellians/morris-worm/">https://alumni.cornell.edu/cornellians/morris-worm/</a></li>
+<li>MIT: „The Robert Morris Internet Worm“ (Zeitdokumente) – <a href="https://groups.csail.mit.edu/mac/classes/6.805/articles/morris-worm.html">https://groups.csail.mit.edu/mac/classes/6.805/articles/morris-worm.html</a></li>
+<li>OverTheWire: Bandit – <a href="https://overthewire.org/wargames/bandit/">https://overthewire.org/wargames/bandit/</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-04">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 04</span>
+        <h2>Eine Zeile Code und die Welt brennt</h2>
+        <div class="meta"><span>📌 Log4Shell (CVE-2021-44228), Dezember 2021</span><span>🛠️ Einen Mini-Portscanner und einen einfachen Log-Analysator in Python schreiben</span><span>⏱️ 5,4 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-04.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-04.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-04.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-04-eine-zeile-code-und-die-welt-brennt.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Programmieren, Automatisieren und Abhängigkeiten<br />
+<strong>Echter Fall:</strong> Log4Shell (CVE-2021-44228), Dezember 2021<br />
+<strong>Praxisaufgabe:</strong> Einen Mini-Portscanner und einen einfachen Log-Analysator in Python schreiben<br />
+<strong>Audio:</strong> ca. 5–6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, in eurem Büro gibt es einen Kaffeeautomaten. Nicht irgendeinen, sondern ein Modell, das in fast jedem Bürogebäude der Welt steht. Eines Morgens stellt sich heraus: In der Steuerung dieses Automaten ist ein Fehler. Jemand kann von außen eine Nachricht schicken, die den Automaten dazu bringt, alles zu tun, was der Absender will. Kaffee kochen, Türen öffnen, die Kasse leeren. Und jetzt das Schlimme: Niemand in deiner Firma weiß, dass der Automat in eurem System hängt. Du hast ihn nicht gekauft. Du hast ein anderes Gerät gekauft, in dem zufällig dieselbe Steuerung verbaut ist.</p>
+<p>Genau so ähnlich war es im Dezember 2021 mit Log4Shell. Log4j ist eine sogenannte Bibliothek für Java-Programme. Eine Bibliothek ist wie ein fertiges Bauteil: Du musst nicht selbst schreiben, wie man eine Nachricht protokolliert, du nimmst einfach ein fertiges Stück Code. Log4j war extrem verbreitet. Große Unternehmen, Behörden, Spiele wie Minecraft, Clouds, Anwendungen – überall steckte dieses Stück Code drin.</p>
+<p>Die Schwachstelle heißt CVE-2021-44228 und bekam die höchste Schwerebewertung: CVSS 10 von 10. Im Kern ging es darum, dass Log4j bestimmte Zeichenfolgen in protokollierten Texten als besondere Anweisung interpretiert hat. Ein Angreifer konnte über eine Eingabe, die irgendwo geloggt wurde – etwa einen Benutzernamen, einen Suchbegriff oder einen HTTP-Header – Code auf dem Server ausführen lassen. Das ist so, als würdest du in ein Gästebuch schreiben: „Bitte lösche sofort alle Akten“ – und der Hausmeister liest das und macht es. Nur eben mit Programmcode.</p>
+<p>Entdeckt wurde das Problem nicht von einem großen Konzern, sondern von Chen Zhaojun von Alibaba Cloud, der es im November 2021 vertraulich an das Apache-Projekt meldete. Am 9. und 10. Dezember wurde die Öffentlichkeit informiert und ein Update veröffentlicht. Was dann passierte, war ein Wettlauf: Innerhalb weniger Tage begannen Angreifer weltweit, nach verwundbaren Servern zu suchen. Sicherheitsforscher beobachteten, wie versucht wurde, Kryptominer, Webshells und andere Schadsoftware zu installieren. Für Verteidiger begann eine der hektischsten Wochen seit Jahren: erst herausfinden, wo Log4j überhaupt eingesetzt wird, dann patchen, dann prüfen, ob man schon angegriffen wurde.</p>
+<p>Warum erzähle ich dir das? Weil es zeigt, wie modernes Programmieren funktioniert – und wo die Gefahr liegt. Kaum jemand schreibt heute noch alles selbst. Du baust ein Bürogebäude nicht aus selbst gesägten Ziegeln, sondern kaufst Fenster, Türen, Elektrik und Sanitär von verschiedenen Herstellern. Wenn ein Hersteller bei einem Bauteil einen Fehler macht, steckt der Fehler plötzlich in tausenden Gebäuden. In der Software nennt man das Lieferkette, Supply Chain.</p>
+<p>Für dich als Büromensch heißt das: Wenn dein Arbeitgeber eine Software nutzt, ist die Frage „Ist die Software sicher?“ viel zu einfach. Die bessere Frage ist: „Welche Bauteile stecken darin, wer pflegt sie, und wie schnell können wir ein Update einspielen?“ Und für dich persönlich: Wenn du programmieren lernst, lernst du nicht nur, wie man etwas baut. Du lernst, wie man Fehler findet, bevor sie jemand anderes findet.</p>
+<p>Damit kommen wir zum Praxisblock. Zwei kleine Aufgaben. Erste Aufgabe: Schreibe in Python einen Mini-Portscanner, der nur deinen eigenen Rechner prüft. Er soll testen, ob auf den Ports 22, 80, 443 und 8080 jemand zuhört. Danach startest du mit einem Einzeiler einen kleinen Webserver auf Port 8080 und schaust, ob dein Scanner ihn findet. Zweite Aufgabe: Schreibe ein kleines Skript, das eine Server-Logdatei liest und zählt, wie oft jede Statusnummer vorkommt – also wie viele Antworten mit 200, 404 oder 500 es gab. Das ist genau die Art von Automatisierung, die dir später bei der Auswertung von Angriffen hilft. Den Code und die Beispiel-Logdatei findest du in den Shownotes und im Materialordner.</p>
+<p>Drei Merksätze: Erstens, moderne Software ist zusammengesteckt, nicht selbst gebaut. Zweitens, eine einzelne Schwachstelle in einer weit verbreiteten Bibliothek kann Millionen Systeme betreffen. Drittens, wer programmieren kann, kann wiederkehrende Aufgaben automatisieren – und genau das machen Angreifer auch.</p>
+<p>In der nächsten Folge geht es um ein Datenleck bei Uber. Zwei Leute haben im Jahr 2016 nicht die Firewall durchbrochen und kein Passwort geraten. Sie sind an ein internes GitHub-Repository von Uber gelangt, in dem Zugangsdaten für den Amazon-Speicher lagen. Und was dann passierte, ist fast noch unglaublicher als der Einbruch selbst.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Mini-Portscanner und Log-Analyse in Python</h2>
+<p><strong>Ziel:</strong> Du schreibst zwei kleine, nützliche Python-Programme und verstehst die Grundidee von Automatisierung.</p>
+<p><strong>Voraussetzungen:</strong> Deine Linux-VM (oder Python 3 auf jedem System), ein Terminal.</p>
+<p><strong>Zeit:</strong> 30–45 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Der Portscanner darf ausschließlich <code>127.0.0.1</code> (deinen eigenen Rechner) oder eine eigene Labor-VM scannen. Niemals öffentliche IP-Adressen oder fremde Geräte.</p>
+<h3>Aufgabe 1: Mini-Portscanner</h3>
+<p>Lege die Datei <code>portscan.py</code> an:</p>
+<pre><code class="language-python">import socket
+
+# Nur die eigene Loopback-Adresse scannen!
+host = &quot;127.0.0.1&quot;
+ports = [22, 80, 443, 8080]
+
+for port in ports:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(0.3)
+    result = s.connect_ex((host, port))
+    if result == 0:
+        print(f&quot;Port {port}: offen&quot;)
+    else:
+        print(f&quot;Port {port}: geschlossen oder gefiltert&quot;)
+    s.close()
+</code></pre>
+<ol>
+<li>In einem zweiten Terminal einen Testserver starten:</li>
+</ol>
+<pre><code class="language-bash">mkdir -p /tmp/webserver &amp;&amp; echo &quot;Hallo aus dem Labor&quot; &gt; /tmp/webserver/index.html
+python3 -m http.server 8080 --directory /tmp/webserver
+</code></pre>
+<ol start="2">
+<li>Im ersten Terminal den Scanner ausführen:</li>
+</ol>
+<pre><code class="language-bash">python3 portscan.py
+</code></pre>
+<ol start="3">
+<li>
+<p>Erwartung: Port 8080 wird als offen gemeldet. Die anderen Ports hängen davon ab, ob in deiner VM Dienste wie SSH laufen.</p>
+</li>
+<li>
+<p>Experiment: Beende den Testserver mit <code>Strg + C</code> und starte den Scanner erneut. Port 8080 muss jetzt geschlossen sein.</p>
+</li>
+</ol>
+<p><strong>Was passiert hier?</strong> <code>socket.connect_ex()</code> versucht eine TCP-Verbindung aufzubauen. Rückgabewert <code>0</code> bedeutet: Jemand hat die Verbindung angenommen. Alles andere heißt: kein Dienst, keine Antwort oder blockiert.</p>
+<h3>Aufgabe 2: Log-Analyse</h3>
+<p>Eine Beispiel-Logdatei liegt im Materialordner unter <code>material/folge-04-access.log</code>. Sie enthält sechs Zeilen; du kannst sie auch selbst anlegen:</p>
+<pre><code class="language-text">192.168.56.10 - - [22/Dec/2026:10:00:01 +0100] &quot;GET /index.html HTTP/1.1&quot; 200 512
+192.168.56.11 - - [22/Dec/2026:10:00:04 +0100] &quot;GET /admin HTTP/1.1&quot; 404 153
+192.168.56.11 - - [22/Dec/2026:10:00:05 +0100] &quot;POST /login HTTP/1.1&quot; 200 1024
+192.168.56.12 - - [22/Dec/2026:10:00:09 +0100] &quot;GET /index.html HTTP/1.1&quot; 200 512
+192.168.56.13 - - [22/Dec/2026:10:00:15 +0100] &quot;GET /kontakt HTTP/1.1&quot; 404 150
+192.168.56.14 - - [22/Dec/2026:10:00:20 +0100] &quot;GET /index.html HTTP/1.1&quot; 200 512
+</code></pre>
+<p>Lege <code>logcount.py</code> an:</p>
+<pre><code class="language-python">from collections import Counter
+
+status_counts = Counter()
+
+with open(&quot;material/folge-04-access.log&quot;, encoding=&quot;utf-8&quot;) as f:
+    for line in f:
+        teile = line.split()
+        if len(teile) &gt;= 9:
+            status_counts[teile[8]] += 1
+
+for status, anzahl in sorted(status_counts.items()):
+    print(f&quot;Status {status}: {anzahl} Treffer&quot;)
+</code></pre>
+<p>Lege <code>logcount.py</code> im Podcast-Ordner (neben <code>material/</code>) ab und starte es von dort:</p>
+<pre><code class="language-bash">python3 logcount.py
+</code></pre>
+<p>Erwartete Ausgabe:</p>
+<pre><code class="language-text">Status 200: 4 Treffer
+Status 404: 2 Treffer
+</code></pre>
+<p><strong>Erfolgskontrolle:</strong> Der Scanner findet deinen Testserver auf Port 8080, und das Log-Skript zählt die Statusnummern korrekt.</p>
+<p><strong>Weiterdenken:</strong> Überlege, wie ein Angreifer viele fehlgeschlagene Logins in so einem Log erkennen würde (viele <code>401</code> oder <code>403</code> von derselben IP in kurzer Zeit). Genau darum geht es in Folge 11.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>CISA: „Apache Releases Log4j Version 2.15.0 to Address Critical RCE Vulnerability Under Exploitation“ (10. Dezember 2021) – <a href="https://www.cisa.gov/uscert/ncas/current-activity/2021/12/10/apache-releases-log4j-version-2150-address-critical-rce">https://www.cisa.gov/uscert/ncas/current-activity/2021/12/10/apache-releases-log4j-version-2150-address-critical-rce</a></li>
+<li>CISA: „Mitigating Log4Shell and Other Log4j-Related Vulnerabilities“ (AA21-356A) – <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a</a></li>
+<li>NIST NVD: CVE-2021-44228 – <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228">https://nvd.nist.gov/vuln/detail/CVE-2021-44228</a></li>
+<li>Wikipedia: „Log4Shell“ – <a href="https://en.wikipedia.org/wiki/Log4Shell">https://en.wikipedia.org/wiki/Log4Shell</a></li>
+<li>Apache Logging Services: Security-Advisories – <a href="https://logging.apache.org/security.html">https://logging.apache.org/security.html</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-05">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 05</span>
+        <h2>Der Schlüssel lag im Quellcode</h2>
+        <div class="meta"><span>📌 Das Uber-Datenleck von 2016</span><span>🛠️ Zwei eigene Labor-VMs im Host-only-Netz mit Nmap aufklären</span><span>⏱️ 5,2 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-05.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-05.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-05.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-05-der-schluessel-lag-im-quellcode.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Recon, OSINT und was öffentlich zugängliche Informationen verraten<br />
+<strong>Echter Fall:</strong> Das Uber-Datenleck von 2016<br />
+<strong>Praxisaufgabe:</strong> Zwei eigene Labor-VMs im Host-only-Netz mit Nmap aufklären<br />
+<strong>Audio:</strong> ca. 5 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du verlässt abends das Büro und lässt deinen Schlüsselbund auf dem Parkplatz liegen. Am nächsten Morgen ist er weg. Aber nicht nur das: Jemand hat mit dem Generalschlüssel die Firma betreten, die Personalakten fotografiert und die Kopien mitgenommen. Und als die Geschäftsführung davon erfährt, beschließt sie, es niemandem zu erzählen, sondern dem Dieb 100.000 Euro zu zahlen, damit er die Kopien löscht und schweigt.</p>
+<p>Klingt nach einem schlechten Krimi? Bei Uber ist es ungefähr so passiert. Im Oktober 2016 haben zwei Personen Daten von Uber erbeutet. Sie haben dafür nicht die Firewall durchbrochen und keinen Zero-Day ausgenutzt. Sie haben sich Zugang zu einem privaten GitHub-Repository von Uber verschafft. GitHub ist eine Plattform, auf der Entwickler ihren Code ablegen und gemeinsam daran arbeiten. In diesem internen Repository lagen Zugangsdaten für die Amazon-Cloud, genauer gesagt für einen Speicherbereich. Mit diesen Zugangsdaten luden die beiden Datenbank-Backups herunter.</p>
+<p>Was war betroffen? Rund 57 Millionen Nutzerinnen und Nutzer weltweit, darunter Fahrgäste und Fahrer. Bei den Fahrern waren unter anderem Führerscheinnummern dabei, bei den Fahrgästen Namen, E-Mail-Adressen und Telefonnummern. Uber zahlte den Angreifern 100.000 Dollar, angeblich im Rahmen eines Bug-Bounty-Programms, und ließ sie die Daten löschen. Öffentlich bekannt wurde der Vorfall erst im November 2017, unter dem neuen CEO Dara Khosrowshahi. Der frühere Sicherheitschef Joe Sullivan verlor seinen Job und wurde später von einem US-Gericht wegen Behinderung der Justiz und Verschleierung verurteilt. Uber selbst zahlte 148 Millionen Dollar an die US-Bundesstaaten und den District of Columbia.</p>
+<p>Jetzt fragst du dich vielleicht: Warum erzählt mir der Hacker von nebenan eine Geschichte über GitHub? Ganz einfach: Weil Aufklärung – auf Englisch Reconnaissance, kurz Recon – meistens nicht mit einem lauten Werkzeug beginnt, sondern mit offenen Augen. Angreifer fragen sich: Was verrät die Firma über sich? Welche Technik nutzt sie? Welche E-Mail-Adressen findet man? Welche Code-Schnipsel, Dokumente oder Testkonten liegen offen herum? Das ist kein Hexenwerk. Das ist Recherche. So wie du vor einem Bewerbungsgespräch die Firma googelst, nur mit einem anderen Ziel.</p>
+<p>Und hier ist der Bürovergleich: Der Schlüsselbund auf dem Parkplatz ist ein Passwort im Quellcode. Der Zugangsausweis, der an der Rezeption offen herumliegt, ist eine interne Dokumentation im Netz. Das offene Fenster im Erdgeschoss ist ein Testserver, der noch die Standard-Seite zeigt. Angreifer brechen nicht immer ein. Oft genügt es, dass jemand anderes die Tür offen gelassen hat.</p>
+<p>Was heißt das für dich? Erstens: Öffentlich ist nicht gleich harmlos. Wer im Internet sucht, findet mehr, als viele Firmen denken. Zweitens: Geheimnisse gehören nicht in Code, nicht in Screenshots und nicht in eine Chat-Nachricht an alle. Drittens: Wenn du in deiner Firma etwas entdeckst, das nach offenen Zugangsdaten aussieht, melde es deiner IT oder dem Sicherheitsteam. Nicht ausprobieren, nicht herumstöbern, nicht weiterleiten. Einfach melden und die Verantwortung abgeben.</p>
+<p>Für den Praxisblock bleiben wir schön brav im eigenen Labor. Deine Aufgabe: Baue zwei virtuelle Maschinen auf, die nur miteinander sprechen können – ein Host-only-Netz. Die eine VM ist dein Ziel, auf dem du einen Webserver und einen SSH-Server startest. Die andere ist dein Angreifer. Von dort aus scannst du das Ziel mit Nmap: Welche Ports sind offen? Welche Dienste und Versionen laufen dort? Der wichtige Unterschied: Du siehst nur, was ein Angreifer auch sehen würde, wenn er in eurem Netz wäre. Und du lernst, wie man Ports, Dienste und Versionen auseinanderhält. Die genaue Anleitung steht in den Shownotes.</p>
+<p>Drei Merksätze: Erstens, Recon beginnt mit öffentlich verfügbaren Informationen. Zweitens, Geheimnisse in Code oder auf GitHub sind wie Schlüssel auf dem Parkplatz. Drittens, melden statt herumstochern – neugierige Menschen, die Bescheid sagen, sind wertvoller als solche, die es für sich behalten.</p>
+<p>In der nächsten Folge geht es um Equifax und eine der größten Datenschutzkatastrophen der Geschichte. 147 Millionen Menschen, eine bekannte Sicherheitslücke, ein Patch, der seit Monaten verfügbar war – und trotzdem nicht eingespielt wurde. Es ist die Geschichte von einem offenen Fenster mit einem Schild daneben: „Bitte nicht einsteigen.“</p>
+<hr />
+<h2>Shownotes &amp; How-to: Zwei Labor-VMs mit Nmap aufklären</h2>
+<p><strong>Ziel:</strong> Du kannst in einem isolierten Netz herausfinden, welche Ports und Dienste auf einem Rechner erreichbar sind, und die Ergebnisse einordnen.</p>
+<p><strong>Voraussetzungen:</strong> VirtualBox, ca. 8 GB RAM für zwei VMs, deine Kali-VM aus Folge 1. Als Ziel reicht eine zweite kleine Ubuntu-VM. Wenn dein Rechner nicht genug RAM hat, nutze die kostenlose Nmap-Übungsmaschine in TryHackMe (Room „Nmap“).</p>
+<p><strong>Zeit:</strong> 45–60 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Der Scan läuft ausschließlich gegen die Host-only-IP deiner eigenen Ziel-VM. Scanne niemals öffentliche IP-Adressen, Firmennetze oder Geräte anderer Personen. Ein Portscan ist ein aktiver Eingriff und ohne Erlaubnis in Deutschland nicht erlaubt.</p>
+<h3>Schritt 1: Ziel-VM vorbereiten</h3>
+<ol>
+<li>Erstelle in VirtualBox eine Ubuntu-VM (oder klone deine vorhandene VM).</li>
+<li>Installiere im laufenden System die Dienste:</li>
+</ol>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y openssh-server nginx nmap
+</code></pre>
+<ol start="3">
+<li>Prüfe, ob sie laufen:</li>
+</ol>
+<pre><code class="language-bash">systemctl status ssh --no-pager
+systemctl status nginx --no-pager
+</code></pre>
+<h3>Schritt 2: Host-only-Netz einrichten</h3>
+<ol>
+<li>Schalte beide VMs aus.</li>
+<li>Gib bei beiden VMs unter <strong>Netzwerk</strong> zusätzlich zu Adapter 1 (NAT) einen <strong>Adapter 2</strong> mit <strong>Host-only Adapter</strong> hinzu. VirtualBox legt automatisch ein Netz wie <code>192.168.56.0/24</code> an.</li>
+<li>Starte beide VMs.</li>
+<li>Auf der Ziel-VM:</li>
+</ol>
+<pre><code class="language-bash">hostname -I
+</code></pre>
+<p>Notiere die IP, die mit <code>192.168.56.</code> beginnt. Sie ist die Ziel-IP für den Scan.</p>
+<h3>Schritt 3: Vom Angreifer scannen</h3>
+<p>Auf der Kali-VM (Angreifer):</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y nmap
+ip -4 addr show
+</code></pre>
+<p>Prüfe, dass deine Kali-VM ebenfalls eine Adresse im <code>192.168.56.0/24</code>-Netz hat. Dann:</p>
+<pre><code class="language-bash">nmap -sV -p- 192.168.56.XXX
+</code></pre>
+<p>Ersetze <code>192.168.56.XXX</code> durch die IP der Ziel-VM. Der Scan aller 65.535 Ports kann ein bis zwei Minuten dauern. Du solltest unter anderem sehen:</p>
+<ul>
+<li>Port 22/tcp – SSH</li>
+<li>Port 80/tcp – HTTP (nginx)</li>
+</ul>
+<p>Danach ein gezielterer Scan:</p>
+<pre><code class="language-bash">sudo nmap -sS -sV -p 22,80,443 192.168.56.XXX
+</code></pre>
+<p>Vergleiche die Ausgaben: <code>-sT</code> beziehungsweise <code>-sV</code> und <code>-sS</code> verhalten sich unterschiedlich; <code>-sS</code> ist ein SYN-Scan und braucht Root-Rechte.</p>
+<h3>Schritt 4: Dokumentieren</h3>
+<p>Erstelle <code>labs/nmap-lab.md</code>:</p>
+<ol>
+<li>Ziel-IP und Netz</li>
+<li>Offene Ports mit Dienst und Version</li>
+<li>Welche Ports waren geschlossen?</li>
+<li>Was könnte ein Angreifer mit diesen Informationen anfangen?</li>
+<li>Welche drei Maßnahmen würdest du empfehlen? (z. B. unnötige Dienste abschalten, Firewall, starke Authentifizierung)</li>
+</ol>
+<h3>Vertiefung</h3>
+<p>Bearbeite den TryHackMe-Room „Nmap“ oder „Network Security“ und vergleiche deine Notizen.</p>
+<p><strong>Erfolgskontrolle:</strong> Dein Dokument listet die offenen Ports 22 und 80 korrekt auf und enthält eine sinnvolle Empfehlung.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>The Verge: „Former Uber security chief convicted on charges of covering up a hack in 2016“ (5. Oktober 2022) – <a href="https://www.theverge.com/2022/10/5/23390063/uber-security-chief-convicted-hack-cover-up-bounty-payment">https://www.theverge.com/2022/10/5/23390063/uber-security-chief-convicted-hack-cover-up-bounty-payment</a></li>
+<li>U.S. Department of Justice: „Uber Enters Non-Prosecution Agreement Related to 2016 Data Breach“ – <a href="https://www.justice.gov/usao-ndca/pr/uber-enters-non-prosecution-agreement">https://www.justice.gov/usao-ndca/pr/uber-enters-non-prosecution-agreement</a></li>
+<li>BankInfoSecurity: „Uber Reaches $148 Million Breach Settlement With States“ – <a href="https://www.bankinfosecurity.com/uber-reaches-148-million-breach-settlement-states-a-11560">https://www.bankinfosecurity.com/uber-reaches-148-million-breach-settlement-states-a-11560</a></li>
+<li>TechCrunch: „Uber data breach from 2016 affected 57 million riders and drivers“ (21. November 2017) – <a href="https://techcrunch.com/2017/11/21/uber-data-breach-from-2016-affected-57-million-riders-and-drivers/">https://techcrunch.com/2017/11/21/uber-data-breach-from-2016-affected-57-million-riders-and-drivers/</a></li>
+<li>Wikipedia: „Uber“ (Abschnitt zu Datenlecks und Sicherheitsvorfällen) – <a href="https://en.wikipedia.org/wiki/Uber">https://en.wikipedia.org/wiki/Uber</a></li>
+<li>TryHackMe: Room „Nmap“ – <a href="https://tryhackme.com/">https://tryhackme.com/</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-06">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 06</span>
+        <h2>Der Patch, der nicht installiert wurde</h2>
+        <div class="meta"><span>📌 Der Equifax-Datenleck von 2017</span><span>🛠️ Zwei Labs in der PortSwigger Web Security Academy lösen</span><span>⏱️ 6,1 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-06.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-06.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-06.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-06-der-patch-der-nicht-installiert-wurde.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Web-Security – wie Webseiten funktionieren und wo sie typischerweise brechen<br />
+<strong>Echter Fall:</strong> Der Equifax-Datenleck von 2017<br />
+<strong>Praxisaufgabe:</strong> Zwei Labs in der PortSwigger Web Security Academy lösen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, in deiner Firma gibt es ein Fenster im Erdgeschoss. Vor sechs Monaten hat der Hersteller ein neues Sicherheitsglas herausgebracht und allen Kunden geschrieben: „Bitte tauscht das Glas aus, es gibt da ein Problem.“ Die Bestellung liegt in der Schublade, das Glas steht im Lager, aber eingebaut hat es niemand. Und dann kommt jemand vorbei, drückt gegen das alte Glas, es zerspringt, und er spaziert durchs Büro, als wäre er bei euch angestellt.</p>
+<p>Bei Equifax ist genau das passiert – nur digital. Equifax ist eine der größten Wirtschaftsauskunfteien der Welt. Wenn du in den USA einen Kredit beantragst, entscheidet oft auch Equifax mit, wie vertrauenswürdig du bist. Die Firma hatte ein Online-Portal, über das Verbraucher Streitfälle einreichen konnten. Dieses Portal lief auf einem Web-Framework namens Apache Struts.</p>
+<p>Im März 2017 wurde eine schwere Sicherheitslücke in Apache Struts bekannt: CVE-2017-5638. Über eine präparierte Anfrage an eine verwundbare Struts-Anwendung konnte ein Angreifer Code auf dem Server ausführen. Der Hersteller veröffentlichte ein Update. Bei Equifax wurde dieses Update jedoch nicht eingespielt. Laut der US-Handelsaufsicht FTC hatte das Sicherheitsteam sogar angeordnet, alle verwundbaren Systeme innerhalb von 48 Stunden zu patchen – aber niemand prüfte, ob das auch wirklich geschah. Zwischen Mai und Juli 2017 nutzten Angreifer die Lücke aus und griffen auf große Mengen personenbezogener Daten zu. Equifax bemerkte den Angriff erst Ende Juli und informierte die Öffentlichkeit am 7. September 2017.</p>
+<p>Das Ausmaß war gewaltig: Daten von etwa 147,9 Millionen Amerikanerinnen und Amerikanern, dazu rund 15,2 Millionen Briten und etwa 19.000 Kanadier. Namen, Geburtsdaten, Sozialversicherungsnummern, Adressen, teils Kreditkartendaten. Im Jahr 2019 einigte sich Equifax mit der US-Handelsaufsicht FTC, der Verbraucherschutzbehörde CFPB und den Bundesstaaten auf einen Vergleich von mindestens 575 Millionen Dollar, der auf bis zu 700 Millionen Dollar anwachsen konnte. Es ist bis heute einer der teuersten Datenlecks der Geschichte.</p>
+<p>Was mich daran besonders beschäftigt: Es war keine exotische Superwaffe. Es war eine bekannte Schwachstelle, für die es seit Monaten einen Patch gab. Man könnte sagen: Der Fehler war nicht nur technisch. Der Fehler war organisatorisch. Niemand hatte den Überblick, welche Software wo lief, wer für das Patchen zuständig war und wie dringend das war.</p>
+<p>Und jetzt der Bürovergleich: Eine Webseite ist wie ein Empfangstresen. Du gibst deinen Namen an, sagst, was du willst, und der Mitarbeiter hinter dem Tresen holt die passende Akte. Aber wenn der Tresen nicht prüft, was du sagst, kann er Dinge tun, die er nie tun sollte. Du sagst nicht „Ich hätte gern meine Akte“, sondern vielleicht „Ich hätte gern alle Akten“ – und wenn die Anwendung nicht sauber ist, bekommst du sie.</p>
+<p>Die zwei wichtigsten Fehlerklassen heißen SQL-Injection und Cross-Site Scripting. Bei SQL-Injection baust du in eine Eingabe etwas ein, das die Datenbankabfrage umlenkt. Bei Cross-Site Scripting schmuggelst du Skriptcode in eine Seite, der dann im Browser eines anderen Nutzers läuft. Beide sind seit Jahrzehnten bekannt, beide stehen in den OWASP Top 10, und beide tauchen immer noch regelmäßig auf. Das ist wie mit dem offenen Fenster: Alle wissen, dass man es schließen muss. Getan wird es erst, wenn jemand kommt und es macht.</p>
+<p>Was heißt das für dich im Büro? Erstens: Updates sind keine lästige Pflicht, sondern Sicherheitsarbeit. Wenn die IT sagt „Wir müssen patchen“, ist das kein Grund, sich zu beschweren, sondern ein Grund, Danke zu sagen. Zweitens: Wenn du eine Webseite oder ein Formular entwickeln lässt, frage nicht nur, ob es schön aussieht, sondern ob Eingaben geprüft und Ausgaben sicher kodiert werden. Drittens: Je mehr Daten du speicherst, desto größer der Schaden, wenn sie wegkommen. Datensparsamkeit ist keine Bürokratie, sondern Risikomanagement.</p>
+<p>Kommen wir zum Praxisblock. Deine Aufgabe: Löse zwei Labs in der PortSwigger Web Security Academy. Das ist eine kostenlose Lernplattform der Firma hinter Burp Suite, und die Labs sind ausdrücklich zum Üben gedacht. Das erste Lab dreht sich um SQL-Injection: Du sollst Produkte sichtbar machen, die eigentlich nicht veröffentlicht sind. Das zweite Lab dreht sich um Reflected Cross-Site Scripting: Du sollst in einer Suchfunktion einen harmlosen Skript-Test unterbringen. Du lernst dabei, mit Burp Suite Anfragen abzufangen und zu verändern. Und du schreibst zu jedem Lab auf, wo die Ursache lag und wie man sie behebt. Die Anleitung steht in den Shownotes.</p>
+<p>Drei Merksätze: Ein bekannter Patch, der nicht installiert wird, ist wie ein offenes Fenster mit Warnschild. Webseiten müssen jede Eingabe misstrauisch behandeln. Und: Je länger ein Angriff unentdeckt bleibt, desto größer der Schaden – Equifax brauchte Wochen, um den Einbruch zu bemerken.</p>
+<p>In der nächsten Folge geht es um Colonial Pipeline, eine der wichtigsten Benzinpipelines der USA. Im Mai 2021 musste die Firma den Betrieb stoppen, weil ein Angreifer über einen alten VPN-Zugang ins Netz gekommen war. Fünf Tage lang. Und ein einziges Passwort reichte.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Zwei PortSwigger-Labs lösen</h2>
+<p><strong>Ziel:</strong> Du kannst HTTP-Anfragen mit Burp Suite abfangen und verändern, zwei klassische Web-Schwachstellen praktisch erkennen und die passende Behebung erklären.</p>
+<p><strong>Voraussetzungen:</strong> Browser, kostenloses Konto bei PortSwigger, Internet. Burp Suite Community Edition ist in Kali vorinstalliert; alternativ von <a href="https://portswigger.net/burp/communitydownload">https://portswigger.net/burp/communitydownload</a> herunterladen.</p>
+<p><strong>Zeit:</strong> 45–75 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Die Labs sind ausdrücklich zum Üben freigegeben. Wende die Techniken nicht auf echte Webseiten an. Ein SQL-Injection- oder XSS-Test gegen eine fremde Seite ist ein Angriff und kann strafbar sein.</p>
+<h3>Schritt 1: Burp Suite vorbereiten</h3>
+<ol>
+<li>Starte Burp Suite Community Edition. Falls gefragt: <strong>Temporary project</strong> und <strong>Use Burp defaults</strong> wählen.</li>
+<li>Öffne den Reiter <strong>Proxy</strong> → <strong>Intercept</strong> und stelle sicher, dass „Intercept is on“ aktiviert ist.</li>
+<li>Klicke auf <strong>Open browser</strong>. Burp startet einen eigenen Chromium-Browser, der bereits korrekt über Burp läuft. (Das ist der einfachste Weg, weil Zertifikate und Proxy automatisch passen.)</li>
+<li>Melde dich im Burp-Browser bei deinem PortSwigger-Konto an.</li>
+</ol>
+<h3>Schritt 2: Lab 1 – SQL-Injection</h3>
+<ol>
+<li>Öffne im Burp-Browser: <a href="https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data">https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data</a></li>
+<li>Klicke auf <strong>Access the lab</strong>. Es öffnet sich ein Shop mit einer Kategorieauswahl.</li>
+<li>Wähle eine Kategorie, z. B. „Gifts“. In der URL erscheint der Parameter <code>category=Gifts</code>.</li>
+<li>In Burp unter <strong>Proxy → HTTP history</strong> den Request ansehen und mit Rechtsklick an <strong>Repeater</strong> senden.</li>
+<li>Im Repeater änderst du den Wert von <code>category</code> schrittweise. Probiere zuerst ein einfaches Anführungszeichen (<code>'</code>) an den Wert anzuhängen und sende die Anfrage mit <strong>Send</strong>. Beobachte die Antwort: Gibt es einen SQL-Fehler? Wie viele Produkte werden angezeigt?</li>
+<li>Das Ziel des Labs ist, ein nicht veröffentlichtes Produkt anzuzeigen. Nutze die Hinweise und den <strong>Solution</strong>-Button auf der Lab-Seite, wenn du feststeckst. Wichtig ist, dass du den Effekt in der Antwort siehst.</li>
+<li>Notiere: Welche SQL-Abfrage könnte der Server gebaut haben? Warum hat deine Veränderung sie beeinflusst?</li>
+</ol>
+<h3>Schritt 3: Lab 2 – Reflected XSS</h3>
+<ol>
+<li>Öffne: <a href="https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded">https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded</a></li>
+<li>Klicke auf <strong>Access the lab</strong>.</li>
+<li>Nutze die Suchfunktion des Shops und gib einen harmlosen Test wie <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> ein. Das Lab ist genau dafür gebaut, dass dieser Test funktioniert.</li>
+<li>Beobachte, ob der Browser einen Alert zeigt. Wenn nicht, prüfe, ob der Test wirklich in der Antwort der Seite landet, und schaue dir die HTML-Ausgabe an.</li>
+<li>Notiere: Warum wird der eingegebene Text als Code ausgeführt, obwohl er nur eine Suche sein sollte? Welche zwei Maßnahmen verhindern das? (Ausgabe kodieren; Inhalte nur als Text behandeln.)</li>
+</ol>
+<h3>Schritt 4: Kurzbericht schreiben</h3>
+<p>Lege <code>labs/web-security.md</code> an. Für jedes Lab:</p>
+<ul>
+<li><strong>Symptom:</strong> Was hast du beobachtet?</li>
+<li><strong>Ursache:</strong> Welche Eingabe wurde wie unsicher verarbeitet?</li>
+<li><strong>Behebung:</strong> Konkrete Maßnahme (z. B. parametrisierte SQL-Abfragen, Prepared Statements, Kontextabhängiges Output-Encoding, Content Security Policy als zusätzliche Schicht)</li>
+<li><strong>Merksatz:</strong> Ein Satz, den du dir merkst</li>
+</ul>
+<p><strong>Erfolgskontrolle:</strong> Beide Labs zeigen das geforderte Ergebnis, und dein Bericht nennt zu jedem Lab Ursache und Behebung.</p>
+<p><strong>Weiterführend:</strong> PortSwigger hat kostenlose Lernpfade zu SQL-Injection, XSS und Access Control. Nach den zwei Labs sind das die nächsten sinnvollen Übungen.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>FTC: „Equifax to Pay $575 Million as Part of Settlement with FTC, CFPB, and States Related to 2017 Data Breach“ (22. Juli 2019) – <a href="https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach">https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach</a></li>
+<li>FTC: Verfahrensseite „Equifax, Inc.“ – <a href="https://www.ftc.gov/legal-library/browse/cases-proceedings/172-3203-equifax-inc">https://www.ftc.gov/legal-library/browse/cases-proceedings/172-3203-equifax-inc</a></li>
+<li>Wikipedia: „2017 Equifax data breach“ – <a href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">https://en.wikipedia.org/wiki/2017_Equifax_data_breach</a></li>
+<li>NIST NVD: CVE-2017-5638 – <a href="https://nvd.nist.gov/vuln/detail/CVE-2017-5638">https://nvd.nist.gov/vuln/detail/CVE-2017-5638</a></li>
+<li>PortSwigger Web Security Academy: SQL-Injection-Lab – <a href="https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data">https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data</a></li>
+<li>PortSwigger Web Security Academy: Reflected-XSS-Lab – <a href="https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded">https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-07">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 07</span>
+        <h2>Ein alter VPN-Zugang und fünf Tage ohne Sprit</h2>
+        <div class="meta"><span>📌 Der Ransomware-Angriff auf Colonial Pipeline im Mai 2021</span><span>🛠️ Einen ARP-Spoofing-Angriff in einer Übungs-Capture erkennen</span><span>⏱️ 6,1 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-07.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-07.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-07.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-07-ein-alter-vpn-zugang-und-fuenf-tage-ohne-sprit.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Netzwerk- und Systemangriffe verstehen – VPN, MFA, Segmentierung und ARP<br />
+<strong>Echter Fall:</strong> Der Ransomware-Angriff auf Colonial Pipeline im Mai 2021<br />
+<strong>Praxisaufgabe:</strong> Einen ARP-Spoofing-Angriff in einer Übungs-Capture erkennen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du arbeitest in einem großen Bürogebäude. Irgendwann vor Jahren gab es einen Hintereingang für Lieferanten. Den Schlüssel dafür hat mal ein Mitarbeiter bekommen, der längst in Rente ist. Die Tür wurde nie zugemauert, das Schloss nie gewechselt. Eines Nachts steht jemand an dieser Tür, schließt auf und geht durchs Gebäude, als wäre er hier zu Hause.</p>
+<p>Bei Colonial Pipeline war es im Mai 2021 so ähnlich – nur mit einem VPN-Zugang. Colonial betreibt eine der größten Benzin- und Kerosinpipelines der USA, rund 8.850 Kilometer lang, von Texas bis in den Südosten des Landes. Am 7. Mai 2021 stellte die Firma fest, dass ein Angreifer in ihr Computersystem eingedrungen war. Der Zugang führte über ein altes VPN-Konto, das laut Aussage des damaligen CEO vor dem US-Senat nur mit einem Passwort geschützt war – ohne Mehrfaktor-Authentifizierung. Das Konto war eigentlich nicht mehr für den normalen Betrieb gedacht, aber es war noch aktiv.</p>
+<p>Hinter dem Angriff steckte die Ransomware-Gruppe DarkSide. Die Angreifer stahlen rund 100 Gigabyte Daten und verschlüsselten Systeme. Colonial schloss die Pipeline vorsorglich komplett ab, weil man nicht sicher sagen konnte, wie weit der Angriff reichte. Das hatte massive Folgen: Tankstellen im Südosten der USA gingen leer aus, Menschen hamsterten Benzin, die Preise stiegen, und die US-Regierung rief den Notstand aus. Colonial zahlte schließlich 75 Bitcoin, damals etwa 4,4 Millionen Dollar, an die Erpresser. Einen Monat später gelang es dem US-Justizministerium, einen Teil davon wieder einzufangen: rund 2,3 Millionen Dollar.</p>
+<p>Jetzt nimm das nicht als Hollywood-Geschichte, sondern als Handwerksunterricht. Drei Dinge sind hier schiefgelaufen. Erstens: Ein alter Zugang war noch aktiv. Zweitens: Dieser Zugang hatte keine Mehrfaktor-Authentifizierung. Drittens: Ein kompromittiertes IT-System konnte offenbar weitreichende Auswirkungen auf den Betrieb haben. Wenn ein einziger gestohlener Passwort-Login genügt, um ein ganzes Land in Schwierigkeiten zu bringen, dann ist das keine Frage von Pech. Das ist eine Frage von Architektur.</p>
+<p>Und hier kommt der ARP-Teil, den wir uns heute ansehen. ARP ist ein Protokoll, das in jedem lokalen Netzwerk läuft. Stell dir vor, in einem Büro hängt an der Wand eine Liste: „Zimmer 1 gehört Frau Müller, Zimmer 2 gehört Herrn Meyer.“ Wenn du jemanden im Flur suchst, fragst du: „Wer hat Zimmer 2?“ Und jemand antwortet: „Ich! Meine Tür ist die mit der Nummer 2.“ Dein Gehirn merkt sich: Zimmer 2 = diese Tür. Genau das macht ein Computer mit ARP: Er ruft in die Runde: „Wer hat die IP-Adresse 192.168.56.1?“ Und die zugehörige Netzwerkkarte antwortet mit ihrer MAC-Adresse. Diese Zuordnung merkt sich der Computer in seiner ARP-Tabelle.</p>
+<p>Das Problem: ARP hat kein Vertrauen und keine Prüfung. Jeder kann antworten. Ein Angreifer im selben Netzwerk kann also sagen: „Hallo Opfer, ich bin der Router, meine MAC-Adresse ist die und die.“ Wenn das Opfer das glaubt, schickt es seinen gesamten Verkehr zuerst an den Angreifer. Der kann ihn weiterleiten und dabei mitlesen. Das nennt man ARP-Spoofing oder Man-in-the-Middle. Und genau deshalb ist es so wichtig, dass ein Netzwerk nicht darin besteht, dass alle mit allen reden und jeder jedem glaubt.</p>
+<p>Für dich im Büro heißt das: Wenn du im Homeoffice oder im Gäste-WLAN sitzt, bist du in einem gemeinsamen Netz. Wenn deine Firma ein internes WLAN für alle Geräte hat, in dem auch der Drucker, die Überwachungskamera und der Laptop des Praktikanten hängen, dann ist das wie ein Großraumbüro ohne Trennwände. Netzsegmentierung ist nichts anderes als der gesunde Menschenverstand für Netzwerke: Gäste getrennt von internen Systemen, Produktion getrennt von Verwaltung, kritische Anlagen getrennt vom Internetzugang.</p>
+<p>Kommen wir zum Praxisblock. Wir bauen heute nichts nach, was du gegen fremde Netze einsetzen könntest. Stattdessen lernst du, einen Angriff zu erkennen. Im Materialordner liegt eine kleine, künstlich erzeugte Wireshark-Capture namens <code>folge-07-arp-spoofing.pcap</code>. Sie zeigt den ARP-Verkehr in einem Labor mit der IP 192.168.56.1 als Router. Am Anfang antwortet der Router mit einer bestimmten MAC-Adresse. Später taucht plötzlich eine andere MAC-Adresse für dieselbe IP auf. Deine Aufgabe: Öffne die Datei in Wireshark, filtere nach ARP und finde heraus, welche IP-Adresse von zwei verschiedenen MAC-Adressen beansprucht wird. Schau dir danach an, wohin das Opfer seinen Datenverkehr schickt. Und überlege, welche zwei Schutzmaßnahmen du in einem Firmennetz einbauen würdest. Die Anleitung steht in den Shownotes.</p>
+<p>Drei Merksätze für heute: Alte Konten sind wie alte Hintertüren – sie müssen geschlossen werden. Ein Passwort allein ist keine starke Tür, erst Mehrfaktor-Authentifizierung macht sie stabil. Und im Netzwerk gilt: Nicht jeder darf jedem glauben.</p>
+<p>In der nächsten Folge geht es um NotPetya, den zerstörerischsten Cyberangriff der Geschichte. Eine ukrainische Steuersoftware bekommt ein Update – und plötzlich stehen bei Maersk 45.000 Computer still. Wir schauen uns an, warum ein einziger Domänen-Administrator-Zugang eine ganze Firma lahmlegen kann.</p>
+<hr />
+<h2>Shownotes &amp; How-to: ARP-Spoofing in einer Capture erkennen</h2>
+<p><strong>Ziel:</strong> Du verstehst, wie ARP funktioniert, wie ein ARP-Spoofing-Angriff im Mitschnitt aussieht und wie man sich dagegen schützt.</p>
+<p><strong>Voraussetzungen:</strong> Wireshark in deiner Linux-VM, die Datei <code>material/folge-07-arp-spoofing.pcap</code> aus diesem Podcast-Ordner.</p>
+<p><strong>Zeit:</strong> 25–40 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Die Capture ist künstlich und für Übungszwecke erstellt. Die IP-Adressen und MAC-Adressen sind erfunden. Du brauchst und sollst keine Spoofing-Werkzeuge gegen fremde Netze einsetzen.</p>
+<h3>Hintergrund in 30 Sekunden</h3>
+<ul>
+<li><strong>IP-Adresse:</strong> logische Adresse eines Rechners, z. B. <code>192.168.56.101</code>.</li>
+<li><strong>MAC-Adresse:</strong> physische Adresse der Netzwerkkarte, z. B. <code>02:00:00:00:00:01</code>.</li>
+<li><strong>ARP:</strong> Protokoll, mit dem ein Rechner die MAC-Adresse zu einer bekannten IP-Adresse im lokalen Netz findet.</li>
+<li><strong>ARP-Cache:</strong> Tabelle, in der diese Zuordnung kurz gespeichert wird.</li>
+</ul>
+<h3>Schritt 1: Datei öffnen</h3>
+<p>In der Linux-VM, im Podcast-Ordner:</p>
+<pre><code class="language-bash">wireshark material/folge-07-arp-spoofing.pcap
+</code></pre>
+<p>Alternativ kannst du die Datei auf deinen normalen Rechner kopieren und dort mit Wireshark öffnen.</p>
+<h3>Schritt 2: ARP-Pakete ansehen</h3>
+<ol>
+<li>Gib oben in die Filterleiste ein:</li>
+</ol>
+<pre><code>arp
+</code></pre>
+<ol start="2">
+<li>Du siehst ARP-Requests (<code>Opcode 1</code>, „Who has …?“) und ARP-Replies (<code>Opcode 2</code>, „… is at …“).</li>
+<li>Klicke ein Paket an und klappe in der Detailansicht „Address Resolution Protocol“ auf. Notiere die Felder:
+   - <code>Sender IP address</code>
+   - <code>Sender MAC address</code>
+   - <code>Target IP address</code>
+   - <code>Target MAC address</code>
+   - Bei manchen Wireshark-Versionen heißen die Felder <code>arp.src.proto_ipv4</code>, <code>arp.src.hw_mac</code> usw.</li>
+</ol>
+<h3>Schritt 3: Die Auffälligkeit finden</h3>
+<p>Filtere nur die ARP-Antworten:</p>
+<pre><code>arp.opcode == 2
+</code></pre>
+<p>Beantworte:</p>
+<ol>
+<li>Welche MAC-Adresse wird für die IP <code>192.168.56.1</code> zuerst genannt?</li>
+<li>Welche andere MAC-Adresse wird später für dieselbe IP genannt?</li>
+<li>Welcher Rechner hat die zweite Antwort geschickt? Ist er der rechtmäßige Besitzer der IP?</li>
+<li>Filtere zusätzlich nach dem Opfer und schau dir das ICMP-Paket an:</li>
+</ol>
+<pre><code>icmp
+</code></pre>
+<p>Prüfe bei dem Paket, welche <strong>Ethernet-Zieladresse</strong> (<code>Ethernet II → Destination</code>) verwendet wird. Ist das die MAC des Routers oder die des Angreifers?</p>
+<p><strong>Auflösung:</strong> In der Capture antwortet der echte Router <code>192.168.56.1</code> zunächst mit der MAC <code>02:00:00:00:00:fe</code>. Später schickt der Angreifer mit der MAC <code>02:00:00:00:00:66</code> eine ARP-Antwort, in der er behauptet, <code>192.168.56.1</code> zu sein. Das Opfer <code>192.168.56.101</code> übernimmt diese falsche Zuordnung und schickt sein ICMP-Paket an die MAC des Angreifers.</p>
+<h3>Schritt 4: Schutzmaßnahmen notieren</h3>
+<p>Schreibe in dein Lernprotokoll:</p>
+<ul>
+<li><strong>Dynamic ARP Inspection (DAI):</strong> Switches prüfen ARP-Pakete gegen eine vertrauenswürdige Zuordnung (DHCP Snooping).</li>
+<li><strong>Netzsegmentierung:</strong> VLANs, getrennte Netze für Gäste, Büro, Produktion.</li>
+<li><strong>Port-Security / 802.1X:</strong> Nur bekannte Geräte an Switch-Ports zulassen.</li>
+<li><strong>Monitoring:</strong> Werkzeuge wie Zeek, IDS oder Wireshark-Regeln können doppelte ARP-Zuordnungen melden.</li>
+<li><strong>Endgeräte-Schutz:</strong> ARP-Firewalls oder statische Einträge sind in großen Netzen aufwendig, in kritischen kleinen Netzen aber eine Option.</li>
+</ul>
+<p><strong>Erfolgskontrolle:</strong> Du nennst die IP, die von zwei MAC-Adressen beansprucht wird, und erklärst, warum das Opfer seinen Verkehr an den Angreifer schickt.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>Reuters: „One password allowed hackers to disrupt Colonial Pipeline, CEO tells senators“ (8. Juni 2021) – <a href="https://www.reuters.com/business/colonial-pipeline-ceo-tells-senate-cyber-defenses-were-compromised-ahead-hack-2021-06-08/">https://www.reuters.com/business/colonial-pipeline-ceo-tells-senate-cyber-defenses-were-compromised-ahead-hack-2021-06-08/</a></li>
+<li>The Hill: „Colonial Pipeline CEO grilled over ransomware attack“ (Juni 2021) – <a href="https://thehill.com/policy/energy-environment/557381-colonial-pipeline-ceo-grilled-over-ransomware-attack/">https://thehill.com/policy/energy-environment/557381-colonial-pipeline-ceo-grilled-over-ransomware-attack/</a></li>
+<li>U.S. Department of Justice: „Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside“ (7. Juni 2021) – <a href="https://www.justice.gov/usao-ndca/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists">https://www.justice.gov/usao-ndca/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists</a></li>
+<li>CISA: „DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks“ (AA21-131A) – <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a</a></li>
+<li>Wikipedia: „Colonial Pipeline ransomware attack“ – <a href="https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack">https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-08">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 08</span>
+        <h2>Das Steuerprogramm-Update, das Firmen löschte</h2>
+        <div class="meta"><span>📌 NotPetya, 27. Juni 2017</span><span>🛠️ Eine kleine Active-Directory-Domäne mit Windows Server und Client aufbauen</span><span>⏱️ 6,1 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-08.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-08.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-08.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-08-das-steuerprogramm-update-das-firmen-loeschte.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Active Directory, Windows-Domänen und laterale Bewegung<br />
+<strong>Echter Fall:</strong> NotPetya, 27. Juni 2017<br />
+<strong>Praxisaufgabe:</strong> Eine kleine Active-Directory-Domäne mit Windows Server und Client aufbauen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, in eurem Büro gibt es einen Hausmeister, der für alle Abteilungen einen Generalschlüssel hat. Er kommt in die Buchhaltung, in die IT, in die Chefetage, in jeden Serverraum. Das ist praktisch, weil er überall putzen kann. Aber wenn jemand seinen Schlüssel stiehlt, kann diese Person plötzlich auch überall putzen – oder eben nicht nur putzen.</p>
+<p>Genau dieses Prinzip steckt hinter Active Directory, dem zentralen Verzeichnisdienst von Microsoft. In fast jedem größeren Unternehmen hängen die Windows-Rechner an einer Domäne. Ein Benutzer meldet sich einmal an und bekommt je nach Gruppe Rechte: Die Buchhalterin darf auf das Buchhaltungslaufwerk, der IT-Administrator auf die Server. Active Directory verwaltet Benutzer, Gruppen, Computer und Richtlinien. Es ist das Nervensystem eines Windows-Netzwerks.</p>
+<p>Und jetzt zur Geschichte. Wir schreiben den 27. Juni 2017. In der Ukraine nutzen fast alle Unternehmen eine Buchhaltungssoftware namens M.E.Doc. Die Entwicklerfirma wird gehackt – nach Erkenntnissen der Ermittler bereits seit April 2017. Die Angreifer schleusen eine manipulierte Version in den Update-Mechanismus ein. Kunden laden also ein offizielles Update herunter, und mit diesem Update kommt eine Schadsoftware auf ihre Rechner. Sie heißt NotPetya.</p>
+<p>NotPetya tarnt sich als Ransomware, also als Erpressersoftware, die Daten verschlüsselt und Lösegeld verlangt. Tatsächlich ist es ein Zerstörungswerkzeug: Die Daten sind danach praktisch unwiederbringlich verschlüsselt. Und es verbreitet sich rasant. Innerhalb von Minuten bis Stunden springt es von Rechner zu Rechner. Es nutzt eine bekannte Sicherheitslücke in Windows, EternalBlue, die eigentlich schon im März 2017 gepatcht worden war. Es stiehlt Zugangsdaten mit einer angepassten Version des Tools Mimikatz. Und es nutzt ganz normale Windows-Administrationswerkzeuge wie PsExec und WMI, um sich auf anderen Rechnern auszuführen.</p>
+<p>Für viele Unternehmen wurde es eine Katastrophe. Besonders bekannt ist der Fall Maersk, die größte Containerreederei der Welt. Bei Maersk fielen Tausende Systeme aus. Das Unternehmen musste nach eigenen Angaben rund 45.000 Computer, 4.000 Server und 2.500 Anwendungen neu aufsetzen – innerhalb von etwa zehn Tagen. Der Schaden wird auf 250 bis 300 Millionen Dollar geschätzt. Weltweit gehen Schätzungen davon aus, dass NotPetya Schäden in zweistelliger Milliardenhöhe verursacht hat. Im Februar 2018 machte die US-Regierung die russische Armee für den Angriff verantwortlich.</p>
+<p>Jetzt die Übertragung in dein Büro. In einer Windows-Domäne ist ein normaler Benutzerkonto nicht dasselbe wie ein Domänen-Administrator. Aber wenn ein Angreifer erst einmal auf einem Rechner ist, sucht er nach Möglichkeiten, sich weiterzubewegen: schwach gespeicherte Passwörter, alte Konten, überall gleiche lokale Administratorpasswörter, zu viele Rechte. Das ist wie ein Dieb, der in einem Bürogebäude nicht nur den Schlüssel für ein Zimmer findet, sondern gleich ein ganzes Schlüsselbrett. NotPetya musste nicht jedes Unternehmen einzeln hacken. Es hat sich durch die vorhandenen Netzwerke und Rechte gefressen.</p>
+<p>Was kannst du als Büromensch daraus mitnehmen? Erstens: Updates sind Vertrauenssache. Wenn du ein Update installierst, vertraust du dem Hersteller. Umso wichtiger ist es, dass Hersteller ihre Update-Systeme schützen – und dass Firmen nicht blind alles installieren, was aus einer unbekannten Quelle kommt. Zweitens: Weniger Rechte bedeuten weniger Schaden. Der Praktikant braucht kein Domänen-Administrator-Konto. Der Buchhalter nicht die Rechte des IT-Leiters. Drittens: Netzwerke brauchen Trennwände. Wenn ein infizierter Laptop aus der Buchhaltung die Produktion oder der Serverraum erreicht, ist das wie ein Brand, der durch offene Brandschutztüren läuft.</p>
+<p>Kommen wir zum Praxisblock. Diesmal wird es ein bisschen größer: Du baust deine eigene kleine Windows-Domäne. Du installierst Windows Server 2022 als Evaluierungsversion in einer virtuellen Maschine, richtest die Rolle Active Directory-Domänendienste ein und machst den Server zum Domänencontroller mit der Domäne <code>lab.local</code>. Dann legst du eine Organisationseinheit, einen Benutzer und eine Gruppe an. Danach installierst du einen Windows-Client, trittst der Domäne bei und meldest dich mit dem Domänenbenutzer an. Zum Schluss schaust du dir an, welche Gruppenmitgliedschaften der Benutzer hat und welche Anmeldungen im Sicherheitsprotokoll stehen. Das klingt nach viel, aber die Schritt-für-Schritt-Anleitung in den Shownotes führt dich durch. Und wenn dir das zu schwer ist, kannst du alternativ den TryHackMe-Room „Active Directory Basics“ machen.</p>
+<p>Drei Merksätze für diese Folge: Active Directory ist das Nervensystem vieler Firmennetze – und damit ein Top-Ziel für Angreifer. Ein gestohlener Administratorzugang ist wie ein Generalschlüssel. Und: Wer weniger Rechte hat, kann auch weniger Schaden anrichten.</p>
+<p>In der nächsten Folge geht es zurück ins Jahr 2014. Ein Fehler in einer Bibliothek namens OpenSSL steckte in unzähligen Servern im ganzen Internet. Mit ein paar präparierten Paketen konnte man den Speicher von Servern auslesen. Der Name der Lücke: Heartbleed. Und die Geschichte zeigt, warum saubere Fehlerberichte und schnelle Aufklärung so wertvoll sind.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Eine kleine Active-Directory-Domäne aufbauen</h2>
+<p><strong>Ziel:</strong> Du verstehst die Grundbegriffe einer Windows-Domäne und hast selbst einen Domänencontroller, einen Benutzer und einen beigetretenen Client eingerichtet.</p>
+<p><strong>Voraussetzungen:</strong> VirtualBox mit mindestens 8 GB freiem RAM (besser 16 GB), ca. 60 GB freier Festplattenplatz. Windows Server 2022 Evaluierungsversion von der Microsoft-Evaluierungsseite und Windows 10/11 Enterprise Evaluierung als Client. Beides sind zeitlich begrenzte Testversionen für Lernzwecke.</p>
+<p><strong>Zeit:</strong> 90–150 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Beide VMs laufen in einem Host-only-Netz und haben keinen Zugriff auf dein echtes Firmennetz. Verwende keine echten Passwörter oder Firmendaten. Ein separates Übungsnetz (<code>192.168.56.0/24</code>) ist dein Schutz.</p>
+<h3>Schritt 1: Host-only-Netz vorbereiten</h3>
+<ol>
+<li>Lege in VirtualBox unter <strong>Datei → Werkzeuge → Netzwerkmanager → Host-only-Netzwerke</strong> ein Netz an, falls noch keins existiert (typisch <code>192.168.56.0/24</code>).</li>
+<li>Erstelle die Server-VM. Netzwerk: <strong>Host-only Adapter</strong>. 4 GB RAM, 2 CPUs, 40 GB Platte.</li>
+<li>Installiere Windows Server 2022 (Desktop Experience). Während der Installation vergibst du ein Administratorpasswort, das du dir notierst.</li>
+</ol>
+<h3>Schritt 2: Server als Domänencontroller einrichten</h3>
+<ol>
+<li>Melde dich als Administrator an. Öffne die Netzwerkeinstellungen und setze eine statische IP:
+   - IP: <code>192.168.56.10</code>
+   - Subnetz: <code>255.255.255.0</code>
+   - Gateway: leer lassen (Host-only-Netz)
+   - DNS: <code>127.0.0.1</code> (nach der Domänenerstellung; vorher <code>192.168.56.10</code>)</li>
+<li>Benenne den Server in <code>DC01</code> um und starte neu:</li>
+</ol>
+<pre><code class="language-powershell">Rename-Computer -NewName &quot;DC01&quot; -Restart
+</code></pre>
+<ol start="3">
+<li>Öffne PowerShell als Administrator und installiere die Rolle:</li>
+</ol>
+<pre><code class="language-powershell">Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+</code></pre>
+<ol start="4">
+<li>Erstelle eine neue Gesamtstruktur:</li>
+</ol>
+<pre><code class="language-powershell">Install-ADDSForest -DomainName &quot;lab.local&quot;
+</code></pre>
+<p>Das Skript fragt nach einem DSRM-Passwort (ein separates Wiederherstellungskennwort). Danach startet der Server neu. Die Anmeldung erfolgt jetzt als <code>LAB\Administrator</code>.</p>
+<h3>Schritt 3: Benutzer, Gruppe und OU anlegen</h3>
+<p>Auf dem Domänencontroller in PowerShell:</p>
+<pre><code class="language-powershell">New-ADOrganizationalUnit -Name &quot;Mitarbeiter&quot; -Path &quot;DC=lab,DC=local&quot;
+
+New-ADUser -Name &quot;Max Muster&quot; `
+  -SamAccountName &quot;max.muster&quot; `
+  -UserPrincipalName &quot;max.muster@lab.local&quot; `
+  -Path &quot;OU=Mitarbeiter,DC=lab,DC=local&quot; `
+  -AccountPassword (Read-Host -AsSecureString &quot;Passwort für max.muster&quot;) `
+  -Enabled $true
+
+New-ADGroup -Name &quot;IT-Admins&quot; `
+  -GroupScope Global `
+  -Path &quot;OU=Mitarbeiter,DC=lab,DC=local&quot;
+
+Add-ADGroupMember -Identity &quot;IT-Admins&quot; -Members &quot;max.muster&quot;
+</code></pre>
+<p>Prüfe das Ergebnis:</p>
+<pre><code class="language-powershell">Get-ADUser -Filter * -SearchBase &quot;OU=Mitarbeiter,DC=lab,DC=local&quot;
+Get-ADGroupMember -Identity &quot;IT-Admins&quot;
+</code></pre>
+<h3>Schritt 4: Client installieren und beitreten</h3>
+<ol>
+<li>Erstelle eine zweite VM mit Windows 10/11 Enterprise Evaluation. Netzwerk: <strong>Host-only Adapter</strong>, 4 GB RAM, 2 CPUs.</li>
+<li>Installiere Windows und melde dich lokal als Administrator an.</li>
+<li>Setze den DNS-Server auf die IP des Domänencontrollers (<code>192.168.56.10</code>).</li>
+<li>Öffne PowerShell als Administrator und prüfe die Verbindung:</li>
+</ol>
+<pre><code class="language-powershell">ping 192.168.56.10
+Resolve-DnsName lab.local
+</code></pre>
+<ol start="5">
+<li>Tritt der Domäne bei und starte neu:</li>
+</ol>
+<pre><code class="language-powershell">Add-Computer -DomainName &quot;lab.local&quot; -Credential &quot;LAB\Administrator&quot; -Restart
+</code></pre>
+<p>Gib bei der Aufforderung das Administratorpasswort des Domänencontrollers ein.</p>
+<h3>Schritt 5: Domänenbenutzer testen und Logs ansehen</h3>
+<p>Melde dich am Client als <code>LAB\max.muster</code> an. Öffne dann PowerShell und führe aus:</p>
+<pre><code class="language-powershell">whoami
+whoami /groups
+gpresult /R
+klist
+</code></pre>
+<p>Beobachte:</p>
+<ul>
+<li><code>whoami /groups</code>: In welchen Gruppen ist der Benutzer? (u. a. „IT-Admins“ und „Domänenbenutzer“)</li>
+<li><code>gpresult /R</code>: Welche Gruppenrichtlinien wurden angewendet?</li>
+<li><code>klist</code>: Welche Kerberos-Tickets besitzt der Benutzer?</li>
+</ul>
+<p>Zum Schluss auf dem Domänencontroller die Sicherheitsprotokolle ansehen. In der Ereignisanzeige unter <strong>Windows-Protokolle → Sicherheit</strong> nach den Ereignis-IDs 4624 (erfolgreiche Anmeldung) und 4625 (fehlgeschlagene Anmeldung) suchen. Alternativ in PowerShell:</p>
+<pre><code class="language-powershell">Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 10 |
+  Format-Table TimeCreated, Id, LevelDisplayName -AutoSize
+</code></pre>
+<h3>Notieren</h3>
+<p>Schreibe in <code>labs/active-directory.md</code>:</p>
+<ol>
+<li>Was ist eine Domäne, was ein Domänencontroller?</li>
+<li>Welche Rechte hat <code>max.muster</code> durch die Gruppe <code>IT-Admins</code>?</li>
+<li>Warum ist ein Domänen-Administrator-Konto so gefährlich, wenn es kompromittiert wird?</li>
+<li>Welche drei Maßnahmen begrenzen die Ausbreitung eines Angreifers in einer Domäne? (z. B. Least Privilege, LAPS für lokale Admin-Passwörter, Segmentierung, tiered administration, MFA)</li>
+</ol>
+<p><strong>Erfolgskontrolle:</strong> Der Client ist Mitglied von <code>lab.local</code>, die Anmeldung als <code>LAB\max.muster</code> klappt, und im Sicherheitsprotokoll findest du die Anmeldung.</p>
+<p><strong>Alternative bei wenig RAM:</strong> TryHackMe-Room „Active Directory Basics“ – dort wird die Domäne gestellt.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>CISA: „Petya Ransomware“ (Alert TA17-181A, aktualisiert 15. Februar 2018) – <a href="https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware">https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware</a></li>
+<li>Wired: „The Untold Story of NotPetya, the Most Devastating Cyberattack in History“ (2018) – <a href="https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/">https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/</a></li>
+<li>White House: Statement on NotPetya attribution (Februar 2018) – <a href="https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/">https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/</a></li>
+<li>New York Fed: Staff Report „The Economic Impact of NotPetya“ (Schätzungen zu Maersk) – <a href="https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr937.pdf">https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr937.pdf</a></li>
+<li>Cisco Talos: „The MeDoc Connection“ – <a href="https://blog.talosintelligence.com/the-medoc-connection/">https://blog.talosintelligence.com/the-medoc-connection/</a></li>
+<li>TryHackMe: Room „Active Directory Basics“ – <a href="https://tryhackme.com/">https://tryhackme.com/</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-09">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 09</span>
+        <h2>Der Fehler, der in fast jedem Server steckte</h2>
+        <div class="meta"><span>📌 Heartbleed (CVE-2014-0160), April 2014</span><span>🛠️ Eine geführte Übungsmaschine abschließen und einen Kurzreport schreiben</span><span>⏱️ 6,1 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-09.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-09.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-09.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-09-der-fehler-der-in-fast-jedem-server-steckte.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Vom Fund zum Report – Schwachstellen verstehen, dokumentieren und erklären<br />
+<strong>Echter Fall:</strong> Heartbleed (CVE-2014-0160), April 2014<br />
+<strong>Praxisaufgabe:</strong> Eine geführte Übungsmaschine abschließen und einen Kurzreport schreiben<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du arbeitest in einem Büro mit einem großen Kopierer. Du legst ein Blatt Papier auf, drückst „Kopie“, und der Kopierer macht brav eine Kopie. So weit, so normal. Jetzt stell dir vor, der Kopierer hat einen Fehler: Wenn du eine bestimmte Taste drückst, kopiert er nicht nur dein Blatt, sondern auch die letzten 50 Blätter, die andere Kollegen vor dir kopiert haben. Gehaltsabrechnungen, Kundenverträge, Passwörter, alles liegt plötzlich in deinem Ausgabefach. Und der Kopierer meldet keinen Fehler. Er macht einfach weiter.</p>
+<p>Genau so ähnlich war Heartbleed. Heartbleed ist eine Schwachstelle in OpenSSL, einer weit verbreiteten Open-Source-Bibliothek für verschlüsselte Verbindungen. OpenSSL ist so etwas wie das Schloss an fast jeder Tür im Internet: Wenn dein Browser eine HTTPS-Adresse aufruft, wenn ein Server mit einem anderen spricht, wenn eine App eine verschlüsselte Verbindung aufbaut – sehr oft steckt OpenSSL oder eine verwandte Bibliothek dahinter.</p>
+<p>Der Fehler steckte in einer Funktion namens Heartbeat. Bei TLS, dem Protokoll hinter HTTPS, können Client und Server sich gegenseitig kleine „Lebenszeichen“ schicken, um zu prüfen, ob die Verbindung noch steht. Der eine sagt: „Hier sind 16 Bytes Text, schick sie mir bitte zurück.“ Der Server prüft normalerweise, ob wirklich 16 Bytes ankommen. Bei der verwundbaren Version von OpenSSL fehlte diese Prüfung. Ein Angreifer konnte sagen: „Schick mir bitte 64 Kilobyte zurück“, obwohl er nur ein paar Bytes geschickt hatte. Der Server nahm dann einfach den Speicherinhalt, der zufällig daneben lag – und schickte ihn zurück. Diesen Vorgang konnte man wiederholen, so oft man wollte. In den Speicherresten konnten private Schlüssel, Sitzungscookies, Passwörter oder andere vertrauliche Daten stecken.</p>
+<p>Entdeckt wurde die Lücke unabhängig voneinander von Neel Mehta von Google Security und einem Team von Codenomicon. Mehta meldete sie am 1. April 2014 an das OpenSSL-Team; das Codenomicon-Team stieß unabhängig davon auf denselben Fehler. Am 7. April 2014 wurde die Öffentlichkeit informiert, zusammen mit dem Patch in OpenSSL 1.0.1g. Betroffen waren Versionen von OpenSSL 1.0.1 bis 1.0.1f. Das klingt nach einer kleinen Versionsspanne, aber diese Bibliothek steckte damals in einem großen Teil der verschlüsselten Webseiten. Über Nacht mussten Administratoren auf der ganzen Welt prüfen, ob ihre Server betroffen waren, sie patchen und – ganz wichtig – ihre privaten Schlüssel und Zertifikate austauschen, weil man nicht sicher sein konnte, ob sie nicht bereits ausgelesen worden waren.</p>
+<p>Warum ist das für dich als Büromensch interessant? Nicht weil du OpenSSL administrieren musst. Sondern weil Heartbleed zeigt, wie wichtig saubere Fehlerberichte und verständliche Kommunikation sind. Stell dir vor, ein Sicherheitsforscher hätte einfach geschrieben: „Euer Server ist kaputt, viel Spaß.“ Das hätte niemandem geholfen. Stattdessen gab es eine klare Beschreibung: Welche Versionen sind betroffen? Was kann ein Angreifer? Was muss ich tun? Patch installieren, Schlüssel erneuern, Passwörter ändern. Diese Art von Bericht ist Gold wert.</p>
+<p>Und genau das ist die Fähigkeit, die wir in dieser Folge üben: einen Fund so aufschreiben, dass andere ihn verstehen und handeln können. Ob du später im Sicherheitsteam arbeitest, einen Penetrationstest beauftragst oder einfach deiner IT eine verdächtige Beobachtung meldest – immer kommt es darauf an, klar zu sagen: Was habe ich gesehen? Wo? Wie lässt es sich nachvollziehen? Wie schlimm ist es? Und was schlage ich vor?</p>
+<p>Der Bürovergleich: Ein guter Report ist wie eine gute Meldung an den Hausmeister. Nicht „Irgendwo tropft es“, sondern „Im dritten Stock, vor dem Besprechungsraum 3.2, tropft Wasser aus der Decke, seit heute Morgen, ein Eimer steht drunter, die Elektroleitung darüber sollte geprüft werden.“ Der Hausmeister weiß dann sofort, was zu tun ist.</p>
+<p>Kommen wir zum Praxisblock. Deine Aufgabe: Wähle eine geführte Übungsmaschine, zum Beispiel den TryHackMe-Raum „Basic Pentesting“ oder die Hack-The-Box-Starting-Point-Maschine „Meow“. Beide sind so aufgebaut, dass sie dich Schritt für Schritt durch die ersten Phasen eines Tests führen: Ziel finden, Ports scannen, Dienste erkennen, erste Schwachstelle entdecken. Du musst kein Profi sein; die Plattformen geben dir Hinweise. Nachdem du die Maschine abgeschlossen hast, schreibst du einen Kurzreport über maximal zwei Seiten: Zusammenfassung, Ziel und Umfang, offene Ports und Dienste, gefundene Schwachstelle mit Nachweis, Auswirkung und Empfehlung zur Behebung. Die Vorlage und die Anleitung findest du in den Shownotes.</p>
+<p>Drei Merksätze: Erstens, ein Fehler in einer Bibliothek kann tausende Systeme gleichzeitig betreffen. Zweitens, ein Patch allein reicht manchmal nicht – wenn Geheimnisse abgeflossen sein könnten, müssen sie ausgetauscht werden. Drittens, ein guter Bericht ist genauso wichtig wie der Fund selbst.</p>
+<p>In der nächsten Folge wird es dunkel. Wir schauen uns die Conti-Ransomware-Gruppe an – und was passiert ist, als ein ukrainischer Forscher im Jahr 2022 die internen Chats der Erpresser veröffentlichte. Plötzlich konnte man lesen, wie ein Verbrechen wie ein Unternehmen organisiert wird: mit Abteilungen, Gehältern, Urlaub und Betriebsausflügen. Es ist die Anatomie des Blackhat.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Geführte Übungsmaschine und Kurzreport</h2>
+<p><strong>Ziel:</strong> Du durchläufst einen kleinen, geführten Sicherheitscheck und schreibst einen verständlichen Bericht über deine Erkenntnisse.</p>
+<p><strong>Voraussetzungen:</strong> Kostenloses Konto bei TryHackMe oder Hack The Box, Browser. Ein eigenes Betriebssystem ist nicht nötig, wenn du die webbasierte Angreifer-Umgebung (TryHackMe AttackBox bzw. HTB Pwnbox) nutzt.</p>
+<p><strong>Zeit:</strong> 60–120 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Greife ausschließlich die Übungsmaschine an, die dir in der Plattform für deinen Raum zugewiesen wurde. Verwende keine echten Zugangsdaten und veröffentliche keine Flag-Werte.</p>
+<h3>Schritt 1: Übungsmaschine starten</h3>
+<p>Variante A – TryHackMe:</p>
+<ol>
+<li>Auf <a href="https://tryhackme.com">https://tryhackme.com</a> anmelden.</li>
+<li>Den Raum <strong>Basic Pentesting</strong> öffnen.</li>
+<li>Die <strong>AttackBox</strong> starten (kostenlos, zeitlich begrenzt) oder die eigene VM über das TryHackMe-VPN verbinden.</li>
+<li>Die IP-Adresse der Zielmaschine aus der Raumansicht notieren.</li>
+</ol>
+<p>Variante B – Hack The Box:</p>
+<ol>
+<li>Auf <a href="https://www.hackthebox.com">https://www.hackthebox.com</a> anmelden.</li>
+<li><strong>Starting Point</strong> öffnen und die Maschine <strong>Meow</strong> starten.</li>
+<li>Die bereitgestellte Pwnbox oder deine eigene VM mit VPN nutzen.</li>
+</ol>
+<h3>Schritt 2: Mit Notizen arbeiten</h3>
+<p>Lege eine Datei <code>labs/guided-box-report.md</code> an. Notiere bei jedem Schritt:</p>
+<pre><code class="language-text">Datum:
+Ziel-IP:
+Scope: nur diese Übungsmaschine
+
+1. Erkundung
+   - Befehl:
+   - Beobachtung:
+
+2. Offene Ports und Dienste
+   - Port:
+   - Dienst/Version:
+   - Wie erkannt? (z. B. nmap -sV)
+
+3. Gefundene Schwachstelle
+   - Was ist verwundbar?
+   - Nachweis (Screenshot, Konsolenausgabe, kurze Beschreibung)
+
+4. Auswirkung
+   - Was könnte ein Angreifer damit tun?
+
+5. Empfehlung
+   - Wie behebt man es?
+</code></pre>
+<p>Die Plattform führt dich mit Aufgaben und Hinweisen. Wenn du einen Schritt nicht verstehst, lies die Hinweise oder schau dir eine Erklärung an – aber übernimm keine Lösung, die du nicht erklären kannst.</p>
+<h3>Schritt 3: Report schreiben</h3>
+<p>Schreibe am Ende einen Bericht von maximal zwei Seiten. Verwende diese Struktur:</p>
+<pre><code class="language-markdown"># Kurzbericht: &lt;Name der Übungsmaschine&gt;
+
+## 1. Zusammenfassung
+In 3–5 Sätzen: Was wurde geprüft, was war das wichtigste Ergebnis?
+
+## 2. Auftrag und Umfang
+- Ziel: &lt;IP / Maschinenname&gt;
+- Zeitraum:
+- Erlaubnis: Übungsplattform, Raum &lt;Name&gt;
+
+## 3. Befunde
+### 3.1 &lt;Titel des Befunds, z. B. „Veralteter Dienst auf Port 21“&gt;
+- Schweregrad: niedrig / mittel / hoch / kritisch (kurze Begründung)
+- Beobachtung:
+- Nachweis:
+- Auswirkung:
+- Empfehlung:
+
+## 4. Empfehlungen auf einen Blick
+1.
+2.
+3.
+
+## 5. Anhang
+Verwendete Befehle, Screenshots, Quellen
+</code></pre>
+<h3>Schritt 4: Gegenlesen</h3>
+<p>Lies deinen Bericht so, als wärst du ein Kollege aus der Buchhaltung, der keine Hacker-Ausbildung hat. Verstehst du jedes Wort? Sind die Empfehlungen konkret? Was würdest du als Erstes tun?</p>
+<p><strong>Erfolgskontrolle:</strong> Die Maschine ist abgeschlossen, dein Bericht hat alle fünf Abschnitte, und jemand ohne Vorwissen kann verstehen, was zu tun ist. Die Flag-Werte selbst gehören nicht in den Bericht.</p>
+<p><strong>Hinweis:</strong> Auf TryHackMe und Hack The Box gibt es offizielle oder von der Community erstellte Write-ups. Lies sie erst nach deinem eigenen Versuch und vergleiche deine Notizen.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>CISA: „OpenSSL ‘Heartbleed’ vulnerability (CVE-2014-0160)“ (Alert TA14-098A) – <a href="https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability-cve-2014-0160">https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability-cve-2014-0160</a></li>
+<li>OpenSSL: Security Advisory vom 7. April 2014 – <a href="https://www.openssl.org/news/secadv/20140407.txt">https://www.openssl.org/news/secadv/20140407.txt</a></li>
+<li>Heartbleed.com – <a href="https://heartbleed.com">https://heartbleed.com</a></li>
+<li>Wikipedia: „Heartbleed“ – <a href="https://en.wikipedia.org/wiki/Heartbleed">https://en.wikipedia.org/wiki/Heartbleed</a></li>
+<li>CERT/CC: Vulnerability Note VU#720951 – <a href="https://www.kb.cert.org/vuls/id/720951">https://www.kb.cert.org/vuls/id/720951</a></li>
+<li>TryHackMe: Raum „Basic Pentesting“ – <a href="https://tryhackme.com/">https://tryhackme.com/</a></li>
+<li>Hack The Box: Starting Point „Meow“ – <a href="https://www.hackthebox.com/">https://www.hackthebox.com/</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-10">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 10</span>
+        <h2>Im Chatraum der Erpresser</h2>
+        <div class="meta"><span>📌 Die Conti-Leaks 2022</span><span>🛠️ Einen öffentlich dokumentierten Fall mit MITRE ATT&amp;CK zerlegen</span><span>⏱️ 6,1 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-10.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-10.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-10.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-10-im-chatroom-der-erpresser.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Anatomie des Blackhat – wie Cyberkriminalität als Geschäft funktioniert<br />
+<strong>Echter Fall:</strong> Die Conti-Leaks 2022<br />
+<strong>Praxisaufgabe:</strong> Einen öffentlich dokumentierten Fall mit MITRE ATT&amp;CK zerlegen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Ich muss dir eine Warnung geben: Diese Folge ist anders. Bisher ging es darum, wie Systeme brechen und wie man sie schützt. Jetzt schauen wir uns die andere Seite an: die Leute, die daraus ein Geschäft gemacht haben. Ich erzähle dir das nicht, damit du bewunderst, was sie tun. Ich erzähle es, weil du nur dann wirklich verstehst, wie die Bedrohung funktioniert, wenn du siehst, dass dahinter keine finsteren Genies in Hoodies sitzen, sondern eine Organisation mit Budgets, Zielen und Feierabend.</p>
+<p>Im Februar 2022, wenige Tage nach dem russischen Überfall auf die Ukraine, veröffentlichte die Ransomware-Gruppe Conti ein Statement, in dem sie sich auf die Seite Russlands stellte. Das war für viele Beobachter überraschend – und für manche Mitarbeiter in der Gruppe offenbar der Auslöser, auszupacken. Ein ukrainischer Sicherheitsforscher, der Zugang zu internen Systemen hatte, begann, riesige Mengen an Chatprotokollen und Dokumenten zu veröffentlichen. Über 170.000 interne Nachrichten aus einem Jabber-Chat, dazu Dateien, Verträge, Code. Die Sicherheitsfirmen Check Point, Cyberint und andere haben die Leaks ausgewertet.</p>
+<p>Was sie fanden, klingt wie ein Bericht aus einem ganz normalen Unternehmen – nur mit dem Unterschied, dass das Produkt Erpressung ist. Conti hatte eine Führungsebene, Teamleiter, Personalverwaltung, Finanzen, Forschung und Entwicklung und einen Vertrieb. Mitarbeiter bekamen Gehälter, teilweise in Bitcoin ausgezahlt. Es gab Leistungsbeurteilungen, Schulungen, Empfehlungsprämien und sogar einen „Mitarbeiter des Monats“. Verhandler bekamen Provisionen von einem halben bis einem Prozent des erpressten Lösegelds. Gleichzeitig gab es Strafen für schlechte Leistungen, Arbeitszeiten am Wochenende, Druck, innerhalb weniger Stunden zu antworten. Manche Mitarbeiter wurden über Headhunter angeworben und glaubten laut den Analysen, sie würden für ein Werbeunternehmen oder für Softwaretests arbeiten. Andere wussten genau, was sie taten. Die Gruppe soll nach Schätzungen von Cyberint rund 350 Mitglieder gehabt haben und in zwei Jahren mehrere Milliarden Dollar in Kryptowährung eingenommen haben. Solche Zahlen sind Schätzungen, keine exakte Buchführung – aber die Größenordnung zeigt: Das ist kein Hobby, das ist eine Industrie.</p>
+<p>Ransomware-as-a-Service, kurz RaaS, ist das Geschäftsmodell dahinter. Die einen entwickeln die Schadsoftware und die Infrastruktur. Die anderen, die Affiliates, brechen in Firmen ein, stehlen Daten, verschlüsseln Systeme und verhandeln mit den Opfern. Der Gewinn wird geteilt. Das erklärt, warum so viele unterschiedliche Gruppen dieselben Werkzeuge benutzen und warum nach der Zerschlagung einer Gruppe ihre Leute oft in der nächsten auftauchen. Im Mai und Juni 2022 fuhr Conti seine Infrastruktur herunter. Weg war die Gruppe damit nicht. Ihre Mitglieder verteilten sich auf andere Erpressergruppen.</p>
+<p>Jetzt die Übertragung für dich als Büromensch. Erstens: Wenn dir jemand einen gut bezahlten Job anbietet, bei dem du angeblich „anonym für Softwaretests“ arbeitest, dein Gehalt in Kryptowährung bekommst und niemand wissen darf, für wen du arbeitest – dann ist die Wahrscheinlichkeit hoch, dass du Teil einer Straftat wirst. Egal, wie technisch die Aufgabe klingt. Zweitens: Kriminelle sind nicht dumm. Sie nutzen die gleichen Werkzeuge wie normale Firmen: Personalplanung, Projektmanagement, Kundenbetreuung. Der Unterschied ist das Ziel. Drittens: Für Verteidiger sind solche Leaks eine Goldgrube. Wenn man versteht, wie eine Gruppe arbeitet, welche Ziele sie sich aussucht und wie sie verhandelt, kann man sich besser schützen und früher erkennen.</p>
+<p>Und hier ist die wichtigste Botschaft dieser Folge: Es gibt keine coole Karriere als Blackhat. Es gibt nur eine Karriere, die früher oder später vor Gericht endet oder in der jemand anderes für deine Taten ins Gefängnis geht. Die Fähigkeiten, die du in diesem Podcast lernst, sind dieselben, die ein Angreifer braucht. Der Unterschied ist nicht das Können. Der Unterschied ist, wofür du sie einsetzt und wer dir dafür die Erlaubnis gegeben hat.</p>
+<p>Kommen wir zum Praxisblock. Wir machen heute keine Angriffsübung, sondern eine Analyseübung. Deine Aufgabe: Nimm einen öffentlich dokumentierten Ransomware-Fall – zum Beispiel die Conti-Leaks, Colonial Pipeline oder einen Bericht des BSI – und zerlege ihn mit dem MITRE-ATT&amp;CK-Framework. ATT&amp;CK ist eine Art Landkarte der Angriffstechniken, die von der gemeinnützigen Organisation MITRE gepflegt wird. Du markierst im ATT&amp;CK Navigator, welche Techniken in dem Fall vorkamen: Wie kamen die Angreifer rein? Wie haben sie sich ausgebreitet? Wie haben sie Daten verschlüsselt oder erpresst? Und du leitest drei Erkennungsquellen und drei Schutzmaßnahmen ab. Die Anleitung steht in den Shownotes.</p>
+<p>Merksätze: Cybercrime ist ein Geschäft mit Arbeitsteilung und Provisionen. Der Weg in die Kriminalität beginnt oft mit einem verlockenden Angebot. Und wer die Spielregeln der Angreifer versteht, kann sie besser stoppen.</p>
+<p>In der nächsten Folge geht es um den vielleicht raffiniertesten Angriff der letzten Jahre: SolarWinds. Eine Firma, die Software für Netzwerkverwaltung herstellt, liefert ein Update aus – und in diesem Update steckt eine Hintertür. Entdeckt wurde das nicht von einer Behörde, sondern von einer Sicherheitsfirma, die bemerkte, dass sie selbst gehackt worden war.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Einen Fall mit MITRE ATT&amp;CK zerlegen</h2>
+<p><strong>Ziel:</strong> Du kannst einen öffentlich dokumentierten Angriff in Etappen zerlegen, Techniken zuordnen und daraus Schutz- und Erkennungsmaßnahmen ableiten.</p>
+<p><strong>Voraussetzungen:</strong> Browser, Internet. Keine Malware, keine Hacking-Tools.</p>
+<p><strong>Zeit:</strong> 45–60 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Für diese Übung liest du ausschließlich öffentliche Berichte und Analysen. Lade keine Schadsoftware herunter, öffne keine Links aus Erpresser-Nachrichten und betrete keine Kriminalitäts-Infrastruktur.</p>
+<h3>Schritt 1: Fall auswählen</h3>
+<p>Wähle einen dieser öffentlich dokumentierten Fälle:</p>
+<ul>
+<li><strong>Conti-Leaks (2022):</strong> Analysen von Check Point Research, Cyberint, CNBC, BleepingComputer</li>
+<li><strong>Colonial Pipeline (2021):</strong> CISA-Advisory AA21-131A, CEO-Aussage vor dem US-Senat, DOJ-Pressemitteilungen</li>
+<li><strong>NotPetya (2017):</strong> CISA-Alert TA17-181A, Wired-Recherche, White-House-Erklärung</li>
+<li><strong>SolarWinds (2020):</strong> CISA Emergency Directive 21-01, SolarWinds-Blog, Mandiant-Analysen</li>
+</ul>
+<h3>Schritt 2: Timeline bauen</h3>
+<p>Lege <code>labs/fallanalyse.md</code> an und schreibe eine Tabelle:</p>
+<table>
+<thead>
+<tr>
+<th>Datum / Phase</th>
+<th>Was ist passiert?</th>
+<th>Quelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>z. B. Erstzugriff</td>
+<td>…</td>
+<td>Link / Bericht</td>
+</tr>
+<tr>
+<td>Ausbreitung</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Auswirkung</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Entdeckung</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Reaktion</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<h3>Schritt 3: ATT&amp;CK-Mapping</h3>
+<ol>
+<li>Öffne den MITRE ATT&amp;CK Navigator: <a href="https://mitre-attack.github.io/attack-navigator/">https://mitre-attack.github.io/attack-navigator/</a></li>
+<li>Klicke auf <strong>Create New Layer</strong> → <strong>Enterprise</strong>.</li>
+<li>Suche Techniken, die zu deinem Fall passen, und markiere sie mit einer Farbe. Beispiele für Ransomware-Fälle:
+   - <strong>Initial Access:</strong> T1566 Phishing, T1190 Exploit Public-Facing Application, T1078 Valid Accounts
+   - <strong>Execution / Persistence:</strong> T1059 Command and Scripting Interpreter, T1053 Scheduled Task/Job
+   - <strong>Privilege Escalation / Lateral Movement:</strong> T1068 Exploitation for Privilege Escalation, T1021 Remote Services, T1550 Use Alternate Authentication Material
+   - <strong>Credential Access:</strong> T1003 OS Credential Dumping, T1110 Brute Force
+   - <strong>Impact:</strong> T1486 Data Encrypted for Impact, T1490 Inhibit System Recovery, T1491 Defacement (falls zutreffend)
+   - <strong>Exfiltration:</strong> T1567 Exfiltration Over Web Service, T1041 Exfiltration Over C2 Channel</li>
+<li>Speichere deine Layer als JSON oder exportiere ein Bild.</li>
+</ol>
+<p>Hinweis: Du musst nicht jede Technik korrekt benennen. Wichtig ist, dass du deine Zuordnung mit einer Stelle im Bericht begründest.</p>
+<h3>Schritt 4: Erkennung und Schutz ableiten</h3>
+<p>Ergänze in deiner Datei:</p>
+<p><strong>Drei Erkennungsquellen</strong> – Wo hätte man den Angriff sehen können?</p>
+<ul>
+<li>z. B. E-Mail-Gateway-Logs, EDR-/Antivirus-Warnungen, DNS-Logs, VPN-Logs, Authentifizierungsprotokolle, Datei-Integritätsmonitoring</li>
+</ul>
+<p><strong>Drei Schutzmaßnahmen</strong> – Was hätte den Angriff verhindert oder begrenzt?</p>
+<ul>
+<li>z. B. Mehrfaktor-Authentifizierung, Patchen, Netzsegmentierung, Least Privilege, Offline-Backups, Überwachung von Update-Systemen</li>
+</ul>
+<p><strong>Eine Frage an die Geschäftsführung</strong> – z. B. „Welche unserer KRITIS-Anlagen würden bei einem Ausfall der IT den Betrieb stoppen?“</p>
+<h3>Schritt 5: Einseitige Zusammenfassung schreiben</h3>
+<p>Schreibe max. eine Seite mit den Überschriften:</p>
+<ol>
+<li><strong>Was ist passiert?</strong> (3–4 Sätze)</li>
+<li><strong>Wie gingen die Täter vor?</strong> (3–5 Stichpunkte mit ATT&amp;CK-IDs)</li>
+<li><strong>Warum war es so schlimm?</strong></li>
+<li><strong>Was lernen wir daraus?</strong> (3 konkrete Maßnahmen)</li>
+</ol>
+<p><strong>Erfolgskontrolle:</strong> Deine Fallanalyse enthält eine Timeline mit Quellen, mindestens fünf markierte ATT&amp;CK-Techniken, drei Erkennungsquellen und drei Schutzmaßnahmen.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>CNBC: „Leaked documents show notorious ransomware group has an HR department, performance reviews and an ‘employee of the month’“ (13. April 2022) – <a href="https://www.cnbc.com/2022/04/14/conti-ransomware-leak-shows-group-operates-like-normal-tech-company.html">https://www.cnbc.com/2022/04/14/conti-ransomware-leak-shows-group-operates-like-normal-tech-company.html</a></li>
+<li>Check Point Research: „Leaks of Conti Ransomware Group Paint Picture of a Surprisingly Normal Tech Start-Up, Sort Of“ – <a href="https://research.checkpoint.com/2022/leaks-of-conti-ransomware-group-paint-picture-of-a-surprisingly-normal-tech-start-up-sort-of/">https://research.checkpoint.com/2022/leaks-of-conti-ransomware-group-paint-picture-of-a-surprisingly-normal-tech-start-up-sort-of/</a></li>
+<li>BleepingComputer: „Conti ransomware finally shuts down data leak, negotiation sites“ – <a href="https://www.bleepingcomputer.com/news/security/conti-ransomware-finally-shuts-down-data-leak-negotiation-sites/">https://www.bleepingcomputer.com/news/security/conti-ransomware-finally-shuts-down-data-leak-negotiation-sites/</a></li>
+<li>The Record: „Notorious cybercrime gang Conti ‘shuts down,’ but its influence and talent are still out there“ – <a href="https://therecord.media/conti-ransomware-gang-digital-infrastructure-shut-down">https://therecord.media/conti-ransomware-gang-digital-infrastructure-shut-down</a></li>
+<li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/">https://attack.mitre.org/</a></li>
+<li>MITRE ATT&amp;CK Navigator: <a href="https://mitre-attack.github.io/attack-navigator/">https://mitre-attack.github.io/attack-navigator/</a></li>
+<li>CISA: „DarkSide Ransomware“ (AA21-131A) – <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-11">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 11</span>
+        <h2>Der Angriff, den der Angegriffene selbst entdeckte</h2>
+        <div class="meta"><span>📌 SolarWinds Supply-Chain-Angriff, 2020</span><span>🛠️ Einen Debian-Server härten und SSH-Fehlversuche im Log erkennen</span><span>⏱️ 5,4 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-11.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-11.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-11.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-11-der-angriff-den-der-angegriffene-selbst-entdeckte.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Blau gegen Rot – Erkennung, Härtung und Incident Response<br />
+<strong>Echter Fall:</strong> SolarWinds Supply-Chain-Angriff, 2020<br />
+<strong>Praxisaufgabe:</strong> Einen Debian-Server härten und SSH-Fehlversuche im Log erkennen<br />
+<strong>Audio:</strong> ca. 5–6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du arbeitest als Wachmann in einem Bürogebäude. Eines Morgens stellst du fest, dass jemand in deinem eigenen Spind war. Du bist alarmiert, rufst die Kollegen zusammen und fängst an, die Kameras auszuwerten. Dabei merkst du: Der Einbrecher ist nicht durch deine Tür gekommen. Er war schon drin, bevor du angefangen hast. Und er ist nicht nur bei dir. Er ist bei Hunderten Firmen und Behörden, weil er sich über ein vertrauenswürdiges Update eines großen Softwareherstellers eingeschlichen hat.</p>
+<p>So ungefähr lässt sich der SolarWinds-Angriff beschreiben. SolarWinds ist ein US-amerikanischer Hersteller von IT-Verwaltungssoftware. Sein Produkt Orion wird von großen Unternehmen und Behörden genutzt, um Netzwerke, Server und Anwendungen zu überwachen. Im Dezember 2020 entdeckte die Sicherheitsfirma FireEye, dass ihr eigenes Netz angegriffen worden war. Bei der Untersuchung stellte sich heraus, dass die Angreifer über eine manipulierte Version von SolarWinds Orion in die Systeme gelangt waren. SolarWinds bestätigte den Vorfall am 13. Dezember 2020.</p>
+<p>Der Trick war perfide: Die Angreifer hatten nicht die Kunden einzeln angegriffen. Sie hatten sich Zugang zu den Build-Systemen von SolarWinds verschafft und dort eine Schadkomponente in bestimmte Orion-Updates eingebaut. Als Kunden das offizielle Update installierten, bekamen sie unbemerkt die Hintertür mitgeliefert. Nach Angaben von SolarWinds könnten bis zu 18.000 Kunden die manipulierte Version heruntergeladen haben. Nur ein kleiner Teil davon wurde anschließend gezielt weiter angegriffen. Die US-Regierung machte später den russischen Auslandsgeheimdienst SVR verantwortlich.</p>
+<p>Was ist daran für dich als Büromensch wichtig? Zunächst: FireEye hat nicht einfach gewartet, bis jemand anderes es merkt. Die Firma hat den Einbruch in die eigenen Systeme erkannt, untersucht, Spuren gesichert und daraus den größeren Zusammenhang erkannt. Das ist gelebte Incident Response: nicht die Schuld bei anderen suchen, sondern handeln, analysieren, informieren. Gleichzeitig zeigt SolarWinds die Grenzen des Vertrauens: Selbst ein signiertes Update von einem seriösen Hersteller kann kompromittiert sein. Du kannst nicht alles selbst prüfen. Aber du kannst dafür sorgen, dass du erkennst, wenn etwas nicht stimmt.</p>
+<p>Und das ist der Kern der Blue Team-Arbeit. Blue Team, das sind die Verteidiger. Rote Teams greifen an, um Schwächen zu finden. Blaue Teams bauen Schutz, überwachen und reagieren. In einem Büro ist das wie folgt: Die rote Mannschaft ist der Testkunde, der prüft, ob er ohne Ausweis ins Gebäude kommt. Die blaue Mannschaft ist der Empfang, die Alarmanlage, die Kameras und die Feuerwehr, die wissen muss, wen sie wann anruft.</p>
+<p>Was kannst du ganz konkret tun? Erstens: Wissen, was im Netz hängt. Welche Dienste sind von außen erreichbar? Welche Benutzerkonten gibt es? Welche Software läuft in welcher Version? Zweitens: Je weniger Angriffsfläche, desto besser. Kein unnötiger Dienst, kein Standardpasswort, keine Fernwartung ohne Mehrfaktor-Authentifizierung. Drittens: Logs lesen. Viele Angriffe hinterlassen Spuren – fehlgeschlagene Anmeldungen, neue Benutzer, ungewöhnliche Verbindungen. Wer nicht hinschaut, sieht sie nicht.</p>
+<p>Kommen wir zum Praxisblock. Diesmal arbeitest du direkt an einem Linux-Server – deinem eigenen Debian-Homeserver oder einer frischen Debian-VM. Du installierst und aktivierst die Firewall UFW, stellst SSH auf Schlüssel um, deaktivierst die Passwort-Anmeldung und richtest Fail2ban ein. Fail2ban ist ein Programm, das Logdateien beobachtet und IP-Adressen sperrt, die zu viele fehlgeschlagene Anmeldeversuche machen. Danach versuchst du von einer zweiten VM aus ein paar Mal, dich mit falschem Passwort anzumelden, und schaust auf dem Server im SSH-Log und im Fail2ban-Status nach, ob die Versuche erkannt und gesperrt wurden. Die Anleitung steht in den Shownotes. Wichtig: Teste die neue Verbindung, bevor du die alte schließt, damit du dich nicht selbst aussperrst.</p>
+<p>Drei Merksätze: Erstens, Verteidigung beginnt mit Sichtbarkeit – wer nicht überwacht, merkt nichts. Zweitens, Vertrauen ist gut, Überprüfung ist besser, auch bei Updates. Drittens, ein guter Wachmann reagiert nicht nur, sondern lernt aus jedem Vorfall.</p>
+<p>In der nächsten und letzten Folge geht es um einen Menschen, dessen Geschichte wie ein Film klingt: Marcus Hutchins, der 2017 half, die WannaCry-Ransomware zu stoppen – und zwei Jahre zuvor selbst Malware geschrieben hatte. Wir reden über Verantwortung, zweite Chancen und darüber, wie du aus deiner Neugier eine legale Karriere machen kannst.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Debian-Server härten und SSH-Log auswerten</h2>
+<p><strong>Ziel:</strong> Du reduzierst die Angriffsfläche eines Linux-Servers, richtest eine automatische Sperre für SSH-Fehlversuche ein und kannst die zugehörigen Logs lesen.</p>
+<p><strong>Voraussetzungen:</strong> Eine Debian- oder Ubuntu-VM im Host-only-Netz, eine zweite VM (z. B. Kali) als Test-Client, ein Benutzerkonto mit <code>sudo</code>-Rechten.</p>
+<p><strong>Zeit:</strong> 45–60 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Das ist dein eigener Server im eigenen Labor. Ändere SSH-Einstellungen nur auf Systemen, die du selbst verwaltest. Bevor du die Passwort-Anmeldung deaktivierst, richte unbedingt einen SSH-Schlüssel ein und prüfe den Login in einer zweiten Sitzung.</p>
+<h3>Schritt 1: Firewall aktivieren</h3>
+<p>Auf dem Server:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y ufw fail2ban unattended-upgrades
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status verbose
+</code></pre>
+<p>Wichtig: <code>allow OpenSSH</code> muss vor <code>enable</code> gesetzt sein, sonst sperrst du dich aus.</p>
+<h3>Schritt 2: Lauschende Dienste überprüfen</h3>
+<pre><code class="language-bash">sudo ss -tulpn
+</code></pre>
+<p>Notiere jeden Dienst, der auf <code>0.0.0.0</code> oder <code>[::]</code> lauscht. Frage dich: Brauche ich ihn? Alles, was nicht gebraucht wird, kann deinstalliert oder deaktiviert werden.</p>
+<h3>Schritt 3: Fail2ban konfigurieren und testen</h3>
+<ol>
+<li>Konfigurationsdatei anlegen:</li>
+</ol>
+<pre><code class="language-bash">sudo tee /etc/fail2ban/jail.local &gt; /dev/null &lt;&lt;'EOF'
+[sshd]
+enabled = true
+port = ssh
+backend = systemd
+maxretry = 3
+findtime = 10m
+bantime = 10m
+EOF
+</code></pre>
+<ol start="2">
+<li>Starten und prüfen:</li>
+</ol>
+<pre><code class="language-bash">sudo systemctl enable --now fail2ban
+sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd
+</code></pre>
+<ol start="3">
+<li><strong>Jetzt testen, solange Passwort-Login noch erlaubt ist.</strong> Von der zweiten VM aus (ersetze die IP durch die deines Servers):</li>
+</ol>
+<pre><code class="language-bash">ssh wronguser@192.168.56.20
+</code></pre>
+<p>Gib dreimal ein falsches Passwort ein. Auf dem Server dann:</p>
+<pre><code class="language-bash">sudo fail2ban-client status sshd
+sudo journalctl -u ssh --since &quot;10 min ago&quot; --no-pager | tail -n 30
+</code></pre>
+<p>Du solltest sehen, dass die IP des Test-Clients als „banned“ geführt wird und im SSH-Log fehlgeschlagene Passwortversuche stehen.</p>
+<ol start="4">
+<li><strong>Sperre wieder aufheben:</strong> Der Test-Client ist jetzt für 10 Minuten gesperrt. Hebe die Sperre auf dem Server auf, bevor du weitermachst – sonst schlägt später <code>ssh-copy-id</code> fehl. Die IP des Clients findest du auf dem Client mit <code>ip -br addr</code>:</li>
+</ol>
+<pre><code class="language-bash">sudo fail2ban-client set sshd unbanip 192.168.56.XXX
+</code></pre>
+<h3>Schritt 4: SSH-Schlüssel und Passwort-Login abschalten</h3>
+<ol>
+<li>Lege auf dem <strong>Server</strong> einen Benutzer für den Schlüssel-Login an, falls er noch nicht existiert (im Beispiel heißt er <code>pruefer</code>):</li>
+</ol>
+<pre><code class="language-bash">sudo adduser pruefer
+sudo usermod -aG sudo pruefer
+</code></pre>
+<ol start="2">
+<li>Auf dem <strong>Client</strong> einen Schlüssel erzeugen, falls noch keiner existiert, und ihn auf den Server kopieren. <code>ssh-copy-id</code> fragt einmal nach dem Passwort von <code>pruefer</code>:</li>
+</ol>
+<pre><code class="language-bash">ssh-keygen -t ed25519 -C &quot;labor-client&quot;
+ssh-copy-id pruefer@192.168.56.20
+</code></pre>
+<ol start="3">
+<li>Prüfen, ob der Login mit Schlüssel funktioniert (neue Sitzung öffnen, nicht die alte schließen!):</li>
+</ol>
+<pre><code class="language-bash">ssh pruefer@192.168.56.20
+</code></pre>
+<ol start="4">
+<li>Erst wenn das klappt, auf dem Server eine eigene Konfigurationsdatei anlegen:</li>
+</ol>
+<pre><code class="language-bash">sudo tee /etc/ssh/sshd_config.d/99-hardening.conf &gt; /dev/null &lt;&lt;'EOF'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+EOF
+</code></pre>
+<ol start="5">
+<li>Konfiguration testen und neu laden:</li>
+</ol>
+<pre><code class="language-bash">sudo sshd -t
+sudo systemctl reload ssh
+</code></pre>
+<ol start="6">
+<li><strong>Sofort in einer neuen Sitzung prüfen</strong>, ob der Schlüssel-Login noch funktioniert. Schließe die alte Sitzung erst, wenn die neue erfolgreich ist.</li>
+</ol>
+<h3>Schritt 5: Updates automatisieren</h3>
+<pre><code class="language-bash">sudo dpkg-reconfigure --priority=low unattended-upgrades
+</code></pre>
+<p>Wähle „Yes“, damit Sicherheitsupdates automatisch installiert werden.</p>
+<h3>Dokumentieren</h3>
+<p>Schreibe in <code>labs/hardening.md</code>:</p>
+<ul>
+<li>Welche Dienste waren vorher offen? Welche sind es jetzt?</li>
+<li>Wie hast du den Fail2ban-Test durchgeführt, und was stand im Log?</li>
+<li>Warum ist <code>sshd -t</code> vor dem Reload sinnvoll?</li>
+<li>Welche drei Maßnahmen würdest du als Nächstes umsetzen? (z. B. zentrale Logs, Monitoring, Backups, 2FA)</li>
+</ul>
+<p><strong>Erfolgskontrolle:</strong> <code>ufw status</code> zeigt „active“, Fail2ban hat den Fehlversuch erkannt, der SSH-Login per Schlüssel funktioniert und die Passwort-Anmeldung ist deaktiviert.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>SolarWinds: „An Investigative Update of the Cyberattack“ – <a href="https://www.solarwinds.com/blog/an-investigative-update-of-the-cyberattack">https://www.solarwinds.com/blog/an-investigative-update-of-the-cyberattack</a></li>
+<li>SolarWinds: „New Findings From Our Investigation of SUNBURST“ – <a href="https://www.solarwinds.com/blog/new-findings-from-our-investigation-of-sunburst">https://www.solarwinds.com/blog/new-findings-from-our-investigation-of-sunburst</a></li>
+<li>CISA: Emergency Directive 21-01 „Mitigate SolarWinds Orion Code Compromise“ – <a href="https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise-closed">https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise-closed</a></li>
+<li>CISA: „Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations“ (AA20-352A) – <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a">https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a</a></li>
+<li>Wikipedia: „2020 United States federal government data breach“ – <a href="https://en.wikipedia.org/wiki/2020_United_States_federal_government_data_breach">https://en.wikipedia.org/wiki/2020_United_States_federal_government_data_breach</a></li>
+<li>FireEye/Mandiant: „Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor“ – <a href="https://www.mandiant.com/resources/blog/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor">https://www.mandiant.com/resources/blog/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-12">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 12</span>
+        <h2>Der Mann, der WannaCry stoppte – und was danach kam</h2>
+        <div class="meta"><span>📌 Marcus Hutchins („MalwareTech“) und WannaCry, 2017–2019</span><span>🛠️ Einen 12-Monats-Lernplan und ein Lernportfolio in Git anlegen</span><span>⏱️ 6,2 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-12.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-12.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-12.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-12-der-mann-der-wannacry-stoppte.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Karriere, Verantwortung und ein 12-Monats-Plan<br />
+<strong>Echter Fall:</strong> Marcus Hutchins („MalwareTech“) und WannaCry, 2017–2019<br />
+<strong>Praxisaufgabe:</strong> Einen 12-Monats-Lernplan und ein Lernportfolio in Git anlegen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Zum Schluss erzähle ich dir eine Geschichte, die sich anfühlt wie ein Film – und die gleichzeitig die wichtigste Lektion dieses Podcasts enthält. Sie handelt von einem jungen Briten namens Marcus Hutchins, der unter dem Namen MalwareTech bekannt wurde. Im Mai 2017 war er einer der Menschen, die dabei halfen, eine der schlimmsten Ransomware-Attacken der Geschichte zu stoppen. Und trotzdem stand er nur wenige Monate später vor einem US-Gericht.</p>
+<p>Am 12. Mai 2017 begann WannaCry, sich wie ein Lauffeuer zu verbreiten. Die Schadsoftware nutzte eine Sicherheitslücke in Windows aus, die als EternalBlue bekannt wurde. Innerhalb weniger Stunden befielen die Angreifer nach Schätzungen rund 200.000 Computer in etwa 150 Ländern. Besonders hart traf es das britische Gesundheitssystem NHS: Krankenhäuser mussten Operationen verschieben, weil Computer und Termine nicht mehr erreichbar waren. Auch in Deutschland, Russland, China und vielen anderen Ländern waren Firmen und Behörden betroffen.</p>
+<p>Hutchins war damals Sicherheitsforscher und analysierte eine Probe der Schadsoftware. Dabei fiel ihm etwas auf: WannaCry enthielt eine fest eingebaute Internetadresse. Der Code versuchte, eine Verbindung zu dieser Domain herzustellen. War die Domain erreichbar, beendete sich die Schadsoftware offenbar selbst – wie ein Schalter, den die Angreifer eingebaut hatten, um die Ausbreitung notfalls stoppen zu können. Die Domain war damals aber nicht registriert. Hutchins registrierte sie kurzerhand für ein paar Dollar. Plötzlich war der Schalter aktiv, und die weitere Ausbreitung von WannaCry wurde deutlich gebremst. Diese Adresse wurde als „Kill Switch“ bekannt.</p>
+<p>Für viele war Hutchins damit ein Held. Doch im August 2017 wurde er am Flughafen von Las Vegas vom FBI verhaftet, kurz nach der Sicherheitskonferenz Def Con. Der Vorwurf: Er hatte Jahre zuvor Malware geschrieben und verbreitet – genauer gesagt den Banking-Trojaner Kronos und ein weiteres Schadprogramm namens UPAS Kit. Im April 2019 bekannte er sich in zwei Anklagepunkten schuldig. Im Juli 2019 verurteilte ihn ein US-Gericht zu einer bereits verbüßten Haftstrafe und einem Jahr Bewährung unter Aufsicht. Ein Gefängnisaufenthalt darüber hinaus blieb ihm erspart.</p>
+<p>Was soll man aus dieser Geschichte mitnehmen? Ich sehe drei Dinge. Erstens: Fähigkeiten sind neutral, aber Taten haben Folgen. Hutchins konnte Malware analysieren, weil er zuvor genau verstanden hatte, wie Malware gebaut wird. Diese Fähigkeit hat 2017 geholfen, großen Schaden zu begrenzen. Aber dieselben Fähigkeiten hatten ihn Jahre zuvor auf die falsche Seite gebracht. Der Unterschied lag nicht im Können, sondern in der Entscheidung, wofür er sie einsetzte.</p>
+<p>Zweitens: Ein späterer guter Beitrag löscht frühere Taten nicht aus. Hutchins wurde nicht dafür bestraft, dass er WannaCry gestoppt hat. Er wurde für das bestraft, was er vorher getan hatte. Das ist wichtig: Es gibt keine „Helden-Bonuskarte“, die dich von Verantwortung befreit. Umgekehrt gilt aber auch: Ein Fehler in der Vergangenheit bedeutet nicht, dass dein Leben vorbei ist. Hutchins hat seine Verantwortung anerkannt, und das Gericht hat das berücksichtigt. Menschen können sich ändern. Systeme auch.</p>
+<p>Drittens: Die Welt braucht Menschen wie dich, die verstehen, wie Angriffe funktionieren – aber auf der richtigen Seite. Der Fachkräftemangel in der Cybersecurity ist riesig. Unternehmen suchen händeringend Leute, die Systeme absichern, Angriffe erkennen und Incident Response machen können. Du musst kein Wunderkind sein. Du musst nicht mit 15 Jahren ein Netzwerk gekapert haben. Du brauchst Neugier, Ausdauer, Grundlagen und die Bereitschaft, immer weiterzulernen.</p>
+<p>Und genau dafür ist dieser Podcast da. Wir haben in zwölf Folgen eine Reise gemacht: von Kevin Mitnick und der Frage, wem du vertraust, über DNS und den Morris Worm, Log4Shell und Equifax, bis zu Colonial Pipeline, NotPetya, Heartbleed, Conti, SolarWinds und schließlich WannaCry. Du hast echte Fälle gesehen und jedes Mal eine kleine Übung gemacht. Wenn du bis hierhin durchgehalten hast, hast du mehr praktische Berührungspunkte mit Sicherheit als viele, die nur darüber reden.</p>
+<p>Kommen wir zur letzten Praxisaufgabe. Deine Aufgabe: Lege dir einen 12-Monats-Lernplan und ein Lernportfolio an. Erstelle ein Git-Repository mit dem Namen <code>security-journey</code>. Darin legst du Ordner an für Notizen, Labs und Write-ups. Du schreibst auf, wo du in zwölf Monaten sein willst, und brichst das in vier Quartale herunter: Grundlagen, Web und Netzwerke, praktische Labs, Zertifikat oder eigenes Projekt. Dazu legst du eine wöchentliche Routine fest: eine Stunde Theorie, drei Stunden Praxis, dreißig Minuten Dokumentation. Jeden Lab-Erfolg hältst du als kurzen Write-up fest. Die genaue Anleitung steht in den Shownotes.</p>
+<p>Drei Merksätze für den Abschluss: Können ist neutral – die Entscheidung macht den Unterschied. Verantwortung übernehmen ist keine Schwäche, sondern der Anfang von Veränderung. Und der beste Zeitpunkt, anzufangen, ist jetzt.</p>
+<p>Wenn dir dieser Podcast gefallen hat, erzähl es jemandem weiter, der im Büro sitzt und denkt: „Ich bin doch kein Hacker.“ Genau die Menschen brauchen wir. Bleib neugierig, bleib legal, und pass auf dich auf.</p>
+<hr />
+<h2>Shownotes &amp; How-to: 12-Monats-Plan und Lernportfolio</h2>
+<p><strong>Ziel:</strong> Du hast einen konkreten Lernplan, eine wöchentliche Routine und ein Repository, in dem deine Fortschritte sichtbar werden.</p>
+<p><strong>Voraussetzungen:</strong> Git (auf Kali/Ubuntu vorinstalliert; auf Windows: <a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a>), ein GitHub- oder GitLab-Konto (optional, für Veröffentlichung), 30–45 Minuten.</p>
+<p><strong>Zeit:</strong> 30–45 Minuten für die Einrichtung, danach wöchentlich 30 Minuten Pflege.</p>
+<h3>Schritt 1: Repository anlegen</h3>
+<pre><code class="language-bash">mkdir security-journey
+cd security-journey
+git init
+mkdir -p notes labs writeups
+</code></pre>
+<p>Lege eine <code>.gitignore</code> an, damit keine sensiblen Daten aus Versehen hochgeladen werden:</p>
+<pre><code class="language-text">*.key
+*.pem
+*.ovpn
+passwords*
+.env
+</code></pre>
+<h3>Schritt 2: README mit Plan schreiben</h3>
+<p>Lege <code>README.md</code> an und übernimm diese Vorlage:</p>
+<pre><code class="language-markdown"># Meine Security-Journey
+
+## Ziel
+In 12 Monaten möchte ich: &lt;ein konkretes Ziel, z. B. eJPT/PNPT bestehen oder drei Web-Security-Labs selbstständig lösen&gt;
+
+## Quartalsplan
+
+### Quartal 1 (Monate 1–3): Grundlagen
+- Netzwerke: OSI/TCP-IP, Subnetting, DNS, HTTP
+- Linux: Bandit-Level 10–25
+- Windows/AD: TryHackMe-Rooms
+- Fortschritt: [ ] 
+
+### Quartal 2 (Monate 4–6): Praxis
+- Web: PortSwigger Academy (SQLi, XSS, Access Control)
+- Network: Nmap, Wireshark, TryHackMe
+- Erstes eigenes Lab dokumentiert: [ ]
+
+### Quartal 3 (Monate 7–9): Anwenden
+- Geführte Maschinen auf TryHackMe/HTB
+- Fünf Write-ups geschrieben
+- Wiederholung der Schwachstellen aus dem Podcast
+
+### Quartal 4 (Monate 10–12): Nachweis
+- Zertifikat oder eigenes Projekt
+- Abschlussbericht: Was kann ich jetzt?
+- Nächste Jahresplanung
+
+## Wöchentliche Routine
+- 1 h Theorie
+- 3 h Praxis
+- 0,5 h Dokumentation
+
+## Labs und Write-ups
+| Datum | Plattform/Raum | Gelernt | Link |
+|---|---|---|---|
+| | | | |
+</code></pre>
+<h3>Schritt 3: Ersten Eintrag schreiben</h3>
+<p>Lege <code>writeups/2026-12-22-bandit.md</code> an (Datum anpassen):</p>
+<pre><code class="language-markdown"># Bandit Level 0–10
+
+## Was war die Aufgabe?
+
+## Was habe ich benutzt?
+
+## Was habe ich gelernt?
+
+## Was würde ich anders machen?
+</code></pre>
+<p>Regeln für Veröffentlichungen:</p>
+<ul>
+<li>Keine erbeuteten Passwörter oder Flag-Werte.</li>
+<li>Keine personenbezogenen Daten aus echten Firmen oder Labs.</li>
+<li>Keine 1:1-Kopien kostenpflichtiger Lösungen.</li>
+<li>Schreibe in eigenen Worten, was du verstanden hast.</li>
+</ul>
+<h3>Schritt 4: Wöchentlichen Termin setzen</h3>
+<p>Trage dir feste Lernzeiten in den Kalender ein. Plane alle vier Wochen eine Rückschau:</p>
+<ul>
+<li>Was habe ich geschafft?</li>
+<li>Was war zu schwer?</li>
+<li>Was ist der nächste konkrete Schritt?</li>
+<li>Was ändere ich im Plan?</li>
+</ul>
+<h3>Schritt 5: Ersten Commit machen</h3>
+<p>Falls Git noch keinen Namen und keine E-Mail-Adresse kennt, setze beides für dieses Repository:</p>
+<pre><code class="language-bash">git config user.name &quot;Dein Name&quot;
+git config user.email &quot;deine@adresse.example&quot;
+git add .
+git commit -m &quot;Start: Lernplan und erste Notizen&quot;
+</code></pre>
+<p>Optional: Repository auf GitHub/GitLab anlegen und pushen. Prüfe vor dem Push die <code>.gitignore</code> und den Inhalt aller Dateien.</p>
+<h3>Beispielhafte Lernquellen für das Jahr</h3>
+<ul>
+<li><strong>TryHackMe:</strong> Pre Security, Junior Penetration Tester, SOC Level 1</li>
+<li><strong>Hack The Box:</strong> Starting Point, Academy</li>
+<li><strong>PortSwigger Web Security Academy:</strong> Learning Paths SQL Injection, XSS, Access Control</li>
+<li><strong>OverTheWire:</strong> Bandit, Natas, Leviathan</li>
+<li><strong>OWASP:</strong> Top 10, Juice Shop</li>
+<li><strong>MITRE ATT&amp;CK:</strong> für Blue-Team-Themen</li>
+<li><strong>BSI:</strong> Publikationen zu IT-Grundschutz und Lageberichte</li>
+<li><strong>Zertifikate (optional):</strong> CompTIA Network+/Security+, eJPT, PNPT, OSCP</li>
+</ul>
+<p><strong>Erfolgskontrolle:</strong> Das Repository existiert, der README enthält deinen Plan, die wöchentliche Routine steht im Kalender, und der erste Commit ist gemacht.</p>
+<p><strong>Sicherheitsregel:</strong> Veröffentliche nur eigene, bereinigte Notizen und keine Daten aus echten Kunden- oder Firmennetzwerken. Wenn du unsicher bist, lass den Eintrag lieber privat.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>U.S. Department of Justice: „Marcus Hutchins Pleads Guilty to Creating and Distributing the Kronos Banking Trojan and UPAS Kit Malware“ (April 2019) – <a href="https://www.justice.gov/usao-edwi/pr/marcus-hutchins-pleads-guilty-creating-and-distributing-kronos-banking-trojan-and-upas">https://www.justice.gov/usao-edwi/pr/marcus-hutchins-pleads-guilty-creating-and-distributing-kronos-banking-trojan-and-upas</a></li>
+<li>The Verge: „WannaCry hero pleads guilty to developing banking malware“ (19. April 2019) – <a href="https://www.theverge.com/2019/4/19/18508215/marcus-hutchins-wannacry-kronos-malware-guilty-plea">https://www.theverge.com/2019/4/19/18508215/marcus-hutchins-wannacry-kronos-malware-guilty-plea</a></li>
+<li>Vice/Motherboard: „MalwareTech, the Security Researcher Who Stopped WannaCry Ransomware, Gets No Prison Time for Hacking Crimes“ (2019) – <a href="https://www.vice.com/en/article/malwaretech-wannacry-ransomware-sentencing/">https://www.vice.com/en/article/malwaretech-wannacry-ransomware-sentencing/</a></li>
+<li>CISA: „WannaCry Ransomware“ – <a href="https://www.cisa.gov/news-events/alerts/2017/05/12/multiple-ransomware-infections-reported">https://www.cisa.gov/news-events/alerts/2017/05/12/multiple-ransomware-infections-reported</a></li>
+<li>Wikipedia: „Marcus Hutchins“ – <a href="https://en.wikipedia.org/wiki/Marcus_Hutchins">https://en.wikipedia.org/wiki/Marcus_Hutchins</a></li>
+<li>Wikipedia: „WannaCry ransomware attack“ – <a href="https://en.wikipedia.org/wiki/WannaCry_ransomware_attack">https://en.wikipedia.org/wiki/WannaCry_ransomware_attack</a></li>
+</ul></div>
+      </details>
+    </article>
+    </main>
+  </div>
+  <footer class="footer">
+    <p>Alle Folgen auch als Markdown in <code>folgen/</code>, Audio in <code>audio/</code>, Quellen in <code>quellen.md</code>. Neu bauen mit <code>python werkzeuge/baue_player.py</code>.</p>
+  </footer>
+  <script>
+document.querySelectorAll('audio').forEach(a => {
+  a.addEventListener('play', () => {
+    document.querySelectorAll('audio').forEach(other => { if (other !== a) other.pause(); });
+  });
+});
+</script>
+</body>
+</html>
