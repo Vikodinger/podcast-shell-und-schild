@@ -151,6 +151,9 @@ def build() -> None:
         )
 
     total_min = round(total_seconds / 60)
+    anzahl_folgen = len(episodes)
+    anzahl_audio = len([e for e in episodes if e["audio"]])
+    anzahl_howtos = len([e for e in episodes if e["meta"].get("Praxisaufgabe")])
 
     toc = "\n".join(
         f'<a href="#folge-{e["nummer"]}"><span>{e["nummer"]}</span>{html.escape(e["titel"].split(" – ", 1)[-1])}</a>'
@@ -218,10 +221,10 @@ def build() -> None:
     <h1>Shell &amp; Schild</h1>
     <p class="lead">Hacking von Grund auf – mit echten, öffentlich dokumentierten Fällen, klarer Sprache für Menschen mit Bürojob und einer Praxisaufgabe in jeder Folge.</p>
     <div class="chips">
-      <span class="chip"><strong>12</strong> Folgen</span>
-      <span class="chip"><strong>{len([e for e in episodes if e["audio"]])}/12</strong> Audiofolgen</span>
+      <span class="chip"><strong>{anzahl_folgen}</strong> Folgen</span>
+      <span class="chip"><strong>{anzahl_audio}/{anzahl_folgen}</strong> Audiofolgen</span>
       <span class="chip"><strong>ca. {total_min}</strong> Minuten Audio</span>
-      <span class="chip"><strong>12</strong> How-to-Aufgaben</span>
+      <span class="chip"><strong>{anzahl_howtos}</strong> How-to-Aufgaben</span>
     </div>
     <div class="hint">
       <strong>Bevor du loslegst:</strong> Alle Übungen laufen in deinem eigenen Labor oder auf Übungsplattformen, die ihre Labs ausdrücklich dafür bereitstellen. Teste niemals fremde Geräte, Firmennetze oder Websites ohne schriftliche Erlaubnis. Die Erzählerfigur ist eine Stilfigur; die Fallgeschichten sind real und in jedem Kapitel verlinkt.

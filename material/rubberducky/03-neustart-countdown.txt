@@ -1,0 +1,6 @@
+REM 03 - Neustart mit 30 Sekunden Vorwarnung (nur eigene VM / eigener PC!)
+DELAY 2000
+WINDOWS r
+DELAY 800
+STRING shutdown /r /t 30
+ENTER

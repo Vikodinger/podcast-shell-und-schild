@@ -1,0 +1,179 @@
+REM 02 - 25 Tabs mit harmlosen Webseiten (nur eigene Geraete / mit Erlaubnis)
+REM Pro Tab: Windows+R -> Domain eintippen -> Enter.
+REM Die Domains enthalten nur Buchstaben und Punkte, damit sie auf DE und US gleich ankommen.
+DELAY 2000
+
+REM Tab 1
+WINDOWS r
+DELAY 800
+STRING example.com
+ENTER
+DELAY 1300
+
+REM Tab 2
+WINDOWS r
+DELAY 800
+STRING example.org
+ENTER
+DELAY 1300
+
+REM Tab 3
+WINDOWS r
+DELAY 800
+STRING example.net
+ENTER
+DELAY 1300
+
+REM Tab 4
+WINDOWS r
+DELAY 800
+STRING iana.org
+ENTER
+DELAY 1300
+
+REM Tab 5
+WINDOWS r
+DELAY 800
+STRING icann.org
+ENTER
+DELAY 1300
+
+REM Tab 6
+WINDOWS r
+DELAY 800
+STRING wikipedia.org
+ENTER
+DELAY 1300
+
+REM Tab 7
+WINDOWS r
+DELAY 800
+STRING wikimedia.org
+ENTER
+DELAY 1300
+
+REM Tab 8
+WINDOWS r
+DELAY 800
+STRING wikisource.org
+ENTER
+DELAY 1300
+
+REM Tab 9
+WINDOWS r
+DELAY 800
+STRING wikibooks.org
+ENTER
+DELAY 1300
+
+REM Tab 10
+WINDOWS r
+DELAY 800
+STRING archive.org
+ENTER
+DELAY 1300
+
+REM Tab 11
+WINDOWS r
+DELAY 800
+STRING gutenberg.org
+ENTER
+DELAY 1300
+
+REM Tab 12
+WINDOWS r
+DELAY 800
+STRING openstreetmap.org
+ENTER
+DELAY 1300
+
+REM Tab 13
+WINDOWS r
+DELAY 800
+STRING debian.org
+ENTER
+DELAY 1300
+
+REM Tab 14
+WINDOWS r
+DELAY 800
+STRING ubuntu.com
+ENTER
+DELAY 1300
+
+REM Tab 15
+WINDOWS r
+DELAY 800
+STRING archlinux.org
+ENTER
+DELAY 1300
+
+REM Tab 16
+WINDOWS r
+DELAY 800
+STRING kernel.org
+ENTER
+DELAY 1300
+
+REM Tab 17
+WINDOWS r
+DELAY 800
+STRING arduino.cc
+ENTER
+DELAY 1300
+
+REM Tab 18
+WINDOWS r
+DELAY 800
+STRING github.com
+ENTER
+DELAY 1300
+
+REM Tab 19
+WINDOWS r
+DELAY 800
+STRING stackoverflow.com
+ENTER
+DELAY 1300
+
+REM Tab 20
+WINDOWS r
+DELAY 800
+STRING askubuntu.com
+ENTER
+DELAY 1300
+
+REM Tab 21
+WINDOWS r
+DELAY 800
+STRING duckduckgo.com
+ENTER
+DELAY 1300
+
+REM Tab 22
+WINDOWS r
+DELAY 800
+STRING ecosia.org
+ENTER
+DELAY 1300
+
+REM Tab 23
+WINDOWS r
+DELAY 800
+STRING bsi.bund.de
+ENTER
+DELAY 1300
+
+REM Tab 24
+WINDOWS r
+DELAY 800
+STRING bundestag.de
+ENTER
+DELAY 1300
+
+REM Tab 25
+WINDOWS r
+DELAY 800
+STRING tagesschau.de
+ENTER
+DELAY 1300

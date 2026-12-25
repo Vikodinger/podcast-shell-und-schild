@@ -82,10 +82,10 @@ details>summary:hover{background:#14223a}
     <h1>Shell &amp; Schild</h1>
     <p class="lead">Hacking von Grund auf – mit echten, öffentlich dokumentierten Fällen, klarer Sprache für Menschen mit Bürojob und einer Praxisaufgabe in jeder Folge.</p>
     <div class="chips">
-      <span class="chip"><strong>12</strong> Folgen</span>
-      <span class="chip"><strong>12/12</strong> Audiofolgen</span>
-      <span class="chip"><strong>ca. 69</strong> Minuten Audio</span>
-      <span class="chip"><strong>12</strong> How-to-Aufgaben</span>
+      <span class="chip"><strong>14</strong> Folgen</span>
+      <span class="chip"><strong>14/14</strong> Audiofolgen</span>
+      <span class="chip"><strong>ca. 80</strong> Minuten Audio</span>
+      <span class="chip"><strong>14</strong> How-to-Aufgaben</span>
     </div>
     <div class="hint">
       <strong>Bevor du loslegst:</strong> Alle Übungen laufen in deinem eigenen Labor oder auf Übungsplattformen, die ihre Labs ausdrücklich dafür bereitstellen. Teste niemals fremde Geräte, Firmennetze oder Websites ohne schriftliche Erlaubnis. Die Erzählerfigur ist eine Stilfigur; die Fallgeschichten sind real und in jedem Kapitel verlinkt.
@@ -106,6 +106,8 @@ details>summary:hover{background:#14223a}
 <a href="#folge-10"><span>10</span>Im Chatraum der Erpresser</a>
 <a href="#folge-11"><span>11</span>Der Angriff, den der Angegriffene selbst entdeckte</a>
 <a href="#folge-12"><span>12</span>Der Mann, der WannaCry stoppte – und was danach kam</a>
+<a href="#folge-13"><span>13</span>Der USB-Stick, der tippt</a>
+<a href="#folge-14"><span>14</span>Mein eigener Mini-Ducky</a>
     </nav>
     <main>
       
@@ -1584,6 +1586,330 @@ git commit -m &quot;Start: Lernplan und erste Notizen&quot;
 <li>CISA: „WannaCry Ransomware“ – <a href="https://www.cisa.gov/news-events/alerts/2017/05/12/multiple-ransomware-infections-reported">https://www.cisa.gov/news-events/alerts/2017/05/12/multiple-ransomware-infections-reported</a></li>
 <li>Wikipedia: „Marcus Hutchins“ – <a href="https://en.wikipedia.org/wiki/Marcus_Hutchins">https://en.wikipedia.org/wiki/Marcus_Hutchins</a></li>
 <li>Wikipedia: „WannaCry ransomware attack“ – <a href="https://en.wikipedia.org/wiki/WannaCry_ransomware_attack">https://en.wikipedia.org/wiki/WannaCry_ransomware_attack</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-13">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 13</span>
+        <h2>Der USB-Stick, der tippt</h2>
+        <div class="meta"><span>📌 FIN7-BadUSB-Briefe (FBI-Warnungen 2020 und 2022)</span><span>🛠️ Drei harmlose Ducky-Scripts schreiben und im eigenen Labor testen</span><span>⏱️ 5,7 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-13.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-13.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-13.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-13-der-usb-stick-der-tippt.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Physical Pentest – Keystroke Injection mit dem Rubber Ducky<br />
+<strong>Echter Fall:</strong> FIN7-BadUSB-Briefe (FBI-Warnungen 2020 und 2022)<br />
+<strong>Praxisaufgabe:</strong> Drei harmlose Ducky-Scripts schreiben und im eigenen Labor testen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Stell dir vor, du kommst ins Büro, und auf deinem Schreibtisch liegt ein Paket. Darin: ein Teddybär, eine Geschenkkarte und ein USB-Stick. Vielleicht noch ein Brief, der aussieht, als käme er von Amazon. Was würdest du tun? Genau darauf setzen Kriminelle. Denn dieser unscheinbare Stick ist kein Speichermedium. Er ist eine Tastatur. Und er tippt schneller, als du schauen kannst.</p>
+<p>Genau das ist bei einer echten Kampagne passiert, die das FBI seit 2020 mehrfach gemeldet hat. Die Tätergruppe heißt FIN7. Sie verschickte Pakete an Unternehmen in den USA, zunächst an Hotels, Restaurants und Einzelhändler, später an Firmen aus Transport, Versicherung und Verteidigung. Die Pakete sahen aus wie Werbegeschenke: ein angeblicher Gutschein von Amazon, ein Dankesbrief, manchmal ein Teddybär. Oder ein Brief im Namen des Gesundheitsministeriums mit angeblichen Corona-Hinweisen. Und immer dabei: ein USB-Gerät. Sobald jemand es ansteckte, meldete sich das Gerät beim Computer nicht als Speicherstick, sondern als Tastatur. Es öffnete über die Tastenkombination Windows und R den Ausführen-Dialog, tippte einen PowerShell-Befehl und lud Schadsoftware nach. Später wurde daraus Ransomware. Das FBI betonte ausdrücklich: Selbst wenn Unternehmen die Nutzung von USB-Speichermedien gesperrt hatten, funktionierte der Angriff, weil das Gerät sich als Tastatur ausgab.</p>
+<p>Wie kann ein Stick tippen? Die Idee ist so einfach wie wirkungsvoll. Jede USB-Tastatur ist ein kleiner Computer. Sie sagt dem Betriebssystem: Ich bin ein Eingabegerät der Klasse Tastatur. Und dann sendet sie Tastendrücke. Das Betriebssystem prüft nicht, ob da wirklich ein Mensch sitzt. Es fragt auch nicht, ob der Absender ein Stick ist. Es macht einfach, was die Tastatur sagt. Ein Rubber Ducky, wie der bekannteste Vertreter dieser Werkzeuge heißt, ist ein USB-Stick mit einem Mikrocontroller, der genau das tut. Hak5 hat die Technik im Jahr 2010 vorgestellt. Statt Speicher zu simulieren, spielt er vorprogrammierte Tastendrücke ab. Die Sprache dafür heißt Ducky Script. Sie ist überraschend simpel: Delay pausiert, String tippt einen Text, Enter drückt die Eingabetaste.</p>
+<p>Und jetzt kommt der Punkt, der es für Sicherheitsexperten so spannend und für Angreifer so gefährlich macht: Es gibt keine Schadsoftware, die man scannen könnte. Aus Sicht des Rechners sitzt einfach jemand an der Tastatur, der sehr schnell tippt. Virenschutz, der Dateien untersucht, sieht hier oft nichts. Der Angriff lebt von einer uralten Annahme: Was eingesteckt wird, ist harmlos. Und er braucht nur eine offene Sitzung. Ist der Bildschirm gesperrt, kommen die Tastendrücke nicht im Desktop an – jedenfalls nicht in der normalen Angriffsform. Deshalb ist die wichtigste Gegenmaßnahme so banal wie wirksam: Bildschirm sperren, sobald du weggehst.</p>
+<p>Kommen wir zum Praxisblock. Und weil wir hier nichts Illegales wollen, bauen wir uns harmlose Streiche, die sich super als Demo eignen. Unsere drei Payloads: Erstens ein Gruß in Notepad. Zweitens fünfundzwanzig harmlose Webseiten in fünfundzwanzig Tabs. Und drittens ein Neustart mit dreißig Sekunden Vorwarnung. Alles drei ist kein Hacking im Hollywood-Sinn, und genau das ist der Aha-Effekt: Es ist einfach eine Tastatur, die tippt. Du brauchst dafür einen Rubber Ducky, einen Windows-Testrechner oder eine eigene VM und die Dateien aus dem Materialordner. In Payload Studio stellst du die Sprache auf Deutsch, damit Sonderzeichen passen. Dann kopierst du den ersten Payload, klickst auf Generate Payload, lädst die Datei als inject.bin auf den Ducky und steckst ihn an deinen Testrechner. Innerhalb weniger Sekunden öffnet sich Notepad und tippt einen Gruß. Danach nimmst du den Payload mit den fünfundzwanzig Tabs. Und den Neustart testest du natürlich nur in deiner eigenen VM und mit einem Neustartbefehl, der dir Zeit zum Abbrechen lässt.</p>
+<p>Die genaue Schritt-für-Schritt-Anleitung steht wie immer in den Shownotes, inklusive der Stolperfallen mit Tastaturlayout und Dateinamen.</p>
+<p>Drei Merksätze. Erstens: Ein USB-Stick ist nicht immer ein Speichermedium. Er kann eine Tastatur sein. Zweitens: Der Sperrbildschirm ist deine erste Firewall gegen physische Angriffe. Drittens: Ein Trick, der beeindruckt, ist noch lange keine Erlaubnis. Steck solche Geräte nur an deine eigenen Geräte oder an Geräte, deren Besitzer ausdrücklich zugestimmt haben. Auf dem Rechner eines anderen ohne Erlaubnis herumzutippen, kann nach Paragraf 303a Strafgesetzbuch eine Datenveränderung sein – und ein erzwungener Neustart kann ungespeicherte Arbeit vernichten. Auch bei Freunden gilt: erst fragen, dann staunen lassen.</p>
+<p>In der nächsten Bonusfolge zeigen wir dir, wie du dir deinen eigenen kleinen Rubber Ducky baust: mit einem Raspberry Pi Pico für ein paar Euro, CircuitPython und ein paar Zeilen Code. Bis dahin: Sperrbildschirm an, Staunen erlaubt.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Drei harmlose Ducky-Scripts mit dem Rubber Ducky</h2>
+<p><strong>Ziel:</strong> Du schreibst drei Ducky-Scripts, kompilierst sie in Payload Studio und testest sie im eigenen Labor: einen Gruß in Notepad, 25 harmlose Browser-Tabs und einen Neustart mit 30 Sekunden Vorwarnung.</p>
+<p><strong>Voraussetzungen:</strong> USB Rubber Ducky (Mark II von 2022 oder neuer; bei älteren Modellen funktioniert das Aufspielen über microSD), Windows-Testrechner oder eigene Windows-VM (z. B. aus Folge 01), Browser mit Internetzugang, 45–60 Minuten.</p>
+<p><strong>Zeit:</strong> 45–60 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Teste ausschließlich an deinen eigenen Geräten oder mit ausdrücklicher Erlaubnis des Besitzers – niemals an Arbeits-, Schul- oder fremden Rechnern. Den Neustart-Payload testest du nur in deiner eigenen VM oder auf deinem eigenen Testrechner und speicherst vorher alles. Ein erzwungener Neustart kann ungespeicherte Daten vernichten.</p>
+<h3>Schritt 1: Testrechner und Payload Studio vorbereiten</h3>
+<ol>
+<li>Nimm deinen eigenen Windows-PC oder besser eine eigene Windows-VM (VirtualBox aus Folge 01). Auf dem Testrechner muss ein Browser als Standardbrowser eingerichtet sein, damit die Tabs später aufgehen.</li>
+<li>Öffne <a href="https://payloadstudio.hak5.org">https://payloadstudio.hak5.org</a> in Chrome oder Edge. Die kostenlose Community Edition reicht für diese Übung.</li>
+<li>Stelle die Tastatursprache ein: <strong>Settings → Compiler Settings → DUCKY_LANG → Language → German (de)</strong>. Der Standard ist US-Englisch. Die Sprachdatei bestimmt, welche Tastendrücke der Ducky für Zeichen wie <code>/</code>, <code>:</code> oder <code>"</code> sendet.</li>
+<li>Lege ein neues leeres Projekt an. Alle drei Payloads liegen auch als Dateien unter <code>material/rubberducky/</code>.</li>
+</ol>
+<h3>Schritt 2: Payload 1 – Hallo aus Notepad</h3>
+<ol>
+<li>Öffne <code>material/rubberducky/01-hallo-notepad.txt</code> und kopiere den Inhalt in den Editor von Payload Studio:</li>
+</ol>
+<pre><code class="language-text">REM 01 - Hallo aus Notepad (harmlos)
+REM Nur auf eigenen Geraeten oder mit ausdruecklicher Erlaubnis.
+DELAY 2000
+WINDOWS r
+DELAY 800
+STRING notepad
+ENTER
+DELAY 1500
+STRING Hallo, ich bin ein kleiner USB Stift.
+</code></pre>
+<p>So funktioniert es: <code>DELAY 2000</code> wartet zwei Sekunden. <code>WINDOWS r</code> öffnet den Ausführen-Dialog. <code>STRING notepad</code> tippt <code>notepad</code>, <code>ENTER</code> startet das Programm. Nach eineinhalb Sekunden tippt <code>STRING</code> den Gruß in das Notepad-Fenster.</p>
+<ol start="2">
+<li>Klicke auf <strong>Generate Payload</strong>. In der Konsole sollte kein Fehler stehen. Lade die erzeugte Datei herunter und nenne sie <strong><code>inject.bin</code></strong> – genau so. Wenn Windows Dateiendungen ausblendet, hänge nicht noch einmal <code>.bin</code> an, sonst heißt die Datei <code>inject.bin.bin</code>.</li>
+<li><strong>Ducky armieren:</strong> Stecke den Ducky an deinen Testrechner. Ist noch kein Payload installiert, erscheint er als USB-Laufwerk <strong>DUCKY</strong>. Steckt schon ein Payload darauf, läuft es beim Einstecken kurz an; drücke dann nach dem Einstecken einmal die Taste am Ducky, um es abzubrechen und in den Arming-Modus zu wechseln. <strong>Nicht beim Einstecken halten</strong> – das bringt den Ducky in den DFU-Modus statt in den Arming-Modus. Bei älteren Modellen kopierst du die <code>inject.bin</code> über einen Kartenleser auf die microSD-Karte.</li>
+<li>Kopiere <code>inject.bin</code> in das Wurzelverzeichnis von <strong>DUCKY</strong> und ersetze die vorhandene Datei. Entferne das Laufwerk sicher und ziehe den Ducky ab.</li>
+<li><strong>Testen:</strong> Achte darauf, dass der Desktop deines Testrechners entsperrt ist. Stecke den Ducky ein und warte. Nach wenigen Sekunden öffnet sich Notepad und der Gruß wird getippt. Ziehe den Ducky danach wieder ab.</li>
+<li><strong>Falls nichts passiert:</strong> Erhöhe den ersten <code>DELAY</code> auf <code>3000</code> oder <code>4000</code> (langsame Rechner brauchen länger für die Geräteerkennung). Prüfe, ob die Datei wirklich <code>inject.bin</code> heißt, im Wurzelverzeichnis liegt und <code>DUCKY_LANG</code> auf <code>de</code> steht.</li>
+</ol>
+<h3>Schritt 3: Payload 2 – 25 Tabs, 25 harmlose Seiten</h3>
+<ol>
+<li>Öffne <code>material/rubberducky/02-25-tabs.txt</code>. Der Payload wiederholt 25-mal denselben Block, jeweils mit einer anderen harmlosen Domain:</li>
+</ol>
+<pre><code class="language-text">DELAY 2000
+WINDOWS r
+DELAY 800
+STRING example.com
+ENTER
+DELAY 1300
+</code></pre>
+<p>Die vollständige Liste in der Datei: <code>example.com</code>, <code>example.org</code>, <code>example.net</code>, <code>iana.org</code>, <code>icann.org</code>, <code>wikipedia.org</code>, <code>wikimedia.org</code>, <code>wikisource.org</code>, <code>wikibooks.org</code>, <code>archive.org</code>, <code>gutenberg.org</code>, <code>openstreetmap.org</code>, <code>debian.org</code>, <code>ubuntu.com</code>, <code>archlinux.org</code>, <code>kernel.org</code>, <code>arduino.cc</code>, <code>github.com</code>, <code>stackoverflow.com</code>, <code>askubuntu.com</code>, <code>duckduckgo.com</code>, <code>ecosia.org</code>, <code>bsi.bund.de</code>, <code>bundestag.de</code>, <code>tagesschau.de</code>.</p>
+<ol start="2">
+<li>Kopiere den gesamten Dateiinhalt in ein neues Projekt in Payload Studio, klicke auf <strong>Generate Payload</strong> und lade <code>inject.bin</code> herunter. Kopiere die Datei wie in Schritt 2 auf den Ducky.</li>
+<li>Stecke den Ducky an deinen entsperrten Testrechner. Jetzt passiert Folgendes: Windows + R öffnet den Ausführen-Dialog, der Ducky tippt die Domain und drückt Enter. Der Standardbrowser öffnet die Seite in einem Tab. Danach beginnt der nächste Block. Nach etwa einer Minute sollten 25 Tabs offen sein – je nach Browser und Einstellungen in einem oder mehreren Fenstern. Die letzte Seite ist <code>tagesschau.de</code>.</li>
+<li>Schließe die Tabs danach wieder. Tipp: Wenn du erst einmal klein testen willst, nimm nur die ersten drei Blöcke in dein Projekt und erhöhe die Anzahl danach.</li>
+</ol>
+<p><strong>Warum das so gebaut ist:</strong> Die Domains bestehen nur aus Buchstaben und Punkten. Diese Zeichen liegen auf deutscher und US-Tastatur an derselben Stelle. So funktioniert der Payload unabhängig von der Sprachdatei. Zeichen wie <code>:</code> oder <code>/</code> in einer langen PowerShell-Zeile wären auf einer deutschen Tastatur mit US-Sprachdatei dagegen schnell vertippt.</p>
+<h3>Schritt 4: Payload 3 – Neustart mit 30 Sekunden Vorwarnung</h3>
+<ol>
+<li>Öffne <code>material/rubberducky/03-neustart-countdown.txt</code>:</li>
+</ol>
+<pre><code class="language-text">REM 03 - Neustart mit 30 Sekunden Vorwarnung (nur eigene VM / eigener PC!)
+DELAY 2000
+WINDOWS r
+DELAY 800
+STRING shutdown /r /t 30
+ENTER
+</code></pre>
+<ol start="2">
+<li>Kompiliere den Payload, kopiere <code>inject.bin</code> auf den Ducky und teste ihn <strong>nur in deiner eigenen VM oder auf deinem eigenen Testrechner</strong>. Speichere vorher alles.</li>
+<li>Beim Einstecken öffnet sich der Ausführen-Dialog und Windows führt <code>shutdown /r /t 30</code> aus: Der Rechner startet in 30 Sekunden neu. Du hast also Zeit, den Neustart abzubrechen: Drücke <code>Windows + R</code>, tippe <code>shutdown /a</code> und drücke Enter.</li>
+<li><strong>Wichtig:</strong> Sobald <code>/t</code> größer als 0 ist, schließt Windows Anwendungen ohne Rückfrage – ungespeicherte Arbeit kann verloren gehen. Deshalb ist das ein reiner Demo-Payload für deine VM. <code>shutdown /r /t 0</code> würde sofort neu starten; das ist als Scherz auf fremden Geräten komplett tabu. <code>shutdown -r -t 30</code> mit Bindestrichen funktioniert übrigens genauso.</li>
+</ol>
+<h3>Schritt 5: Dein erster eigener Payload</h3>
+<p>Ändere den Gruß in <code>01-hallo-notepad.txt</code> oder baue dir eine eigene Variante:</p>
+<ul>
+<li>Eigenen Text statt des Grußes einsetzen (Buchstaben, Ziffern, Leerzeichen, Komma und Punkt funktionieren auf beiden Layouts; bei Umlauten muss <code>DUCKY_LANG</code> auf <code>de</code> stehen).</li>
+<li>Die Wartezeiten anpassen: <code>DELAY 500</code> heißt eine halbe Sekunde.</li>
+<li>Eine eigene Liste mit 5 oder 10 Lieblingsseiten bauen – nur Domains aus Buchstaben und Punkten, keine Sonderzeichen.</li>
+<li>Andere harmlose Apps über den Ausführen-Dialog öffnen, zum Beispiel <code>calc</code> für den Taschenrechner.</li>
+<li>Eine kleine Pause am Ende einbauen, bevor der nächste Block beginnt.</li>
+</ul>
+<p>Die vollständige Befehlssammlung findest du in der Hak5-DuckyScript-Referenz (siehe Quellen). Halte dich an harmlose Demos: keine Löschbefehle, keine Passwortabfragen, keine Änderungen an fremden Einstellungen.</p>
+<h3>Schritt 6: Gegenprobe – der Sperrbildschirm</h3>
+<ol>
+<li>Sperre deinen Testrechner mit <code>Windows + L</code> (oder in der VM über das Startmenü).</li>
+<li>Stecke einen beliebigen der drei Ducky-Payloads ein und warte 15 Sekunden.</li>
+<li>Ergebnis: Es passiert nichts – kein Notepad, keine neuen Tabs, kein Neustart. Die Tastendrücke kommen nicht in deiner entsperrten Desktop-Sitzung an. Ziehe den Ducky ab und entsperre den Rechner wieder.</li>
+</ol>
+<p>Das ist die wichtigste Lektion dieser Folge: <strong>Ein gesperrter Bildschirm schützt vor HID-Tastatur-Angriffen.</strong> Weitere Schutzmaßnahmen:</p>
+<ul>
+<li>Rechner beim Verlassen immer sperren – auch für kurze Wege im Büro.</li>
+<li>Keine gefundenen oder geschenkten USB-Sticks an eigene oder Firmenrechner stecken, sondern im Zweifel der IT geben.</li>
+<li>In Unternehmen: nur bekannte USB-Geräte zulassen (Whitelisting von Hardware-IDs für Tastaturen und Wechselmedien), Device Control von Microsoft Defender, Gruppenrichtlinien zur Geräteinstallation, nicht benötigte USB-Ports deaktivieren oder physisch blockieren.</li>
+<li>Unter Linux: USBGuard einsetzen.</li>
+<li>Den Gerätetyp beachten: Schon das Sperren von USB-Speicher reicht nicht, weil der Ducky als Tastatur erkannt wird.</li>
+<li>Aufmerksam werden, wenn plötzlich eine neue Tastatur auftaucht oder ein Rechner Befehle ausführt, die niemand eingegeben hat. Dann sofort informieren und das Gerät abziehen.</li>
+</ul>
+<p><strong>Erfolgskontrolle:</strong> Alle drei Payloads sind kompiliert und getestet: Notepad öffnet sich und tippt den Gruß, 25 Tabs gehen auf (die letzte Seite ist <code>tagesschau.de</code>), der Countdown erscheint und lässt sich mit <code>shutdown /a</code> abbrechen. Ein gesperrter Bildschirm blockiert den Payload. Du hast außerdem einen eigenen Text oder eine eigene Domain-Liste ausprobiert.</p>
+<p><strong>Sicherheitsregel:</strong> Bleib bei harmlosen Demos auf eigenen Geräten. Zeigst du den Trick Freunden, frag vorher ausdrücklich und tippe nicht heimlich auf deren Rechnern: Ein Streich mit 25 Tabs ist schnell verziehen, ein unangekündigter Neustart kann echte Arbeit zerstören, und ohne Erlaubnis hört der Spaß strafrechtlich auf.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>FBI FLASH: „FIN7 Cyber Actors Target US Businesses Through USB Keystroke Injection Attacks“ (6. Januar 2022, via WaterISAC) – <a href="https://www.waterisac.org/wp-content/uploads/2022/01/MU-000160-MW-1-b5c.pdf">https://www.waterisac.org/wp-content/uploads/2022/01/MU-000160-MW-1-b5c.pdf</a></li>
+<li>BleepingComputer: „FBI: Hackers use BadUSB to target defense firms with ransomware“ (7. Januar 2022) – <a href="https://www.bleepingcomputer.com/news/security/fbi-hackers-use-badusb-to-target-defense-firms-with-ransomware/">https://www.bleepingcomputer.com/news/security/fbi-hackers-use-badusb-to-target-defense-firms-with-ransomware/</a></li>
+<li>BleepingComputer: „FBI: Hackers Sending Malicious USB Drives &amp; Teddy Bears via USPS“ (27. März 2020) – <a href="https://www.bleepingcomputer.com/news/security/fbi-hackers-sending-malicious-usb-drives-and-teddy-bears-via-usps/">https://www.bleepingcomputer.com/news/security/fbi-hackers-sending-malicious-usb-drives-and-teddy-bears-via-usps/</a></li>
+<li>Hak5: „USB Rubber Ducky“ (Offizielle Dokumentation) – <a href="https://docs.hak5.org/hak5-usb-rubber-ducky/">https://docs.hak5.org/hak5-usb-rubber-ducky/</a></li>
+<li>Hak5: „DuckyScript™ Quick Reference“ – <a href="https://documentation.hak5.org/hak5-usb-rubber-ducky/duckyscript-tm-quick-reference">https://documentation.hak5.org/hak5-usb-rubber-ducky/duckyscript-tm-quick-reference</a></li>
+<li>Hak5: „Payload Studio“ – <a href="https://payloadstudio.hak5.org/">https://payloadstudio.hak5.org/</a></li>
+<li>Hak5: „Payload Studio – Getting Started“ – <a href="https://documentation.hak5.org/payload-studio/getting-started/getting-started">https://documentation.hak5.org/payload-studio/getting-started/getting-started</a></li>
+<li>Wikipedia: „BadUSB“ – <a href="https://en.wikipedia.org/wiki/BadUSB">https://en.wikipedia.org/wiki/BadUSB</a></li>
+<li>Ars Technica: „This thumbdrive hacks computers. ‚BadUSB‘ exploit makes devices turn ‚evil‘“ (31. Juli 2014) – <a href="https://arstechnica.com/information-technology/2014/07/this-thumbdrive-hacks-computers-badusb-exploit-makes-devices-turn-evil/">https://arstechnica.com/information-technology/2014/07/this-thumbdrive-hacks-computers-badusb-exploit-makes-devices-turn-evil/</a></li>
+<li>Microsoft Learn: „shutdown“ (Windows-Befehl) – <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown</a></li>
+<li>Microsoft Learn: „Device control policies in Microsoft Defender for Endpoint“ – <a href="https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies">https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies</a></li>
+<li>BSI: „IT-Sicherheit am Arbeitsplatz“ – <a href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/IT-Sicherheit-am-Arbeitsplatz/it-sicherheit-am-arbeitsplatz.html">https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/IT-Sicherheit-am-Arbeitsplatz/it-sicherheit-am-arbeitsplatz.html</a></li>
+<li>USBGuard: „USBGuard – Software framework for implementing USB device authorization policies“ – <a href="https://usbguard.github.io/">https://usbguard.github.io/</a></li>
+<li>Strafgesetzbuch, insbesondere §§ 202a–202c, 303a, 303b – <a href="https://www.gesetze-im-internet.de/stgb/">https://www.gesetze-im-internet.de/stgb/</a></li>
+</ul></div>
+      </details>
+    </article>
+    <article class="episode" id="folge-14">
+      <div class="ep-head">
+        <span class="ep-num">FOLGE 14</span>
+        <h2>Mein eigener Mini-Ducky</h2>
+        <div class="meta"><span>📌 BadUSB – „On accessories that turn evil“ (SRLabs, Black Hat 2014)</span><span>🛠️ Einen Raspberry Pi Pico als USB-Tastatur programmieren und harmlose Payloads testen</span><span>⏱️ 5,3 Min.</span></div>
+      </div>
+      
+      <div class="audio-row">
+        <audio controls preload="metadata" src="audio/folge-14.mp3">
+          Dein Browser kann die Audiodatei nicht abspielen.
+          <a href="audio/folge-14.mp3">MP3 herunterladen</a>
+        </audio>
+      </div>
+      <div class="downloads">
+        <a href="audio/folge-14.mp3" download>⬇ MP3 herunterladen</a>
+        <a href="folgen/folge-14-mein-eigener-mini-ducky.md">📄 Markdown mit Shownotes</a>
+        <a href="#top">↑ Nach oben</a>
+      </div>
+      <details>
+        <summary>Shownotes, How-to &amp; Quellen anzeigen</summary>
+        <div class="md"><p><strong>Thema:</strong> Physical Pentest – DIY-BadUSB mit CircuitPython<br />
+<strong>Echter Fall:</strong> BadUSB – „On accessories that turn evil“ (SRLabs, Black Hat 2014)<br />
+<strong>Praxisaufgabe:</strong> Einen Raspberry Pi Pico als USB-Tastatur programmieren und harmlose Payloads testen<br />
+<strong>Audio:</strong> ca. 6 Minuten</p>
+<hr />
+<h2>Audio-Skript</h2>
+<p>Im August 2014 standen auf der Black-Hat-Konferenz in Las Vegas zwei Sicherheitsforscher aus Berlin auf der Bühne: Karsten Nohl und Jakob Lell von SRLabs. Ihr Vortrag hieß: BadUSB – On Accessories that Turn Evil, zu Deutsch: von Zubehör, das Böse wird. Die Arbeit dahinter hatten sie gemeinsam mit Sascha Krißler geschrieben. Sie zeigten etwas, das vielen im Publikum die Sprache verschlug. Sie hatten die Firmware ganz normaler USB-Geräte verändert. Ein USB-Stick konnte plötzlich eine Tastatur sein. Ein anderer gab sich als Netzwerkkarte aus und leitete den Internetverkehr um. Sogar Webcams und Android-Handys ließen sich so umprogrammieren. Die Botschaft war: Wir haben USB immer als harmlose Steckdose für Daten gesehen. In Wahrheit ist jedes USB-Gerät ein kleiner Computer, dem der Rechner blind vertraut. Nohl sagte damals einen Satz, der hängen bleibt: Es gibt keinen Weg, an die Firmware zu kommen, ohne die Firmware zu fragen. Und wenn du die infizierte Firmware fragst, wird sie dich anlügen. Virenscanner fanden damals nichts, denn der Code steckt nicht auf dem Speicher, sondern in der Steuerung des Geräts.</p>
+<p>Was ist seit 2014 passiert? Aus der Forschung wurde Werkzeug. Der USB Rubber Ducky von Hak5 macht daraus ein fertiges Produkt mit eigener Script-Sprache. Kriminelle haben BadUSB in echten Kampagnen benutzt, wie wir in der letzten Folge am Beispiel der Gruppe FIN7 gehört haben. Und gleichzeitig ist die Technik so günstig geworden, dass man sie mit einem Mikrocontroller für ein paar Euro selbst nachbauen kann. Genau das machen wir jetzt.</p>
+<p>Kommen wir zum Praxisblock: Du baust dir deinen eigenen Mini-Ducky. Die Hardware ist ein Raspberry Pi Pico. Das ist ein winziger Mikrocontroller für ein paar Euro, mit einem USB-Anschluss und genug Speicher für ein kleines Python-Programm. Du brauchst kein Löten und keine Spezialhardware. Du verbindest ihn mit einem normalen Micro-USB-Datenkabel mit deinem Rechner. Mit einem kleinen Adapter kannst du ihn später wie einen USB-Stick einstecken. Auf den Pico spielst du CircuitPython, eine Python-Variante für Mikrocontroller. Die erkennst du an einem Laufwerk namens CIRCUITPY. In den Ordner lib kopierst du die Adafruit-HID-Bibliothek. Und dann schreibst du deine erste eigene Datei code.py.</p>
+<p>Der Code ist erstaunlich kurz. Du lädst die Tastatur-Klasse, öffnest mit Windows und R den Ausführen-Dialog, tippst notepad und drückst Enter. Danach schreibst du mit einer Zeile Text deinen Gruß hinein. Das ist dein erster eigener BadUSB. Für die fünfundzwanzig Tabs nimmst du einfach eine Schleife über eine Liste von Webseiten. Für den Neustart tippst du denselben Befehl wie beim Ducky. Und ja, auch hier gilt: Beim Speichern von code.py läuft das Programm sofort auf dem Rechner los, an dem der Pico gerade hängt. Programmieren und Testen deshalb bitte immer am eigenen Rechner oder in der eigenen VM.</p>
+<p>Eine wichtige Lektion steckt in der Tastaturlayoutsache. Ein USB-Gerät sendet keine Buchstaben, sondern Tastenpositionen. Erst dein Betriebssystem macht daraus Zeichen. Auf einer deutschen QWERTZ-Tastatur landen die Positionen von Y und Z woanders als auf einer US-Tastatur. Deshalb haben unsere Demos nur Zeichen benutzt, die auf beiden Layouts gleich ankommen, und den Schrägstrich so gewählt, dass Windows mit Bindestrich genauso klarkommt. Das ist kein Zufall, sondern genau die Denkweise, die du beim Testen brauchst: Was passiert auf dem Zielsystem wirklich?</p>
+<p>Apropos Zielsystem. Die Verteidigung lernt aus genau diesen Experimenten. Bildschirm sperren. Unbekannte USB-Sticks nicht einstecken, auch keine geschenkten. In Firmen: USB-Geräte freigeben oder blockieren, etwa über Geräteinstallation-Richtlinien in Windows, Device Control oder unter Linux mit USBGuard. Und aufmerksam werden, wenn plötzlich eine neue Tastatur auftaucht, die niemand eingesteckt hat.</p>
+<p>Und noch einmal deutlich: Steck deinen Pico nur an deine eigenen Geräte oder an Geräte, deren Besitzer ausdrücklich zugestimmt haben. Ohne Erlaubnis auf einem fremden Rechner herumzutippen ist nicht nur ein schlechter Scherz, sondern kann eine Straftat sein.</p>
+<p>Drei Merksätze für deinen eigenen Mini-Ducky: Erstens, ein Gerät ist, was es dem Computer über sich erzählt. Zweitens, Firmware ist Software, und Software kann man umprogrammieren. Drittens, selbst bauen heißt nicht angreifen – es heißt verstehen, warum ein gesperrter Bildschirm so wichtig ist und warum ein fremder USB-Stick ein Risiko bleibt. Sei neugierig, bleib legal, und pass auf dich auf.</p>
+<hr />
+<h2>Shownotes &amp; How-to: Raspberry Pi Pico als USB-Tastatur</h2>
+<p><strong>Ziel:</strong> Du richtest einen Raspberry Pi Pico mit CircuitPython ein und bringst ihm bei, als USB-Tastatur harmlose Demo-Payloads zu tippen: einen Notepad-Gruß, 25 Tabs und einen Neustart mit Countdown.</p>
+<p><strong>Voraussetzungen:</strong> Raspberry Pi Pico (RP2040) oder Pico 2, Micro-USB-Datenkabel (kein reines Ladekabel), PC mit USB-A (für den Stick-Betrieb später ggf. ein USB-A-auf-Micro-USB-Adapter), Internet, eigener Test-PC oder eigene VM, 45–60 Minuten. Kein Löten nötig.</p>
+<p><strong>Zeit:</strong> 45–60 Minuten.</p>
+<p><strong>Sicherheitsregel:</strong> Der Pico tippt auf dem Rechner, an dem er hängt – auch beim Programmieren. Nutze deinen eigenen Test-PC oder deine eigene VM und teste an fremden Geräten nur mit ausdrücklicher Erlaubnis. Den Neustart-Payload testest du ausschließlich in deiner eigenen VM oder auf deinem eigenen Rechner; speichere vorher alles.</p>
+<h3>Schritt 1: CircuitPython auf den Pico bringen</h3>
+<ol>
+<li>Halte die <strong>BOOTSEL-Taste</strong> auf dem Pico gedrückt, während du ihn mit dem Micro-USB-Datenkabel an deinen Rechner anschließt. Lass die Taste erst los, wenn der Pico angeschlossen ist. Es erscheint ein Laufwerk namens <strong>RPI-RP2</strong>.</li>
+<li>Öffne <a href="https://circuitpython.org/board/raspberry_pi_pico/">https://circuitpython.org/board/raspberry_pi_pico/</a> und lade die aktuelle stabile <strong><code>.uf2</code>-Datei</strong> für deinen Pico herunter. (Für Pico 2, Pico W oder Pico 2 W nimm die passende Board-Seite auf circuitpython.org.)</li>
+<li>Ziehe die <code>.uf2</code>-Datei auf das Laufwerk <strong>RPI-RP2</strong>. Der Pico startet neu. Danach erscheint ein neues Laufwerk <strong>CIRCUITPY</strong>.</li>
+<li><strong>Falls RPI-RP2 nicht erscheint:</strong> Prüfe, ob du wirklich ein Datenkabel benutzt, halte BOOTSEL beim Einstecken gedrückt und probiere einen anderen USB-Port. <strong>Falls CIRCUITPY nicht erscheint:</strong> Warte einen Moment und wiederhole Schritt 2 mit der richtigen Board-Datei.</li>
+</ol>
+<h3>Schritt 2: Die HID-Bibliothek kopieren</h3>
+<ol>
+<li>Öffne <a href="https://circuitpython.org/libraries">https://circuitpython.org/libraries</a> und lade das <strong>Library Bundle</strong> für die CircuitPython-Hauptversion herunter, die auf deinem Pico läuft (z. B. <code>11.x</code>). Die Version steht in der Datei <code>boot_out.txt</code> auf dem Laufwerk CIRCUITPY.</li>
+<li>Entpacke das ZIP auf deinem PC. Du brauchst nur den Ordner <strong><code>adafruit_hid</code></strong> aus dem Unterordner <code>lib</code>.</li>
+<li>Kopiere <code>adafruit_hid</code> nach <strong><code>CIRCUITPY/lib/</code></strong>. Falls der Ordner <code>lib</code> noch nicht existiert, lege ihn an. Im Zielordner sollten jetzt Dateien wie <code>keyboard.py</code> und <code>keycode.py</code> liegen.</li>
+<li>Alternative für Fortgeschrittene: mit <code>circup install adafruit_hid</code> installieren. Für diese Übung reicht Kopieren per Dateimanager.</li>
+</ol>
+<h3>Schritt 3: Dein erstes eigenes Programm</h3>
+<ol>
+<li>Öffne <code>material/rubberducky/pico/code-hallo.py</code>. Der Code:</li>
+</ol>
+<pre><code class="language-python">import time
+import usb_hid
+from adafruit_hid.keyboard import Keyboard
+from adafruit_hid.keyboard_layout_us import KeyboardLayoutUS
+from adafruit_hid.keycode import Keycode
+
+kbd = Keyboard(usb_hid.devices)
+layout = KeyboardLayoutUS(kbd)
+
+time.sleep(2.5)                      # warten, bis Windows die Tastatur erkannt hat
+
+kbd.send(Keycode.WINDOWS, Keycode.R) # Windows + R: Ausfuehren-Dialog
+time.sleep(0.8)
+
+layout.write(&quot;notepad&quot;)              # Programmnamen eintippen
+time.sleep(0.1)
+kbd.send(Keycode.ENTER)              # starten
+time.sleep(1.5)
+
+layout.write(&quot;Hallo, ich bin ein Raspberry Pi Pico.&quot;)
+time.sleep(0.5)
+</code></pre>
+<p>Was passiert hier? <code>Keyboard</code> und <code>KeyboardLayoutUS</code> aus der <code>adafruit_hid</code>-Bibliothek melden dem PC eine USB-Tastatur an. <code>kbd.send(...)</code> drückt Tastenkombinationen, <code>layout.write(...)</code> tippt Texte. <code>time.sleep(...)</code> sind die Pausen aus dem Ducky-Script, nur in Sekunden statt Millisekunden.
+2. Kopiere die Datei in das Wurzelverzeichnis von <strong>CIRCUITPY</strong>, lösche eine dort vorhandene <code>code.py</code> und benenne die kopierte Datei in <strong><code>code.py</code></strong> um. <strong>Achtung:</strong> In dem Moment, in dem die Datei <code>code.py</code> heißt, startet das Programm sofort auf dem Rechner, an dem der Pico hängt.
+3. Beobachte deinen eigenen Testrechner: Nach etwa vier Sekunden öffnet sich Notepad und der Pico tippt den Gruß. Ziehe den Pico danach ab.
+4. <strong>Falls nichts passiert:</strong> Prüfe, ob die Datei genau <code>code.py</code> heißt und im Wurzelverzeichnis von CIRCUITPY liegt; ob <code>CIRCUITPY/lib/adafruit_hid/</code> existiert; ob der Desktop entsperrt ist. Erhöhe notfalls den ersten <code>time.sleep</code> auf <code>4</code>. Fehlermeldungen von CircuitPython siehst du in Thonny (kostenlos, <a href="https://thonny.org">https://thonny.org</a>) oder in einem seriellen Terminal.</p>
+<p><strong>Tipp zum Bearbeiten:</strong> Lege neue oder geänderte Programme zuerst als <code>.txt</code>-Datei auf CIRCUITPY ab (z. B. <code>mein-payload.txt</code>). Erst wenn du fertig bist, benennst du sie in <code>code.py</code> um – erst dann läuft sie los. Zum Abschalten reicht es, <code>code.py</code> wieder in <code>code.py.aus</code> umzubenennen.</p>
+<h3>Schritt 4: 25 Tabs mit einer Schleife</h3>
+<ol>
+<li>Öffne <code>material/rubberducky/pico/code-25-tabs.py</code>. Der entscheidende Teil:</li>
+</ol>
+<pre><code class="language-python">DOMAINS = [
+    &quot;example.com&quot;, &quot;example.org&quot;, &quot;example.net&quot;, &quot;iana.org&quot;,
+    # ... insgesamt 25 harmlose Domains, vollstaendig in der Datei
+]
+
+kbd = Keyboard(usb_hid.devices)
+layout = KeyboardLayoutUS(kbd)
+
+time.sleep(2.5)
+
+for domain in DOMAINS:
+    kbd.send(Keycode.WINDOWS, Keycode.R)
+    time.sleep(0.8)
+    layout.write(domain)
+    time.sleep(0.1)
+    kbd.send(Keycode.ENTER)
+    time.sleep(1.3)
+</code></pre>
+<p>Die vollständige Liste in der Datei: <code>example.com</code>, <code>example.org</code>, <code>example.net</code>, <code>iana.org</code>, <code>icann.org</code>, <code>wikipedia.org</code>, <code>wikimedia.org</code>, <code>wikisource.org</code>, <code>wikibooks.org</code>, <code>archive.org</code>, <code>gutenberg.org</code>, <code>openstreetmap.org</code>, <code>debian.org</code>, <code>ubuntu.com</code>, <code>archlinux.org</code>, <code>kernel.org</code>, <code>arduino.cc</code>, <code>github.com</code>, <code>stackoverflow.com</code>, <code>askubuntu.com</code>, <code>duckduckgo.com</code>, <code>ecosia.org</code>, <code>bsi.bund.de</code>, <code>bundestag.de</code>, <code>tagesschau.de</code>.
+2. Kopiere die Datei als <code>mein-25-tabs.txt</code> auf CIRCUITPY, lösche die alte <code>code.py</code> und benenne <code>mein-25-tabs.txt</code> in <code>code.py</code> um. Der Pico öffnet nun nacheinander den Ausführen-Dialog, tippt eine Domain, drückt Enter und wartet 1,3 Sekunden. Nach etwa einer Minute sind 25 Tabs offen.
+3. Schließe die Tabs danach wieder.</p>
+<h3>Schritt 5: Neustart mit Countdown</h3>
+<ol>
+<li>Öffne <code>material/rubberducky/pico/code-neustart.py</code>. Der Kern:</li>
+</ol>
+<pre><code class="language-python">kbd = Keyboard(usb_hid.devices)
+layout = KeyboardLayoutUS(kbd)
+
+time.sleep(2.5)
+kbd.send(Keycode.WINDOWS, Keycode.R)
+time.sleep(0.8)
+layout.write(&quot;shutdown /r /t 30\n&quot;)
+</code></pre>
+<ol start="2">
+<li>Kopiere die Datei auf den Pico, lösche die vorherige <code>code.py</code> und benenne die neue Datei in <code>code.py</code> um – <strong>nur auf einem eigenen Testrechner oder in deiner eigenen VM</strong>.</li>
+<li>Der Befehl plant einen Neustart in 30 Sekunden. Abbrechen kannst du ihn mit <code>Windows + R</code>, <code>shutdown /a</code>, Enter. Wie beim Ducky gilt: Bei <code>/t</code> größer 0 schließt Windows Anwendungen ohne Rückfrage – ungespeicherte Arbeit kann verloren gehen. <code>shutdown /r /t 0</code> wäre ein sofortiger Neustart und ist als Scherz tabu.</li>
+<li><strong>Warum funktioniert der Befehl auf Deutsch und Englisch?</strong> <code>KeyboardLayoutUS</code> sendet US-Tastenpositionen. Aus <code>/</code> wird auf einer deutschen Tastatur <code>-</code>. Windows akzeptiert sowohl <code>shutdown /r /t 30</code> als auch <code>shutdown -r -t 30</code>.</li>
+</ol>
+<h3>Schritt 6: Eigenen Payload bauen und wieder abschalten</h3>
+<ul>
+<li><strong>Text ändern:</strong> Ersetze den Gruß in <code>code-hallo.py</code> durch deinen eigenen Text. Für deutsche Umlaute und Zeichen wie <code>ß</code> reicht <code>KeyboardLayoutUS</code> nicht aus – dafür gibt es die Community-Bibliothek <code>Circuitpython_Keyboard_Layouts</code> mit <code>keyboard_layout_win_de</code> und <code>keycode_win_de</code> (siehe Quellen).</li>
+<li><strong>Schleife ändern:</strong> Kürze die Domain-Liste auf deine Lieblingsseiten oder erhöhe die Pausen, wenn dein Rechner langsam ist.</li>
+<li><strong>Harmlose Ideen:</strong> Notepad mit einem eigenen Spruch, Taschenrechner über <code>calc</code> öffnen, eine kurze Liste von Lieblingsseiten öffnen, eine Begrüßung in ein leeres Editor-Fenster tippen.</li>
+<li><strong>Bewusst nicht:</strong> Dateien löschen, Passwörter auslesen, Einstellungen verändern, Sicherheitssoftware abschalten oder sofortige Neustarts. Das ist kein Spaß, sondern Schaden – und auf fremden Geräten ohne Erlaubnis strafbar.</li>
+<li><strong>Abschalten:</strong> Benenne <code>code.py</code> auf dem Laufwerk in <code>code.py.aus</code> um. Der Pico führt dann nichts mehr aus. Alternativ einfach abziehen.</li>
+</ul>
+<h3>Schritt 7: Gegenprobe und Schutz</h3>
+<ol>
+<li>Sperre deinen Testrechner mit <code>Windows + L</code>.</li>
+<li>Stecke den Pico mit einem beliebigen Payload ein und warte 15 Sekunden. Es passiert nichts – die Tastatureingaben landen nicht in deiner entsperrten Sitzung.</li>
+<li>Entsperre den Rechner und ziehe den Pico ab.</li>
+</ol>
+<p>Daraus folgen die wichtigsten Schutzmaßnahmen:</p>
+<ul>
+<li><strong>Bildschirm sperren</strong>, sobald du den Platz verlässt – auch für kurze Zeit.</li>
+<li><strong>Unbekannte USB-Geräte nicht einstecken</strong> – weder gefundene noch geschenkte Sticks. Im Zweifel der IT-Abteilung geben.</li>
+<li><strong>In Firmen:</strong> Tastaturen und USB-Geräte per Whitelist zulassen (Hardware-IDs), Geräteinstallation einschränken, Device Control von Microsoft Defender nutzen, nicht benötigte Ports deaktivieren oder blockieren.</li>
+<li><strong>Unter Linux:</strong> USBGuard einsetzen.</li>
+<li><strong>Aufmerksam sein:</strong> Wenn plötzlich eine neue Tastatur erscheint oder ein Rechner Befehle ausführt, die niemand eingegeben hat, Gerät abziehen und IT/Security informieren.</li>
+</ul>
+<p><strong>Erfolgskontrolle:</strong> CIRCUITPY läuft, <code>adafruit_hid</code> ist installiert, der Notepad-Gruß wird getippt, 25 Tabs öffnen sich, der Countdown-Neustart funktioniert in deiner VM und der Sperrbildschirm blockiert den Payload. Du hast mindestens einen eigenen Text oder eine eigene Domain-Liste ausprobiert und kannst <code>code.py</code> durch Umbenennen wieder abschalten.</p>
+<p><strong>Sicherheitsregel:</strong> Dein Pico ist ein Lernwerkzeug für dein eigenes Labor. Zeig ihn Freunden nur an deinem eigenen Gerät oder nach ausdrücklicher Zustimmung an deren Gerät – und niemals an Arbeits- oder Schulrechnern. Ohne Erlaubnis auf fremden Systemen Tastatureingaben zu simulieren, kann nach §§ 202a–202c, 303a, 303b StGB strafbar sein.</p>
+<hr />
+<h2>Quellen</h2>
+<ul>
+<li>Ars Technica: „This thumbdrive hacks computers. ‚BadUSB‘ exploit makes devices turn ‚evil‘“ (Dan Goodin, 31. Juli 2014) – <a href="https://arstechnica.com/information-technology/2014/07/this-thumbdrive-hacks-computers-badusb-exploit-makes-devices-turn-evil/">https://arstechnica.com/information-technology/2014/07/this-thumbdrive-hacks-computers-badusb-exploit-makes-devices-turn-evil/</a></li>
+<li>Wired: „Why the Security of USB Is Fundamentally Broken“ (Andy Greenberg, 31. Juli 2014) – <a href="https://www.wired.com/2014/07/usb-security/">https://www.wired.com/2014/07/usb-security/</a></li>
+<li>Black Hat USA 2014: „BadUSB – On Accessories that Turn Evil“ (Briefing von Karsten Nohl und Jakob Lell, 7. August 2014) – <a href="https://www.blackhat.com/us-14/briefings.html#badusb-on-accessories-that-turn-evil">https://www.blackhat.com/us-14/briefings.html#badusb-on-accessories-that-turn-evil</a></li>
+<li>SRLabs: „USB peripherals can turn against their users“ (31. Juli 2014) – <a href="https://srlabs.de/blog/usb-peripherals-turn">https://srlabs.de/blog/usb-peripherals-turn</a></li>
+<li>Wikipedia: „BadUSB“ – <a href="https://en.wikipedia.org/wiki/BadUSB">https://en.wikipedia.org/wiki/BadUSB</a></li>
+<li>Hak5: „USB Rubber Ducky“ (Offizielle Dokumentation) – <a href="https://docs.hak5.org/hak5-usb-rubber-ducky/">https://docs.hak5.org/hak5-usb-rubber-ducky/</a></li>
+<li>CircuitPython: „Pico by Raspberry Pi“ (Board-Seite mit UF2-Download) – <a href="https://circuitpython.org/board/raspberry_pi_pico/">https://circuitpython.org/board/raspberry_pi_pico/</a></li>
+<li>Adafruit Learn: „Getting Started with Raspberry Pi Pico and CircuitPython“ – <a href="https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython">https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython</a></li>
+<li>CircuitPython: „Libraries“ (Library Bundle) – <a href="https://circuitpython.org/libraries">https://circuitpython.org/libraries</a></li>
+<li>Adafruit: „CircuitPython HID“ (Dokumentation) – <a href="https://docs.circuitpython.org/projects/hid/en/latest/">https://docs.circuitpython.org/projects/hid/en/latest/</a></li>
+<li>Adafruit: „Adafruit CircuitPython HID“ (GitHub) – <a href="https://github.com/adafruit/Adafruit_CircuitPython_HID">https://github.com/adafruit/Adafruit_CircuitPython_HID</a></li>
+<li>Neradoc: „Circuitpython_Keyboard_Layouts“ (weitere Tastaturlayouts) – <a href="https://github.com/Neradoc/Circuitpython_Keyboard_Layouts">https://github.com/Neradoc/Circuitpython_Keyboard_Layouts</a></li>
+<li>FBI FLASH: „FIN7 Cyber Actors Target US Businesses Through USB Keystroke Injection Attacks“ (6. Januar 2022, via WaterISAC) – <a href="https://www.waterisac.org/wp-content/uploads/2022/01/MU-000160-MW-1-b5c.pdf">https://www.waterisac.org/wp-content/uploads/2022/01/MU-000160-MW-1-b5c.pdf</a></li>
+<li>BSI: „IT-Sicherheit am Arbeitsplatz“ – <a href="https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/IT-Sicherheit-am-Arbeitsplatz/it-sicherheit-am-arbeitsplatz.html">https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/IT-Sicherheit-am-Arbeitsplatz/it-sicherheit-am-arbeitsplatz.html</a></li>
+<li>Microsoft Learn: „Device control policies in Microsoft Defender for Endpoint“ – <a href="https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies">https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies</a></li>
+<li>USBGuard – <a href="https://usbguard.github.io/">https://usbguard.github.io/</a></li>
+<li>Strafgesetzbuch, insbesondere §§ 202a–202c, 303a, 303b – <a href="https://www.gesetze-im-internet.de/stgb/">https://www.gesetze-im-internet.de/stgb/</a></li>
 </ul></div>
       </details>
     </article>

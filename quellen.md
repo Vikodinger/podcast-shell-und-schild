@@ -106,3 +106,50 @@ Alle Fallgeschichten in diesem Podcast beruhen auf öffentlich zugänglichen Ver
 - CISA: „WannaCry Ransomware“ – <https://www.cisa.gov/news-events/alerts/2017/05/12/multiple-ransomware-infections-reported>
 - Wikipedia: „Marcus Hutchins“ – <https://en.wikipedia.org/wiki/Marcus_Hutchins>
 - Wikipedia: „WannaCry ransomware attack“ – <https://en.wikipedia.org/wiki/WannaCry_ransomware_attack>
+
+## Folge 13 (Bonus) – Rubber Ducky und FIN7-BadUSB
+
+- FBI FLASH MU-000160-MW: „FIN7 Cyber Actors Target US Businesses Through USB Keystroke Injection Attacks“ (6. Januar 2022, via WaterISAC) – <https://www.waterisac.org/wp-content/uploads/2022/01/MU-000160-MW-1-b5c.pdf>
+- BleepingComputer: „FBI: Hackers use BadUSB to target defense firms with ransomware“ (7. Januar 2022) – <https://www.bleepingcomputer.com/news/security/fbi-hackers-use-badusb-to-target-defense-firms-with-ransomware/>
+- BleepingComputer: „FBI: Hackers Sending Malicious USB Drives & Teddy Bears via USPS“ (27. März 2020) – <https://www.bleepingcomputer.com/news/security/fbi-hackers-sending-malicious-usb-drives-and-teddy-bears-via-usps/>
+- Hak5: „USB Rubber Ducky“ (offizielle Dokumentation) – <https://docs.hak5.org/hak5-usb-rubber-ducky/>
+- Hak5: „DuckyScript™ Quick Reference“ – <https://documentation.hak5.org/hak5-usb-rubber-ducky/duckyscript-tm-quick-reference>
+- Hak5: „Payload Studio“ – <https://payloadstudio.hak5.org/>
+- Hak5: „Payload Studio – Getting Started“ – <https://documentation.hak5.org/payload-studio/getting-started/getting-started>
+- Wikipedia: „BadUSB“ – <https://en.wikipedia.org/wiki/BadUSB>
+- Ars Technica: „This thumbdrive hacks computers. ‚BadUSB‘ exploit makes devices turn ‚evil‘“ (31. Juli 2014) – <https://arstechnica.com/information-technology/2014/07/this-thumbdrive-hacks-computers-badusb-exploit-makes-devices-turn-evil/>
+- Microsoft Learn: „shutdown“ (Windows-Befehl) – <https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/shutdown>
+- Microsoft Learn: „Device control policies in Microsoft Defender for Endpoint“ – <https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies>
+- BSI: „IT-Sicherheit am Arbeitsplatz“ – <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/IT-Sicherheit-am-Arbeitsplatz/it-sicherheit-am-arbeitsplatz.html>
+- USBGuard – <https://usbguard.github.io/>
+- Strafgesetzbuch, insbesondere §§ 202a–202c, 303a, 303b – <https://www.gesetze-im-internet.de/stgb/>
+
+## Folge 14 (Bonus) – Raspberry Pi Pico als eigener Mini-Ducky
+
+- Ars Technica: „This thumbdrive hacks computers. ‚BadUSB‘ exploit makes devices turn ‚evil‘“ (Dan Goodin, 31. Juli 2014) – <https://arstechnica.com/information-technology/2014/07/this-thumbdrive-hacks-computers-badusb-exploit-makes-devices-turn-evil/>
+- Wired: „Why the Security of USB Is Fundamentally Broken“ (Andy Greenberg, 31. Juli 2014) – <https://www.wired.com/2014/07/usb-security/>
+- Black Hat USA 2014: „BadUSB – On Accessories that Turn Evil“ (Briefing von Karsten Nohl und Jakob Lell, 7. August 2014) – <https://www.blackhat.com/us-14/briefings.html#badusb-on-accessories-that-turn-evil>
+- SRLabs: „USB peripherals can turn against their users“ (31. Juli 2014) – <https://srlabs.de/blog/usb-peripherals-turn>
+- Wikipedia: „BadUSB“ – <https://en.wikipedia.org/wiki/BadUSB>
+- Hak5: „USB Rubber Ducky“ (offizielle Dokumentation) – <https://docs.hak5.org/hak5-usb-rubber-ducky/>
+- CircuitPython: „Pico by Raspberry Pi“ (Board-Seite mit UF2-Download) – <https://circuitpython.org/board/raspberry_pi_pico/>
+- Adafruit Learn: „Getting Started with Raspberry Pi Pico and CircuitPython“ – <https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython>
+- CircuitPython: „Libraries“ (Library Bundle) – <https://circuitpython.org/libraries>
+- Adafruit: „CircuitPython HID“ (Dokumentation) – <https://docs.circuitpython.org/projects/hid/en/latest/>
+- Adafruit: „Adafruit CircuitPython HID“ (GitHub) – <https://github.com/adafruit/Adafruit_CircuitPython_HID>
+- Neradoc: „Circuitpython_Keyboard_Layouts“ (weitere Tastaturlayouts) – <https://github.com/Neradoc/Circuitpython_Keyboard_Layouts>
+- Thonny – <https://thonny.org>
+- FBI FLASH MU-000160-MW: „FIN7 Cyber Actors Target US Businesses Through USB Keystroke Injection Attacks“ (6. Januar 2022, via WaterISAC) – <https://www.waterisac.org/wp-content/uploads/2022/01/MU-000160-MW-1-b5c.pdf>
+- BSI: „IT-Sicherheit am Arbeitsplatz“ – <https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Social-Engineering/IT-Sicherheit-am-Arbeitsplatz/it-sicherheit-am-arbeitsplatz.html>
+- Microsoft Learn: „Device control policies in Microsoft Defender for Endpoint“ – <https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies>
+- USBGuard – <https://usbguard.github.io/>
+- Strafgesetzbuch, insbesondere §§ 202a–202c, 303a, 303b – <https://www.gesetze-im-internet.de/stgb/>
+
+## Werkzeuge und Übungsplattformen (How-tos der Folgen 01–12)
+
+- Oracle VirtualBox: Downloads – <https://www.virtualbox.org/wiki/Downloads>
+- Kali Linux: „Get Kali“ (Virtual Machines) – <https://www.kali.org/get-kali/#kali-virtual-machines>
+- Git: Downloads – <https://git-scm.com/downloads>
+- PortSwigger: Burp Suite Community Edition – <https://portswigger.net/burp/communitydownload>
+- TryHackMe: Lernpfade – <https://tryhackme.com/paths>
+- TryHackMe: Zielplattform für die Labs – <https://tryhackme.com/>

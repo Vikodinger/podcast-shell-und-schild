@@ -6,12 +6,12 @@ Ein Lern-Podcast für Menschen mit Bürojob, die verstehen wollen, wie Hacker wi
 
 ## Was ist drin?
 
-- **12 Folgen** mit echtem Fall, Übertragung in den Büroalltag, Merksätzen und je einem Praxisblock.
-- **Audiofassung** jeder Folge als MP3 in `audio/` (deutsche Männerstimme, ca. 5–6 Minuten pro Folge, insgesamt ca. 70 Minuten).
+- **14 Folgen** mit echtem Fall, Übertragung in den Büroalltag, Merksätzen und je einem Praxisblock – 12 Kernfolgen plus 2 Bonusfolgen zu Rubber Ducky und einem selbstgebauten BadUSB mit dem Raspberry Pi Pico.
+- **Audiofassung** jeder Folge als MP3 in `audio/` (deutsche Männerstimme, ca. 5–6 Minuten pro Folge, insgesamt ca. 80 Minuten).
 - **Offline-Player:** `index.html` im Browser öffnen – alle Folgen mit Audio, Shownotes und How-to an einem Ort. Zusätzlich `playlist.m3u` für Musikplayer.
 - **Shownotes mit How-to** in jeder Folgendatei: Aufgabe, Voraussetzungen, Schritt-für-Schritt-Anleitung, Erfolgskontrolle und Sicherheitsregel.
 - **Quellen** pro Folge und gesammelt in [quellen.md](quellen.md).
-- **Material** für die Übungen in `material/`.
+- **Material** für die Übungen in `material/` – darunter die harmlosen Ducky-Scripts, Pico-Beispiele und eine Anleitung in `material/rubberducky/`.
 
 ## Folgenübersicht
 
@@ -29,6 +29,10 @@ Ein Lern-Podcast für Menschen mit Bürojob, die verstehen wollen, wie Hacker wi
 | 10 | Im Chatraum der Erpresser | Conti-Leaks, 2022 | Vorfall mit MITRE ATT&CK zerlegen |
 | 11 | Der Angriff, den der Angegriffene selbst entdeckte | SolarWinds, 2020 | Debian-Server härten und SSH-Log auswerten |
 | 12 | Der Mann, der WannaCry stoppte – und was danach kam | Marcus Hutchins | 12-Monats-Lernplan und Portfolio anlegen |
+| 13 | Der USB-Stick, der tippt | FIN7-BadUSB-Briefe (FBI-Warnungen 2020/2022) | Drei harmlose Ducky-Scripts schreiben und testen |
+| 14 | Mein eigener Mini-Ducky | BadUSB (SRLabs, Black Hat 2014) | Raspberry Pi Pico als USB-Tastatur programmieren |
+
+Die **Bonusfolgen 13 und 14** erweitern den Podcast um Physical Pentest: Folge 13 erklärt Keystroke Injection mit dem USB Rubber Ducky, Folge 14 baut mit einem Raspberry Pi Pico und CircuitPython einen eigenen kleinen BadUSB nach. Beide Folgen bleiben bewusst bei harmlosen Demo-Payloads (Notepad-Gruß, 25 Tabs, Neustart mit 30 Sekunden Vorwarnung) und zeigen, wie man sich schützt. Die zugehörigen Dateien und eine Kurzanleitung liegen in [`material/rubberducky/`](material/rubberducky/README.md).
 
 ## Ordnerstruktur
 
@@ -46,7 +50,8 @@ podcast-shell-und-schild/
 │  └─ ...
 ├─ material/
 │  ├─ folge-04-access.log
-│  └─ folge-07-arp-spoofing.pcap
+│  ├─ folge-07-arp-spoofing.pcap
+│  └─ rubberducky/        ← Ducky-Scripts, Pico-Code, Anleitung (Folgen 13/14)
 └─ werkzeuge/
    ├─ erzeuge_audio.py     ← MP3s aus den Audio-Skripten erzeugen
    ├─ erstelle_arp_pcap.py ← Übungs-Capture reproduzierbar erzeugen
@@ -81,6 +86,7 @@ python werkzeuge/baue_player.py
 - In Deutschland sind unter anderem §§ 202a–202c, 303a und 303b StGB sowie weitere Vorschriften einschlägig. Ein „nur mal schauen“ kann strafbar sein.
 - Übungsplattformen wie TryHackMe, Hack The Box und PortSwigger Web Security Academy sind rechtlich dafür vorgesehen, dass du ihre Labore angreifst. Alles andere braucht eine schriftliche Erlaubnis.
 - In den Labs keine echten Zugangsdaten, keine fremden Daten und keine Flag-Werte veröffentlichen.
+- **USB-HID-Demos (Folgen 13/14):** Rubber Ducky und Pico nur an eigenen Geräten oder an Geräten testen, deren Besitzer ausdrücklich und vorher zugestimmt haben – niemals heimlich an Arbeits-, Schul- oder Freundesrechnern. Neustart-Payloads gehören ausschließlich in die eigene VM oder auf den eigenen Testrechner; sie können ungespeicherte Arbeit vernichten.
 - Die Fallsammlung dient dem Verständnis und der Verteidigung. Für die Angriffstechniken werden keine Schadwerkzeuge oder Exploit-Rezepte bereitgestellt.
 
 ## Hinweis zu echtem Audio

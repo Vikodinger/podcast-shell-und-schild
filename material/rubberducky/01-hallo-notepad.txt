@@ -1,0 +1,9 @@
+REM 01 - Hallo aus Notepad (harmlos)
+REM Nur auf eigenen Geraeten oder mit ausdruecklicher Erlaubnis.
+DELAY 2000
+WINDOWS r
+DELAY 800
+STRING notepad
+ENTER
+DELAY 1500
+STRING Hallo, ich bin ein kleiner USB Stift.
